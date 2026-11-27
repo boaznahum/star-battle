@@ -76,7 +76,7 @@ When he asks only about one region's tiling, check only that region (`shapes_k.a
 
 ## 6. Rule tags (tech → guide chapter, v0.5)
 
-single 2a · surepiece (mode 2 only, not yet in the guide) · exclusion 3 · forced 4 / 4b · shape 5 · regioninline / lineinregion 5d · pressured, forcedpressure 6a · squeeze 6b · nblock1/2 8 · shapeblock 8a · finned 8b · lineblock 9 · leftover 10 · revleft 10a · frame 11 · crosscount 11a · eitheror, whatif 13.
+single 2a · surepiece (not yet in the guide) · exclusion 3 · forced 4 / 4b · shape 5 · regioninline / lineinregion 5d · pressured, forcedpressure 6a · squeeze 6b · nblock1/2 8 · shapeblock 8a · finned 8b · lineblock 9 · leftover 10 · revleft 10a · frame 11 · crosscount 11a · eitheror, whatif 13.
 
 ## 7. Workflow D: guide → PDF (done 2026-11-27, v0.5: 86 pages, 72 pictures, 66 + 14 links, ALL OK)
 

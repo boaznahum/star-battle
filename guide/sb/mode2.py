@@ -1,7 +1,8 @@
 """Mode 2: solve with the guide's rules only (ch 2-12), no last resort (no either-or, no what-if).
 
-run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, surepiece=True)
-  surepiece: try the sure piece (no test star) before the test-star rules; False = the old order
+run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True)
+  tests_last: rules without a test star (sure piece, all counting rules) before the test-star rules
+              (Boaz, 2026-11-27); False = the old book order of engine_k.find_step
   -> dict(status, steps, state, seconds)
   status: 'solved'  - the rules alone finished the board (Logic-only)
           'stuck'   - no guide rule applies; `state` is the stuck position (for mode 3 / rule hunting)
@@ -15,8 +16,10 @@ import sys, time
 import _sb
 from engine_k import Board, State, find_step, apply, rule_surepiece
 
+NO_TEST = {'forcedpressure', 'counting', 'shapeblock', 'frame', 'revleft', 'crosscount'}   # find_step groups without a test star
 
-def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, surepiece=True):
+
+def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True):
     b = Board(grid, k)
     st = State(b)
     for x in placed: st.place(x)
@@ -27,9 +30,15 @@ def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, sur
             return dict(status='wrong', steps=steps, state=st, seconds=time.time() - t0, why='position broken')
         if max_steps is not None and len(steps) >= max_steps:
             return dict(status='limit', steps=steps, state=st, seconds=time.time() - t0)
-        # book order, ch 2-12 only; Boaz's rule (2026-11-27): the sure piece (no test star) comes
-        # before every test-star rule (exclusion, 6a, 6b, 8b ...)
-        s = find_step(st, only={'single', 'forced', 'inline'}) or (rule_surepiece(st) if surepiece else None) or find_step(st)
+        # ch 2-12 only. Boaz's order (2026-11-27): every rule without a test star first, test stars last:
+        #   single, forced, region in one line -> sure piece -> counting (6a forced, 8, 8a, 9, 10, 10a, 11, 11a)
+        #   -> test-star rules (exclusion 3/5/6a, squeeze 6b, finned 8b, leftover as a group 10).
+        # tests_last=False: the old book order (find_step alone, no sure piece).
+        if tests_last:
+            s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
+                 or find_step(st, only=NO_TEST) or find_step(st))
+        else:
+            s = find_step(st)
         if s is None:
             return dict(status='stuck', steps=steps, state=st, seconds=time.time() - t0)
         if solution is not None:
