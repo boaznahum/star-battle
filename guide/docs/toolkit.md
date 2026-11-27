@@ -14,6 +14,7 @@ Everything is in the repo under `guide/sb` (the old `/home/claude/sb`); nothing 
 - **Old working files:** `guide/archive/` (pictures and outputs from earlier sessions, original folder names).
 - `pip install pillow numpy --break-system-packages` if missing (`requirements.txt`). Fonts: DejaVu (`/usr/share/fonts/truetype/dejavu`).
 - **Quick check:** `cd guide/sb && python3 -c "import _sb; from engine_k import *; import random; b=generate(8,2,random.Random(1)); print(b.g, solve_log(b)[0])"` → prints a grid and `True`.
+- **Mode 1-2 test:** `python3 tests/mode12.py` (about 2 s): every board in `data/mode12_boards.json` must have one solution (mode 1) and be solved by mode 2, every step agreeing with mode 1. It prints the count, one line per board with its times, and the total. When Boaz asks how many boards it has, read the count from that file; when he asks to run it, run it and report the result and how long it took.
 - **Full check:** every `figures/*.py` (their asserts recheck the claims against the solver), `tests/regress.py` (~30 s), `tests/sound.py` (~6 min).
 - Scripts that read a screenshot (`read_screenshot.py`, `coach/read3.py`, `coach/read4.py`) take the image as an argument (`python3 read_screenshot.py <image>`); set N and the grid's pixel box in the script for each new screenshot. Screenshots are not kept in the repo.
 - **Every generated file goes to `guide/sb/out/`** (pictures, temporary panels, `out/data/`); nothing a script makes lands elsewhere in the repo or in `/tmp`.
@@ -47,7 +48,8 @@ Also in `guide/sb/` (`figures/`, `puzzles/`, `tests/`, `kit1/`): figure scripts 
 4. **Mode 1 on his position:** `BT(grid, k).solve(placed=stars, xs=xs)`. List his wrong stars and the X's on solution stars, or say there are none.
 5. **Mode 2 from his position** (no-test rules first, `mode2.run`, then `mode2.report`): the step list, one picture per step (`render_k.draw`: blue = test star and what it blocks, black frames = the cells that matter, red = the step's new X or star), and a picture of where it stops or of the solved board. If he has mistakes, run it from his last right position or the empty board.
 6. **Answer:** only the next step, with its rule and chapter (and a picture when it helps), unless he asks for more.
-7. **If mode 2 gets stuck:** say so plainly and **wait for him** before hunting for a rule or using a what-if (ch 13). With his OK, look for the missing rule (bootstrap workflow B): prove it, test it against mode 1 on many boards, then propose it with one picture; add it only after he agrees.
+7. **If mode 2 solves it:** add the board (and his position, if it was from his position) to `guide/sb/data/mode12_boards.json`, run `python3 tests/mode12.py`, and commit.
+   **If mode 2 gets stuck:** say so plainly and **discuss it with him until you are both sure mode 2 can't solve it** (a rule mode 2 has but applied in the wrong order, a step he sees that the engine misses, a missing rule). Don't hunt for a new rule or use a what-if (ch 13) without his OK. With his OK, look for the missing rule (bootstrap workflow B): prove it, test it against mode 1 on many boards, then propose it with one picture; add it only after he agrees.
 8. **When the board is finished, ask whether to add it to Part 5** (workflow B). Don't wait for him to bring it up.
 
 When he asks only about one region's tiling, check only that region (`shapes_k.analyse`), not the whole board.
