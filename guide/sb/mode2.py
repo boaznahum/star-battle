@@ -1,6 +1,8 @@
 """Mode 2: solve with the guide's rules only (ch 2-12), no last resort (no either-or, no what-if).
 
-run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True)
+run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True)
+  tests:      False = 'mode 2 without tests': only rules without a test star; stops (status 'stuck') where only
+              a test-star rule (exclusion, 6a, 6b, 8b, leftover as a group) would help
   tests_last: rules without a test star (sure piece, all counting rules) before the test-star rules
               (Boaz, 2026-11-27); False = the old book order of engine_k.find_step
   -> dict(status, steps, state, seconds)
@@ -19,7 +21,7 @@ from engine_k import Board, State, find_step, apply, rule_surepiece
 NO_TEST = {'forcedpressure', 'counting', 'shapeblock', 'frame', 'revleft', 'crosscount'}   # find_step groups without a test star
 
 
-def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True):
+def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True):
     b = Board(grid, k)
     st = State(b)
     for x in placed: st.place(x)
@@ -34,7 +36,10 @@ def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tes
         #   single, forced, region in one line -> sure piece -> counting (6a forced, 8, 8a, 9, 10, 10a, 11, 11a)
         #   -> test-star rules (exclusion 3/5/6a, squeeze 6b, finned 8b, leftover as a group 10).
         # tests_last=False: the old book order (find_step alone, no sure piece).
-        if tests_last:
+        if not tests:
+            s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
+                 or find_step(st, only=NO_TEST))
+        elif tests_last:
             s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
                  or find_step(st, only=NO_TEST) or find_step(st))
         else:
