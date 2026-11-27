@@ -1,6 +1,8 @@
 """Mode 2: solve with the guide's rules only (ch 2-12), no last resort (no either-or, no what-if).
 
-run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0)
+run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0, order='smallest')
+  order:      cells for test stars and what-ifs: 'smallest' = cells of the smallest open group first (Boaz,
+              2026-11-27); 'reading' = row by row (the book's order)
   whatif:     > 0 = 'mode 3': when no rule applies, use the last resort (ch 13): a test star that breaks the
               board within `whatif` single/forced steps gets an X (engine_k.whatif; slow on 15x15)
   tests:      False = 'mode 2 without tests': only rules without a test star; stops (status 'stuck') where only
@@ -23,7 +25,16 @@ from engine_k import Board, State, find_step, apply, rule_surepiece, whatif as e
 NO_TEST = {'forcedpressure', 'counting', 'shapeblock', 'frame', 'revleft', 'crosscount'}   # find_step groups without a test star
 
 
-def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0):
+def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0, order='smallest'):
+    import engine_k
+    old_order, engine_k.TEST_ORDER = engine_k.TEST_ORDER, order
+    try:
+        return _run(grid, k, solution, placed, xs, max_steps, log, tests_last, tests, whatif)
+    finally:
+        engine_k.TEST_ORDER = old_order
+
+
+def _run(grid, k, solution, placed, xs, max_steps, log, tests_last, tests, whatif):
     b = Board(grid, k)
     st = State(b)
     for x in placed: st.place(x)

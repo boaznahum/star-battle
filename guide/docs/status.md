@@ -47,6 +47,8 @@
 - Picture blobs added 2026-11-24: 5.2 a8310b97-954e, 9.2 afcf8bec-173f, 9.3 afc2e5c2-e188, 9.4 476d1ba9-2100, 9.5 2d7a5ca3-a8af, 4.3b 6e6d4521-fa1c (`figures/fig_quick.py`), 4.3c 0177dcc9-dcc9 (`figures/fig_quick_v.py`), 4.3d 3c9ae884-16c7 (`figures/fig_brown.py`).
 
 ## Open items
+- **TODO (Boaz, 2026-11-27): speed up the failing runs, after more test coverage.** Profile (Board 6, his position, mode 3, 11.2 s): crossing count 5.1 s, squeeze 1.6 s, frame block 1.5 s, what-if 1.2 s. They run to the end without a hit at every hard point (20 times there). Ideas: skip the crossing count / frame block when nothing in their lines changed since their last empty pass; limit the lines they combine. Board 3 mode 3: 217 s. Do it only once the levels test covers more boards.
+- **Mode 2 test order (Boaz, 2026-11-27):** test stars and what-ifs try the cells of the smallest open group first (`engine_k.TEST_ORDER = 'smallest'`, set by `mode2.run(order='smallest')`, the default). The book order (`'reading'`) stays the engine default, so the guide's figures and the Part 5 builder don't change. Same levels and same X's on every board; 68 boards, 0 wrong steps.
 - **Board 3 (15×15, 3★, `boards.md`):** mode 2 stuck after 14 steps. Next: study the stuck position with Boaz; define mode 3.
 - **Board 4 "Genius 10" (15×15, 3★):** saved; Boaz had no mistakes; mode 2 solves it from his position (29 steps) and from the empty board (48 steps: 27 forced, 18 single, 2 region-in-one-line, 1 exclusion) → Logic-only, Beginner. Could go to Part 5 if he wants.
 - **Board 5 (15×15, 3★):** fully transcribed (boards file); Boaz's position has no mistakes. Used for Figure 4.3d (brown/green region C) and for ch 8.
