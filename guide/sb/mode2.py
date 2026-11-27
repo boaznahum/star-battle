@@ -1,6 +1,8 @@
 """Mode 2: solve with the guide's rules only (ch 2-12), no last resort (no either-or, no what-if).
 
-run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True)
+run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0)
+  whatif:     > 0 = 'mode 3': when no rule applies, use the last resort (ch 13): a test star that breaks the
+              board within `whatif` single/forced steps gets an X (engine_k.whatif; slow on 15x15)
   tests:      False = 'mode 2 without tests': only rules without a test star; stops (status 'stuck') where only
               a test-star rule (exclusion, 6a, 6b, 8b, leftover as a group) would help
   tests_last: rules without a test star (sure piece, all counting rules) before the test-star rules
@@ -16,12 +18,12 @@ Start from the empty board, or from Boaz's position with placed= (stars) and xs=
 """
 import sys, time
 import _sb
-from engine_k import Board, State, find_step, apply, rule_surepiece
+from engine_k import Board, State, find_step, apply, rule_surepiece, whatif as engine_whatif
 
 NO_TEST = {'forcedpressure', 'counting', 'shapeblock', 'frame', 'revleft', 'crosscount'}   # find_step groups without a test star
 
 
-def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True):
+def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0):
     b = Board(grid, k)
     st = State(b)
     for x in placed: st.place(x)
@@ -44,6 +46,8 @@ def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tes
                  or find_step(st, only=NO_TEST) or find_step(st))
         else:
             s = find_step(st)
+        if s is None and whatif:
+            s = engine_whatif(st, maxk=whatif)
         if s is None:
             return dict(status='stuck', steps=steps, state=st, seconds=time.time() - t0)
         if solution is not None:
@@ -66,6 +70,9 @@ def report(steps, names=None):
         return f"row {v+1}" if k == 'row' else f"column {v+1}" if k == 'col' else (names or {}).get(v, f"region {v}")
     out = []
     for i, (s0, s) in enumerate(steps, 1):
+        if s['tech'] == 'whatif':
+            ch = ' → '.join(sc([c['place']]) for c in s['chain'] if 'place' in c)
+            out.append(f"{i}. What-if, ch 13: X {sc(s['dead'])} — a star on {sc([s['killer']])}{' → ' + ch if ch else ''} breaks the board"); continue
         what = f"star {sc([s['place']])}" if 'place' in s else f"X {sc(s['dead'])}"
         where = ''
         if s.get('group') is not None: where = gname(s['group'])
