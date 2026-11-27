@@ -62,5 +62,5 @@
 - The cheat sheet's forced-star panel still has a black star, and its panels run in the old order.
 - Boaz's full read-through of v0.5 is pending; watch for "Boaz:" notes.
 - `engine_k.tilings` tries only boxes that don't overlap; the guide allows overlapping boxes. No case found yet where this matters.
-- **Repo (2026-11-27):** moved from the Claude Project to https://github.com/boaznahum/star-battle. Guide pictures in `guide/sb/pics` are the 60 from 24 Nov; the 10+ added since (4.3b–d, 6.2a, 6.3a, 8.x, 10.1a…) are not in the repo yet: fetch them at the next PDF build (toolkit section 7) and commit them.
+- **Repo (2026-11-27):** moved from the Claude Project to https://github.com/boaznahum/star-battle. `guide/sb/pics` + `blobmap.json` = all 70 pictures of guide v0.5 (doc rev 986, from the PDF build); 19 older pictures no longer in the guide are kept in `pics/` too. After each new picture: add it to `pics/` and `blobmap.json`, commit.
 - `engine_k.Board.count_solutions` and `whatif` are too slow on 15×15 3★: use `solver_bt` for counting.
