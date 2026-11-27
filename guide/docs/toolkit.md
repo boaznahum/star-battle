@@ -39,15 +39,16 @@ Everything is in the repo under `guide/sb` (the old `/home/claude/sb`); nothing 
 
 Also in `guide/sb/` (`figures/`, `puzzles/`, `tests/`, `kit1/`): figure scripts (`fig_red.py` red step pictures, `lsteps.py` the L step pictures, `tilefig.py`, `stepfig.py`, `k3sheet.py`, `polys.py`, `exfigs.py`, `fig_see.py` Figure 5.2, `fig9b.py` Figure 9.5, `fig_quick.py` Figure 4.3b, `fig_quick_v.py` Figure 4.3c), the puzzle-picture builds `p1build.py` + `p1draw.py` (Puzzle 1) and `p2s.py` + `data/b2.json` (Puzzle 2), `find1.py` (1★ pattern search with `kit1/engine.py`), `regress.py` (the k=1 engine against the 22 Meowdoku boards), `sound.py` (tests each counting rule never gives a wrong X). `gentest.py`, `hunt.py` (generated 2★ boards where mode 2 is stuck and `pieces.py` gives the next X; `python3 tests/hunt.py <seed> <n> <k> <seconds>`, writes `out/data/hunt_<n>_<k>_<seed>.pkl`, or `data/` with `--save`). `harvest.py <n> <count> <seed>` makes generated boards (`harvest_<n>_<seed>.pkl`). `kit1/puzzle_build.py <name> <board.json> <out>` is the 1★ puzzle builder. Superseded scripts in `old/` still run but are not maintained.
 
-## 2. Workflow A: every board Boaz uploads (his order, 2026-11-24)
+## 2. Workflow A: every board Boaz pastes (his flow, updated 2026-11-27)
 
-1. Transcribe the grid (one letter per region) and his stars and X's (`read_screenshot.py` or by eye; ask when a color is unclear).
-2. **Mode 1 from scratch:** `BT(grid, k).solve()` → must be 'unique'. Keep the solution.
-3. **Mode 1 on his state:** `BT(grid, k).solve(placed=his_stars, xs=his_xs)`. 'none' = he has mistakes: list his wrong stars and the X's on solution stars (compare with the solution).
-4. **Mode 2** (being defined) on his state if it is right; if he has mistakes, on the empty board (or his last right state).
-5. **Mode 3** if mode 2 fails.
-6. Answer as he asks (next step only, with rule and chapter; picture when it helps). If no guide rule applies, look for the missing rule (bootstrap workflow B), one rule at a time, with his OK.
-7. Save the board in `guide/docs/boards.md` (grid, colors, k, date, status).
+1. **Read it:** `python3 read_screenshot.py <image>` from `guide/sb` (set `N` and the grid's pixel box first; threshold `>=5` on the app's dark screenshots). Check the result cell by cell against your own reading of the picture; ask when a color is unclear. (Board 7: N=10, box x 44-1246, y 166-1441.)
+2. **Save it:** `guide/sb/data/board<N>.json` (`grid`, `k`, `marks`: `*` star, `.` X, `_` open; `colors` sampled) and an entry in `guide/docs/boards.md` (size, k, date, grid, regions and colors, files, status). Commit and push.
+3. **Mode 1 from the empty board:** `python3 solver_bt.py data/board<N>.json` or `BT(grid, k).solve()` → must be 'unique'. Keep the solution.
+4. **Mode 1 on his position:** `BT(grid, k).solve(placed=stars, xs=xs)`. List his wrong stars and the X's on solution stars, or say there are none.
+5. **Mode 2 from his position** (no-test rules first, `mode2.run`, then `mode2.report`): the step list, one picture per step (`render_k.draw`: blue = test star and what it blocks, black frames = the cells that matter, red = the step's new X or star), and a picture of where it stops or of the solved board. If he has mistakes, run it from his last right position or the empty board.
+6. **Answer:** only the next step, with its rule and chapter (and a picture when it helps), unless he asks for more.
+7. **If mode 2 gets stuck:** say so plainly and **wait for him** before hunting for a rule or using a what-if (ch 13). With his OK, look for the missing rule (bootstrap workflow B): prove it, test it against mode 1 on many boards, then propose it with one picture; add it only after he agrees.
+8. **When the board is finished, ask whether to add it to Part 5** (workflow B). Don't wait for him to bring it up.
 
 When he asks only about one region's tiling, check only that region (`shapes_k.analyse`), not the whole board.
 

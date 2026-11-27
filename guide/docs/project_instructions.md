@@ -49,13 +49,15 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 
 ## Boards I send
 
-When I paste a board, run workflow A from `guide/docs/toolkit.md`:
-1. Transcribe it and check it has exactly one solution (mode 1 from scratch).
-2. Mode 1 on my position: list my wrong stars and X's.
-3. Mode 2 (the guide's rules only) with its step report, and a picture of where it stops.
-4. If no rule in the guide works, find the missing idea. Confirm it with the solver and generalize it to k stars. Prove it, test it on many generated boards, and find a clean example. Then **propose** it to me with a picture. Add it to the guide, the solver, the glossary and the credits only after I agree.
-5. Save the board in `guide/docs/boards.md`.
-6. **When we finish discussing a board, ask me whether to add it to Part 5** with its full solution (workflow B). Don't wait for me to bring it up.
+When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026-11-27):
+1. **Read it** with `read_screenshot.py`, and check it cell by cell against your own reading. Ask when a color is unclear.
+2. **Save it:** `guide/sb/data/board<N>.json` and an entry in `guide/docs/boards.md`. Commit and push.
+3. **Mode 1 from the empty board:** exactly one solution?
+4. **Mode 1 on my position:** list my wrong stars and X's, or say there are none.
+5. **Mode 2 from my position** (rules without a test star first): the step list, one picture per step, and a picture of where it stops or of the solved board.
+6. **Answer** only the next step, with its rule and chapter, unless I ask for more.
+7. **If mode 2 gets stuck:** say so and **wait for me** before hunting for a rule or using a what-if. With my OK, find the missing idea, confirm it with the solver, generalize it to k stars, prove it, test it on many boards, and **propose** it with a picture. Add it to the guide, the solver, the glossary and the credits only after I agree.
+8. **When we finish discussing a board, ask me whether to add it to Part 5** with its full solution (workflow B). Don't wait for me to bring it up.
 
 ## Deliverables
 
