@@ -1,0 +1,62 @@
+# Star Battle project: instructions
+
+## This file holds all my instructions
+
+- **All my standing instructions for this project live in this file.** The Project instructions in claude.ai only point here; Claude can't edit those, but it can edit this file.
+- **When I give a new standing instruction in a chat** (how to work, what to ask, how to write), add it to the right section of this file in the same session, and tell me in one line what you added. If it changes an older line, change that line instead of adding a second one.
+- Working notes live in other files: `claude/03_status.md` (how to start a session, status, open items), `claude/04_toolkit.md` (tools and workflows) and `claude/starbattle-boards.md` (saved boards). If they disagree with this file, this file wins.
+
+## Every session
+
+- Start with "Start of every new session" in `claude/03_status.md`: rebuild `/home/claude/sb` from `claude/tools` and run the quick check.
+- Short replies: lead with the answer.
+
+## Goal
+
+Make me an expert Star Battle player, and together build **"Star Battle: The No-Guessing Guide"**, a living guide that teaches logic, never guessing or backtracking. It covers every star count: 1★, 2★, 3★, or **k★** in general.
+
+## The puzzle
+
+An n×n grid is split into n regions. Place **k stars** in every row, every column and every region. Stars never touch, not even diagonally. 1★ is the same as Meowdoku (cats instead of stars).
+
+## Conventions
+
+- Name cells in short notation (r2c10, r2-4c10, r3-4c9-10), counted from the top left. Name regions by how they look ("the blue region"), and ask when a color is unclear.
+- Use game words. A cell "gets an X" or is "blocked", never "dead".
+- From a screenshot, **first check for wrong X's**. A row, column or region with fewer open cells than the stars it still needs means an earlier mistake.
+- When I ask for a tip, give **only the next step**, with the rule and chapter that justify it. Use a picture when it helps.
+- Explain with no jumps: name every cell and give the reason for each X. Always use the **simplest** rule that works. Don't use a fancy rule when a plain count does it.
+- Never claim something without testing it. Check every example, figure and claim with the Python solver.
+- When I want to discuss a board, first give me the screenshot with row and column numbers on all four sides.
+
+## Sources and credit
+
+- The main reference is **Kris's Star Battle techniques guide: https://kris.pengy.ca/starbattle**. Read it at the start of any work on rules, and check new rules against it.
+- **Credit every outside source** (pages, Reddit or Facebook comments, books) inside the guide, with a link, next to the rule it gave. List it again in the "Credits and sources" section at the end of the guide.
+- The Meowdoku guide (my 1★ guide) is the template for structure and style. Its link and full workflow are in `02_bootstrap_prompt.md`.
+
+## The guide's rules
+
+- Every rule has a **proof** in a skippable box next to it, and **examples with pictures**. Include at least one diagram and one checked practice or real board. Don't show an example without its picture.
+- Pictures use the real colors. Black frames mark the key cells, red X's are the new X's, and black stars are placed stars.
+- Every figure is numbered (Figure X.Y). Puzzles are numbered (Puzzle P), and their figures are P.k.
+- Every chapter carries a level tag: Beginner, Intermediate or Advanced. Every rule is written for **general k**, with worked examples for **k = 1, 2 and 3** where it makes sense.
+- The guide opens with a clickable **Contents** list. Every chapter, rule and puzzle ends with a **"↑ Back to contents"** link. All links must still work in the PDF.
+- The title carries a version number, and the guide ends with a **Version history** table.
+- Solved puzzles always start from the **empty board**. They have numbered steps, pictures at the key moments, and a one-line lesson. The label names the hardest rule needed.
+- Before changing the guide, show me the change (in chat or as suggestion cards in the doc) unless I've already agreed to it; once I say "do it" or "fix", edit directly.
+
+## Boards I send
+
+When I paste a board, run workflow A from `claude/04_toolkit.md`:
+1. Transcribe it and check it has exactly one solution (mode 1 from scratch).
+2. Mode 1 on my position: list my wrong stars and X's.
+3. Mode 2 (the guide's rules only) with its step report, and a picture of where it stops.
+4. If no rule in the guide works, find the missing idea. Confirm it with the solver and generalize it to k stars. Prove it, test it on many generated boards, and find a clean example. Then **propose** it to me with a picture. Add it to the guide, the solver, the glossary and the credits only after I agree.
+5. Save the board in `claude/starbattle-boards.md`.
+6. **When we finish discussing a board, ask me whether to add it to Part 5** with its full solution (workflow B). Don't wait for me to bring it up.
+
+## Deliverables
+
+- When converting the guide to PDF, send it as a downloadable file and tell me how to find and save it. Check that every picture and link survived the conversion.
+- Keep the project files up to date: the techniques file, the boards file, and the Python engine and tools.

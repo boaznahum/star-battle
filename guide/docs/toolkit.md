@@ -1,0 +1,85 @@
+# Star Battle project: toolkit and workflows
+
+How to rebuild the working folder and use every tool. Written 2026-11-24 (guide v0.5, rev 892); board workflow and mode 1 added the same day. PDF recipe (section 7) and `check_pdf.py` added 2026-11-27.
+
+## 0. Setting up a new session
+
+1. **Best:** Boaz attaches `starbattle_toolkit_v0.5.zip`. Unzip it into `/home/claude/sb`, so every script's `sys.path.insert(0, '/home/claude/sb')` works:
+   `mkdir -p /home/claude/sb && cd /home/claude/sb && unzip -o /mnt/user-data/uploads/<zip>`.
+   The zip holds all scripts, `kit1/` (the 1★ Meowdoku engine and boards), `data/` (generated boards and found examples, pickles), `pics/` (every guide picture named by blob id), `blobmap.json`, and `guide_v0.5b.md` (the guide text).
+2. **Without the zip (the normal case):** `project_read` every file under `claude/tools/` (including `figures/`, `puzzles/`, `tests/`) and write it **flat** into `/home/claude/sb/<file name>`; write `claude/tools/kit1/engine.py` to `/home/claude/sb/kit1/engine.py`. That restores every script. Not in the Project:
+   - **Pictures:** they live in the guide. To get one, read its blob (`mcp__Claude_Docs__read` with ref `{"object":"blob","id":"<blob id>"}`) to get its asset id, then fetch it with the artifacts `read_asset` tool. Only needed for the PDF or for editing an old picture; new pictures are drawn fresh. Boaz may also attach the latest picture zip (`Star_Battle_Guide_v<version>_pictures.zip`, holds `pics/` + `blobmap.json`): unzip it and fetch only the pictures added since.
+   - **Data pickles** (generated boards, found examples): regenerate them with `generate(n, k, random.Random(seed))` and `harvest2.py` / `clean.py` / `pick.py`.
+   - **`kit1/meowdoku-boards.md`** (for `regress.py`): in the zip only, and needed only for the 1★ regression test.
+3. `pip install pillow --break-system-packages` if PIL is missing. The fonts are DejaVu (`/usr/share/fonts/truetype/dejavu`).
+4. Quick check: `cd /home/claude/sb && python3 -c "from engine_k import *; import random; b=generate(8,2,random.Random(1)); print(b.g, solve_log(b)[0])"`.
+
+## 1. Tools in `claude/tools/` (and in the zip)
+
+| File | What it does |
+| --- | --- |
+| `solver_bt.py` | **Mode 1** (fast backtracking). `BT(grid, k).solve(limit=2, placed=(), xs=(), max_seconds=None)` → `status` ('none' / 'unique' / 'multiple'), `solutions` (sets of (r, c)), `nodes`, `seconds`. Basic logic only (neighbours, full groups, open = need → stars, line room) plus guesses in the tightest group. `placed`/`xs` = Boaz's stars and X's, to test his position. `BT.check(sol)` checks a solution independently. Timing: Puzzle 1 < 0.01 s, Puzzle 2 0.9 s, 15×15 3★ board 78 s. Use it instead of `Board.count_solutions`, which is too slow above 12×12. |
+| `engine_k.py` | The k★ rule solver (the guide's rules). `Board(grid, k)`: grid is a list of strings, one letter per region. `count_solutions(limit)` (slow on big boards: use `solver_bt`), `solution_cells()`. `State(b, cand, placed)`: open cells and stars; `need(gid)`, `open(gid)`, `groups()` → (gid, open cells, need), `place(x)`, `broken()`. `capacity(st, cells)` = room. `tilings(cells, n, S)` = 2×2-box tilings (no overlapping boxes). Rules: `rule_single`, `rule_forced`, `rule_exclusion` (tech exclusion/shape/pressured), `rule_forced_pressure`, `rule_squeeze` (and `finned=True`), `rule_counting(which=('nblock','lineblock','leftover'))`, `rule_shapeblock`, `rule_frame`, `rule_crosscount`, `rule_revleft`, `either_or`, `whatif`. `find_step(st)` tries them in book order; `apply(st, step)` **mutates st** (don't assign its result); `solve_log(b, use_either=False)` = rules only → (True / None if stuck, [(state_before, step)]). `whatif` tries every open cell: very slow on 15×15. `generate(n, k, rng)` → a random Board with one solution. Cells are (r, c), 0-based; group ids ('row', i), ('col', i), ('reg', letter). |
+| `shapes_k.py` | Shape analyser: `analyse(cells, s)` → ways, stars, X's inside and outside; `CATALOGUE` (Kris's shapes); `polyominoes(n)`, `catalogue_for(s, sizes)`, `best_tiling`, `draw_sheet(items, path, s, cols)` for the chapter 5 shape pictures. |
+| `render_k.py` | `draw(grid, path, cats=, xs=, new_xs=, light_xs=, new_cats=, frames=, what_cats=, what_xs=, numbered=[((r,c), n, 'x'|'cat')], colors={letter: hex}, title=, cs=)`. Black stars = `cats`, red stars = `new_cats`, dark-grey X = `xs`, red X = `new_xs`, light-grey X = `light_xs`, blue ring + blue X = what-if, black frames = key cells. `draw_fragment(rows, path, …)` for a piece of a board ('.' = white cell). |
+| `short.py` | `sc(cells)` → short notation (r2-4c10, r3-4c9-10, …). |
+| `build_k.py` | `Builder(grid, k, names, colors)`: solves from the empty board, checks every step against the solution, merges steps into moves, writes long-form text, and `build(out, per=6)` draws start, step pictures (numbered red badges) and the solved board. Returns moves, pics (items: number, text, rule tag, level), level, hardest rule. `RULE` maps each tech to its guide tag (v0.5 chapters). |
+| `build_short.py` | `ShortBuilder`: the same with short-notation step text (the form the guide uses). |
+| `harvest2.py`, `clean.py` | Find practice examples for advanced rules on generated boards: a position where the rule gives an X that the simpler rules can't (`clean.py` checks against every simple deduction). Input `harvest_*.pkl` (generated boards), output `found2.pkl` / `clean.pkl`. |
+| `pick.py` | First good example of each basic rule from the generated boards → `ex/picked.pkl`. |
+| `agree.py` | Either-or examples where both ways agree (ch 13). |
+| `read_screenshot.py` | Reads a board screenshot: finds thick region borders and flood-fills regions, finds stars and X's. Set N, the image path and the grid's pixel box (x0, x1, y0, y1) by hand first; on the app's dark screenshots use border threshold `>=5` and a ±22 px mark window. Borders between similar colors can be missed: then sample each cell's color and split regions by color. Check the result by eye. |
+| `diagram_verify.py` | Template for a hand-made diagram (chapter 9 figures): builds the before / after / every-solution pictures **and checks by trying every placement** that the red X's never get a star and that plain exclusion doesn't explain them. Copy and change `rows`, `C` and `stars`. |
+| `make_pdf.py` | PDF from the Docs **HTML** export plus local pictures (`blobmap.json`, `pics/`) through headless Chrome. Title and file name come from the guide's first heading (fixed 2026-11-27; no longer Meowdoku). Stops if a picture is missing; prints "LINK NOT FOUND" for a Contents link it can't match. `python3 make_pdf.py [out.pdf]`. |
+| `check_pdf.py` | Checks a built PDF against `pdf/guide.html`: picture count, every internal link has a target, and **links are clickable in the PDF** (internal link areas = HTML internal links, each lands on a real page; every outside web address kept). Prints ALL OK or the problems. `python3 check_pdf.py pdf/<name>.pdf`. |
+
+Also in the Project (`claude/tools/figures/`, `puzzles/`, `tests/`, `kit1/`): figure scripts (`fig_red.py` red step pictures, `lsteps.py` the L step pictures, `tilefig.py`, `stepfig.py`, `k3sheet.py`, `polys.py`, `exfigs.py`, `fig_see.py` Figure 5.2, `fig9b.py` Figure 9.5, `fig_quick.py` Figure 4.3b, `fig_quick_v.py` Figure 4.3c), the puzzle-picture builds `p1build.py` + `p1draw.py` (Puzzle 1) and `p2s.py` + `b2.json` (Puzzle 2), `find1.py` (1★ pattern search with `kit1/engine.py`), `regress.py` (the k=1 engine against the 22 Meowdoku boards), `sound.py` (tests each counting rule never gives a wrong X). (`gentest.py` is not in the Project.)
+
+## 2. Workflow A: every board Boaz uploads (his order, 2026-11-24)
+
+1. Transcribe the grid (one letter per region) and his stars and X's (`read_screenshot.py` or by eye; ask when a color is unclear).
+2. **Mode 1 from scratch:** `BT(grid, k).solve()` → must be 'unique'. Keep the solution.
+3. **Mode 1 on his state:** `BT(grid, k).solve(placed=his_stars, xs=his_xs)`. 'none' = he has mistakes: list his wrong stars and the X's on solution stars (compare with the solution).
+4. **Mode 2** (being defined) on his state if it is right; if he has mistakes, on the empty board (or his last right state).
+5. **Mode 3** if mode 2 fails.
+6. Answer as he asks (next step only, with rule and chapter; picture when it helps). If no guide rule applies, look for the missing rule (bootstrap workflow B), one rule at a time, with his OK.
+7. Save the board in `claude/starbattle-boards.md` (grid, colors, k, date, status).
+
+When he asks only about one region's tiling, check only that region (`shapes_k.analyse`), not the whole board.
+
+## 3. Workflow B: add a solved board to Part 5
+
+1. Grid, region names and colors (sample from the screenshot, lighten if dark) into a script like `p2s.py`.
+2. `ShortBuilder(grid, k, names, colors).build('out/pN', per=7)`: it solves from the **empty** board and asserts every step is true. Read every step text; fix jumps by hand (the reason must be in the step; refer to the shape).
+3. Upload the pictures (section 5), write the section: title with size, star count and level; "Try it yourself first"; start picture; numbered steps with rule tags; pictures every ~7 moves with the list under each; solved board; one-line lesson; Contents link; back link.
+4. Update `claude/starbattle-boards.md` and the version history.
+
+## 4. Workflow C: an example for a rule
+
+- **Generated board:** `generate(n, 2, random.Random(seed))` many times → keep boards → `solve_log` → find a step with the wanted tech (`pick.py`), or one that only that rule explains (`clean.py`). Label it "Practice board (8×8, 2★)".
+- **Hand-made diagram:** copy `diagram_verify.py`; it fails with an assert if the example is wrong or if plain exclusion already explains it.
+- Before writing: one solution, the shown X's are true, the claimed rule is the simplest that works.
+
+## 5. Doc and picture recipes
+
+- Guide: Claude Doc https://claude.ai/artifact/MtB5GgCvQR2D5ofCeFyKbD, container `{"kind":"project","id":"a91be9df-336f-4cf4-8b6d-91bee0a125c8"}`, body node `630d7431-51f9`, tab/file id `6767c510-4cd1`.
+- Find text: `read` with ref `{"object":"node","id":"630d7431-51f9"}`, `engine:"prose"`, payload `{"kind":"search","text":…}` (or `"pattern"`, ≤ 256 characters; case-insensitive). A search on the file ref returns nothing. Boaz's notes: search "Boaz".
+- Edit: `update` ops. A whole-block `replace`/`delete` needs `ifHash` + `ifRev`; `"as":"text"` keeps block ids (use it for headings so Contents links stay valid). `find` must be unique; a find can't cross table cells (use a chars range from a search hit). Links only in whole-block markdown inserts or replaces.
+- Suggestions (when Boaz wants to review first): the same `update` with `"suggest":true` in the payload. Pictures can't be suggested: add them after he accepts. He can tell Claude "accept" in chat: read `{"kind":"suggestions"}` for `asOf`, then an `update` with op `{"op":"decide","suggestId":…,"verdict":"accept","asOf":…}`.
+- Picture: `mcp__claude-artifacts__upload_asset` (slug above, `shared_live: "public"`, `artifact_title: "Star Battle: The No-Guessing Guide"`) → `batch` create `{"verb":"create","object":"blob","engine":"blob","payload":{"asset":<opaque_id>}}` → insert `![alt](blob/<minted>)`. Copy the PNG to `pics/<minted>.png` and add it to `blobmap.json`. **Never guess an asset id.**
+- Export: `export` format markdown or html; the result JSON has `bytes_b64`; decode with Python.
+- Back up after each batch of changes: guide markdown + pics + blobmap + scripts in a zip.
+
+## 6. Rule tags (tech → guide chapter, v0.5)
+
+single 2a · exclusion 3 · forced 4 / 4b · shape 5 · regioninline / lineinregion 5d · pressured, forcedpressure 6a · squeeze 6b · nblock1/2 8 · shapeblock 8a · finned 8b · lineblock 9 · leftover 10 · revleft 10a · frame 11 · crosscount 11a · eitheror, whatif 13.
+
+## 7. Workflow D: guide → PDF (done 2026-11-27, v0.5: 86 pages, 72 pictures, 66 + 14 links, ALL OK)
+
+Work in its own folder (e.g. `/home/claude/pdfb`), with `make_pdf.py` and `check_pdf.py` copied in.
+
+1. **Export:** `mcp__Claude_Docs__export` with the container and file above, `format:"html"`. The result is too big for chat and is saved to a file: it is a JSON list; item 1's `text` is JSON whose `data.bytes_b64` is the HTML. Decode it to `export.html`.
+2. **Pictures:** list the unique `blob/<id>` in `export.html` (in order). For each: `mcp__Claude_Docs__read` ref `{"object":"blob","id":"<id>"}` → `value.asset`; then `mcp__claude-artifacts__read_asset` (slug above) → the PNG is saved under `/tmp/claude-tool-results/…/mcp-claude-artifacts-blob-<timestamp>-….png`. Call them in the same order as the id list and sort the saved files by the timestamp to pair them; spot-check a few with `sha256sum` against the `sha256` that `read_asset` reports. Save as `pics/<id>.png` and write `blobmap.json`. This is the slow part (~70 pictures = ~140 calls in parallel batches); if Boaz attaches the last picture zip, fetch only the new ids.
+3. **Build:** `python3 make_pdf.py` → `pdf/<Title>.pdf` (title from the guide's first heading).
+4. **Check:** `python3 check_pdf.py pdf/<name>.pdf` must print ALL OK. Then check that each link lands on its heading (compare each link target page's text with the heading; ignore "fi" ligatures in extracted text), and look at one or two pages rendered with `pdftoppm -r 50`.
+5. **Deliver:** send the PDF and `Star_Battle_Guide_v<version>_pictures.zip` (`pics/` + `blobmap.json`) with SendUserFile, with steps to save on a phone (tap the file → Share / Download → Save to Files / Downloads).

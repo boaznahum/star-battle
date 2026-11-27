@@ -1,0 +1,61 @@
+"""Mode 2: solve with the guide's rules only (ch 2-12), no last resort (no either-or, no what-if).
+
+run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print)
+  -> dict(status, steps, state, seconds)
+  status: 'solved'  - the rules alone finished the board (Logic-only)
+          'stuck'   - no guide rule applies; `state` is the stuck position (for mode 3 / rule hunting)
+          'wrong'   - a rule made a step that disagrees with the solution (a bug in that rule)
+          'limit'   - max_steps reached
+  steps: [(state_before, step)] as engine_k makes them
+Every step is checked against the solution from mode 1 (solver_bt) when one is given.
+Start from the empty board, or from Boaz's position with placed= (stars) and xs= (X's).
+"""
+import sys, time
+sys.path.insert(0, '/home/claude/sb')
+from engine_k import Board, State, find_step, apply
+
+
+def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print):
+    b = Board(grid, k)
+    st = State(b)
+    for x in placed: st.place(x)
+    st.cand -= set(xs)
+    steps = []; t0 = time.time()
+    while len(st.placed) < b.n * b.k:
+        if st.broken():
+            return dict(status='wrong', steps=steps, state=st, seconds=time.time() - t0, why='position broken')
+        if max_steps is not None and len(steps) >= max_steps:
+            return dict(status='limit', steps=steps, state=st, seconds=time.time() - t0)
+        s = find_step(st)            # book order, rules of ch 2-12 only
+        if s is None:
+            return dict(status='stuck', steps=steps, state=st, seconds=time.time() - t0)
+        if solution is not None:
+            bad = (s['place'] not in solution) if 'place' in s else bool(s['dead'] & solution)
+            if bad:
+                return dict(status='wrong', steps=steps + [(st.copy(), s)], state=st, seconds=time.time() - t0,
+                            why=f"rule {s['tech']} disagrees with the solution")
+        steps.append((st.copy(), s)); apply(st, s)
+        if log: log(f"step {len(steps)}: {s['tech']} ({time.time() - t0:.0f}s)")
+    return dict(status='solved', steps=steps, state=st, seconds=time.time() - t0)
+
+
+def report(steps, names=None):
+    """One line per step: number, rule and chapter, what it placed or X'd, and the group or lines it used."""
+    from build_k import RULE
+    from short import sc
+    def gname(g):
+        if g is None: return ''
+        k, v = g
+        return f"row {v+1}" if k == 'row' else f"column {v+1}" if k == 'col' else (names or {}).get(v, f"region {v}")
+    out = []
+    for i, (s0, s) in enumerate(steps, 1):
+        what = f"star {sc([s['place']])}" if 'place' in s else f"X {sc(s['dead'])}"
+        where = ''
+        if s.get('group') is not None: where = gname(s['group'])
+        elif 'lines' in s:
+            kind, L = s['lines']; where = f"{'rows' if kind == 'row' else 'columns'} {', '.join(str(i + 1) for i in L)}"
+            if s.get('regs'): where += ' / ' + ', '.join(gname(('reg', R)) for R in s['regs'])
+        elif 'rows' in s: where = f"rows {[i + 1 for i in s['rows']]} + columns {[j + 1 for j in s['cols']]}"
+        if 'killer' in s and 'place' not in s: where += f" (a star on {sc([s['killer']])} would break it)" if where else ''
+        out.append(f"{i}. {RULE.get(s['tech'], s['tech'])}: {what} — {where}")
+    return out
