@@ -50,7 +50,7 @@ GRID = [
 Checked: one solution (mode 1: 0.9 s).
 
 ## Board 3 — 15×15, 3★ (saved 2026-11-24)
-**Level:** empty board: mode 1.5 and mode 2 stuck after 14 steps; mode 3 not yet run (slow on 15×15).
+**Level:** empty board **1**: mode 1.5 and mode 2 stuck after 14 steps; mode 3 (what-if ≤ 3 steps) adds 6 what-if X's (r2c10, r2c7, r5c6, r5c11, r7c11, r7c12) and is still stuck after 22 steps (217 s; mode 1 58 s).
 Status: not in the guide. Mode 1: one solution (78 s). **Mode 2 (guide rules only) gets stuck after 14 steps** with 3 stars (r7c6, r7c8, r9c7) and 38 X's; every step agrees with mode 1. Not yet classified Logic-only or Trial (mode 3 not built). The stuck position is the next thing to study: find the step Boaz would take there and why mode 2 misses it.
 Boaz's screenshots that day had mistakes: stars r5c13 and r7c14 wrong; X's on solution stars r4c12, r6c13, r6c15, r7c4, r8c13, r8c15, r15c12. A later try with pink stars r6c8, r7c6, r8c8 has no solution: r6c8 is an X outside from the blue-grey tiling (green piece [r5c7-8]).
 Transcribed with `read_screenshot.py` (N=15, threshold 5) plus a color split: the thick borders between the big green (D), grey-green (N) and slate (O) were missed, so those cells were split by sampled color. Checked cell by cell against the screenshot.
