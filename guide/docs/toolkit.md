@@ -48,7 +48,7 @@ Also in `guide/sb/` (`figures/`, `puzzles/`, `tests/`, `kit1/`): figure scripts 
 4. **Mode 1 on his position:** `BT(grid, k).solve(placed=stars, xs=xs)`. List his wrong stars and the X's on solution stars, or say there are none.
 5. **Mode 2 from his position** (no-test rules first, `mode2.run`, then `mode2.report`): the step list, one picture per step (`render_k.draw`: blue = test star and what it blocks, black frames = the cells that matter, red = the step's new X or star), and a picture of where it stops or of the solved board. If he has mistakes, run it from his last right position or the empty board.
 6. **Answer:** only the next step, with its rule and chapter (and a picture when it helps), unless he asks for more.
-7. **If mode 2 solves it:** add the board (and his position, if it was from his position) to `guide/sb/data/mode12_boards.json`, run `python3 tests/mode12.py`, and commit.
+7. **If mode 2 solves it:** add the board (and his position, if it was from his position) to `guide/sb/data/mode12_boards.json`, run `python3 tests/mode12.py`, commit and push, and **ask him whether to add the board to the guide** (Part 5, workflow B).
    **If mode 2 gets stuck:** say so plainly and **discuss it with him until you are both sure mode 2 can't solve it** (a rule mode 2 has but applied in the wrong order, a step he sees that the engine misses, a missing rule). Don't hunt for a new rule or use a what-if (ch 13) without his OK. With his OK, look for the missing rule (bootstrap workflow B): prove it, test it against mode 1 on many boards, then propose it with one picture; add it only after he agrees.
 8. **When the board is finished, ask whether to add it to Part 5** (workflow B). Don't wait for him to bring it up.
 

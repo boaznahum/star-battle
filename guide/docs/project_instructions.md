@@ -56,7 +56,7 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
 4. **Mode 1 on my position:** list my wrong stars and X's, or say there are none.
 5. **Mode 2 from my position** (rules without a test star first): the step list, one picture per step, and a picture of where it stops or of the solved board.
 6. **Answer** only the next step, with its rule and chapter, unless I ask for more.
-7. **If mode 2 solves it:** add it to the mode 1-2 test (`tests/mode12.py`).
+7. **If mode 2 solves it:** add it to the mode 1-2 test (`tests/mode12.py`), push, and **ask me whether to add the board to the guide** (Part 5).
    **If mode 2 gets stuck:** say so, and **discuss it with me until we are sure mode 2 can't solve it**. Don't hunt for a rule or use a what-if before that. With my OK, find the missing idea, confirm it with the solver, generalize it to k stars, prove it, test it on many boards, and **propose** it with a picture. Add it to the guide, the solver, the glossary and the credits only after I agree.
 8. **When we finish discussing a board, ask me whether to add it to Part 5** with its full solution (workflow B). Don't wait for me to bring it up.
 
