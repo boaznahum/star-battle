@@ -31,4 +31,4 @@ forced=[x for x in res if x[2]['inside_star']]
 print('with forced stars',len(forced),[ (x[0],x[2]['ways']) for x in forced])
 withx=[x for x in res if not x[2]['inside_star'] and (x[2]['inside_x'] or x[2]['outside_x'])]
 print('others with X',len(withx), 'n6',sum(1 for x in withx if x[0]==6))
-import pickle; pickle.dump(res,open(_sb.DATA + '/k3shapes.pkl','wb'))
+import pickle; pickle.dump(res,open(_sb.data_out('k3shapes.pkl'),'wb'))

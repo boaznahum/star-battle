@@ -43,4 +43,4 @@ for gi,g in enumerate(grids):
             apply(st,s)
     if time.time()-t0>500: break
 print({r:len(v) for r,v in found.items()}, f'{time.time()-t0:.0f}s')
-pickle.dump(found,open(_sb.DATA + '/found2.pkl','wb'))
+pickle.dump(found,open(_sb.data_out('found2.pkl'),'wb'))

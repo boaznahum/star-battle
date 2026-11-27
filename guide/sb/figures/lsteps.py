@@ -47,10 +47,10 @@ def draw(path, title, red_x=(), dark_x=(), grey_x=(), stars=(), boxes=True, cs=6
     for r,k in red_stars: _star(d,X0+k*c+c/2,Y0+r*c+c/2,c*0.40,fill='#e0201c',outline='#4a0000')
     im=im.resize((W//S,H//S),Image.LANCZOS); im.save(path); return im
 s3_grey=[(0,0),(0,1),(0,2),(1,0),(1,2),(2,0),(2,2)]
-ims=[draw('/tmp/l1.png','Step 1: tile'),
-     draw('/tmp/l2.png','Step 2: X inside',red_x=[(2,1)]),
-     draw('/tmp/l3.png','Step 3: lone cell = star',dark_x=[(2,1)],red_x=s3_grey,red_stars=[(1,1)]),
-     draw('/tmp/l4.png','Step 4: X outside',dark_x=[(2,1)]+s3_grey,stars=[(1,1)],red_x=[(4,1),(4,2)])]
+ims=[draw(_sb.OUT+'/l1.png','Step 1: tile'),
+     draw(_sb.OUT+'/l2.png','Step 2: X inside',red_x=[(2,1)]),
+     draw(_sb.OUT+'/l3.png','Step 3: lone cell = star',dark_x=[(2,1)],red_x=s3_grey,red_stars=[(1,1)]),
+     draw(_sb.OUT+'/l4.png','Step 4: X outside',dark_x=[(2,1)]+s3_grey,stars=[(1,1)],red_x=[(4,1),(4,2)])]
 for i,im in enumerate(ims,1): im.save(f'{_sb.OUT}/fL_step{i}.png')
 W=sum(i.width for i in ims)+3*24; H=max(i.height for i in ims)
 out=Image.new("RGB",(W,H),"white"); x=0

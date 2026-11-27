@@ -1,4 +1,5 @@
 import sys; import _sb; sys.path.insert(0, _sb.SB + '/kit1')
+import os; os.chdir(_sb.OUT)   # pictures (also the temporary panels) go to out/
 from PIL import Image, ImageDraw
 from render_k import draw, _font, color_map
 from engine import Board, State, find_step, apply

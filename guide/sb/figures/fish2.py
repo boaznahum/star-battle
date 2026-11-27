@@ -1,4 +1,5 @@
 import sys, itertools; import _sb
+import os; os.chdir(_sb.OUT)   # pictures (also the temporary panels) go to out/
 from PIL import Image, ImageDraw
 from render_k import draw
 n=10; R=lambda r,c:(r-1,c-1)

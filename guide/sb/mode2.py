@@ -53,7 +53,11 @@ def report(steps, names=None):
         where = ''
         if s.get('group') is not None: where = gname(s['group'])
         elif 'lines' in s:
-            kind, L = s['lines']; where = f"{'rows' if kind == 'row' else 'columns'} {', '.join(str(i + 1) for i in L)}"
+            L = s['lines']
+            if len(L) == 2 and L[0] in ('row', 'col') and not isinstance(L[1], int):   # (kind, [line numbers])
+                kind, L = L; where = f"{'rows' if kind == 'row' else 'columns'} {', '.join(str(i + 1) for i in L)}"
+            else:                                                                   # [group ids] (squeeze, finned)
+                where = ', '.join(gname(g) for g in L)
             if s.get('regs'): where += ' / ' + ', '.join(gname(('reg', R)) for R in s['regs'])
         elif 'rows' in s: where = f"rows {[i + 1 for i in s['rows']]} + columns {[j + 1 for j in s['cols']]}"
         if 'killer' in s and 'place' not in s: where += f" (a star on {sc([s['killer']])} would break it)" if where else ''

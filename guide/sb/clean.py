@@ -52,4 +52,4 @@ for g in grids:
                 if extra: found[name].append((g,i,s0,s,extra))
     if all(len(v)>=4 for v in found.values()) or time.time()-t0>450: break
 print({k:len(v) for k,v in found.items()},f'{time.time()-t0:.0f}s')
-pickle.dump(found,open(_sb.DATA + '/clean.pkl','wb'))
+pickle.dump(found,open(_sb.data_out('clean.pkl'),'wb'))

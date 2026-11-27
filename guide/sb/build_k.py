@@ -2,6 +2,7 @@
 import sys, json; import _sb
 from engine_k import *
 from render_k import draw
+from solver_bt import BT
 
 RULE = {'single': 'Single cell, ch 2a', 'forced': 'Forced star, ch 4', 'exclusion': 'Exclusion, ch 3',
         'shape': 'Shapes, ch 5', 'pressured': 'Pressured exclusion, ch 6a',
@@ -67,7 +68,9 @@ def in_group(gid, cs):
 class Builder:
     def __init__(self, grid, k, names, colors):
         self.b = Board(grid, k); self.k = k; self.names = names; self.C = colors
-        self.sol = self.b.solution_cells()
+        r = BT(grid, k).solve()                  # mode 1: engine_k's solution_cells() is far too slow on 15x15 3*
+        assert r['status'] == 'unique', r['status']
+        self.sol = set(r['solutions'][0])
         ok, self.log = solve_log(self.b); assert ok is True, ok
         for s0, s in self.log:
             if 'place' in s: assert s['place'] in self.sol

@@ -1,6 +1,10 @@
 import sys,json; import _sb
 from PIL import Image
-im=Image.open('/mnt/user-data/uploads/17149993-image.jpg').convert('RGB'); print(im.size)
+import sys, os
+# Usage: python3 coach/read3.py <screenshot>   (set N and the grid's pixel box below for each new screenshot first)
+IMG = sys.argv[1] if len(sys.argv) > 1 else sys.exit('usage: python3 coach/read3.py <screenshot>  (the image is not in the repo; last used on 17149993-image.jpg)')
+if not os.path.exists(IMG): sys.exit(f'no such image: {IMG}')
+im=Image.open(IMG).convert('RGB'); print(im.size)
 N=10; x0,x1,y0,y1=40,1244,150,1430
 cw=(x1-x0)/N; ch=(y1-y0)/N
 def lum(p): return sum(p)
@@ -13,4 +17,4 @@ for r in range(N):
         row+='*' if n>120 else ('.' if n>4 else ' ')
     marks.append(row)
 for m in marks: print(m)
-json.dump(marks,open(_sb.DATA + '/m3.json','w'))
+json.dump(marks,open(_sb.data_out('m3.json'),'w'))

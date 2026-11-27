@@ -16,5 +16,5 @@ while len(boards)<cnt and time.time()-t0<500:
         ex.setdefault(s['tech'],[]).append((len(boards),i))
     if ok is not True: stuck+=1
     boards.append((b.g,ok,[s['tech'] for _,s in log]))
-pickle.dump(dict(boards=boards,ex=ex),open(f'{_sb.DATA}/harvest_{n}_{seed}.pkl','wb'))
+pickle.dump(dict(boards=boards,ex=ex),open(_sb.data_out(f'harvest_{n}_{seed}.pkl'),'wb'))
 print(n,len(boards),'boards','stuck',stuck,f'{time.time()-t0:.0f}s'); print(tot)

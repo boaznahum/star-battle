@@ -17,7 +17,7 @@ The guide itself is a Claude Doc (link and ids in `status.md`), edited in place 
 ## Rules for the code in `guide/sb`
 
 - Run scripts from `guide/sb`. Each starts with `import _sb` (path setup: `_sb.SB`, `_sb.DATA`, `_sb.OUT`). Never hard-code `/home/claude/...`.
-- Generated pictures go to `guide/sb/out/` (ignored by git). A picture that goes into the guide is copied to `guide/sb/pics/<blob id>.png` and added to `blobmap.json`.
+- Everything a script generates goes to `guide/sb/out/` (ignored by git): pictures, temporary panels, and data files via `_sb.data_out(name)` (→ `out/data/`). Only `--save` writes data into `guide/sb/data/`; commit it when you do. Never write to `/tmp` or the current folder. A picture that goes into the guide is copied to `guide/sb/pics/<blob id>.png` and added to `blobmap.json`.
 - Solver modes: mode 1 = `solver_bt.py` (backtracking, the truth), mode 2 = `mode2.py` (guide rules only, each step checked against mode 1). Every new rule or figure claim is checked against mode 1.
 - Checks before pushing engine changes: all `figures/*.py` (their asserts), `tests/regress.py` (~30 s), `tests/sound.py` (~6 min).
 - New boards: add to `guide/docs/boards.md` and their data to `guide/sb/data/`.
