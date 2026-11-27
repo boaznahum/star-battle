@@ -1,9 +1,9 @@
-import sys,pickle; sys.path.insert(0,'/home/claude/sb')
+import sys,pickle; import _sb
 from engine_k import *
-got=pickle.load(open('ex/picked.pkl','rb'))
-c=pickle.load(open('clean.pkl','rb'))
+got=pickle.load(open(_sb.DATA + '/ex/picked.pkl','rb'))
+c=pickle.load(open(_sb.DATA + '/clean.pkl','rb'))
 got['leftover']=c['leftover'][0][:4]; got['revleft']=c['revleft'][0][:4]; got['frame']=c['frame'][1][:4]; got['crosscount']=c['crosscount'][0][:4]
-pickle.dump(got,open('ex/all.pkl','wb'))
+pickle.dump(got,open(_sb.DATA + '/ex/all.pkl','wb'))
 def rc(x): return f"r{x[0]+1}c{x[1]+1}"
 for t,(g,i,s0,s) in got.items():
     print('=====',t,len(g),'step',i,'stars',sorted(rc(x) for x in s0.placed))

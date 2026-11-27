@@ -1,3 +1,4 @@
+import _sb
 from PIL import Image
 im=Image.open('/mnt/user-data/uploads/49728f2c-image.jpg').convert('RGB'); W,H=im.size; print(W,H)
 N=14; x0,x1,y0,y1=5,1286,210,1496
@@ -39,7 +40,7 @@ for r in range(N):
     n=sum(dark(im.getpixel((cx+dx,cy+dy))) for dx in range(-30,31,2) for dy in range(-30,31,2))
     marks[(r,c)]='*' if n>150 else ('.' if n>3 else ' ')
 for r in range(N): print("".join(marks[(r,c)] for c in range(N)))
-import json; json.dump(dict(grid=["".join(x) for x in lab],marks=["".join(marks[(r,c)] for c in range(N)) for r in range(N)]),open('b2.json','w'))
+import json; json.dump(dict(grid=["".join(x) for x in lab],marks=["".join(marks[(r,c)] for c in range(N)) for r in range(N)]),open(_sb.DATA + '/b2.json','w'))
 # colors
 for Lt in letters[:L]:
     cells=[(r,c) for r in range(N) for c in range(N) if lab[r][c]==Lt]

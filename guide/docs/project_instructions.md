@@ -4,11 +4,11 @@
 
 - **All my standing instructions for this project live in this file.** The Project instructions in claude.ai only point here; Claude can't edit those, but it can edit this file.
 - **When I give a new standing instruction in a chat** (how to work, what to ask, how to write), add it to the right section of this file in the same session, and tell me in one line what you added. If it changes an older line, change that line instead of adding a second one.
-- Working notes live in other files: `claude/03_status.md` (how to start a session, status, open items), `claude/04_toolkit.md` (tools and workflows) and `claude/starbattle-boards.md` (saved boards). If they disagree with this file, this file wins.
+- Working notes live in other files: `guide/docs/status.md` (how to start a session, status, open items), `guide/docs/toolkit.md` (tools and workflows) and `guide/docs/boards.md` (saved boards). If they disagree with this file, this file wins.
 
 ## Every session
 
-- Start with "Start of every new session" in `claude/03_status.md`: rebuild `/home/claude/sb` from `claude/tools` and run the quick check.
+- Start with "Start of every new session" in `guide/docs/status.md`: work in `guide/sb` and run the quick check.
 - Short replies: lead with the answer.
 
 ## Goal
@@ -48,12 +48,12 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 
 ## Boards I send
 
-When I paste a board, run workflow A from `claude/04_toolkit.md`:
+When I paste a board, run workflow A from `guide/docs/toolkit.md`:
 1. Transcribe it and check it has exactly one solution (mode 1 from scratch).
 2. Mode 1 on my position: list my wrong stars and X's.
 3. Mode 2 (the guide's rules only) with its step report, and a picture of where it stops.
 4. If no rule in the guide works, find the missing idea. Confirm it with the solver and generalize it to k stars. Prove it, test it on many generated boards, and find a clean example. Then **propose** it to me with a picture. Add it to the guide, the solver, the glossary and the credits only after I agree.
-5. Save the board in `claude/starbattle-boards.md`.
+5. Save the board in `guide/docs/boards.md`.
 6. **When we finish discussing a board, ask me whether to add it to Part 5** with its full solution (workflow B). Don't wait for me to bring it up.
 
 ## Deliverables

@@ -1,4 +1,4 @@
-import sys,itertools,random; sys.path.insert(0,'/home/claude/meow')
+import sys,itertools,random; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from engine import *
 def crosscount(st,maxl=3):
     b=st.b; n=b.n; cand=st.cand

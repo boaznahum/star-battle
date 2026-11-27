@@ -1,5 +1,5 @@
 """Figures 8.3a/8.3b: N-block on Board 5 (15x15, 3*): columns 11-15 by regions (after r5c12 blocks r6c11), columns 6-10 by needs."""
-import sys, json; sys.path.insert(0, '/home/claude/sb')
+import sys, json; import _sb
 import numpy as np
 from PIL import Image, ImageDraw
 from render_k import draw, _font
@@ -7,7 +7,7 @@ from b6 import GRID, STARS, XS
 from engine_k import Board, State
 b = Board(GRID, 3)
 # region colors: median screenshot color per region, lightened 30%
-raw = json.load(open('/home/claude/b6_raw.json')); cols = np.array(raw['cols'])
+raw = json.load(open(_sb.DATA + '/b6_raw.json')); cols = np.array(raw['cols'])
 COL = {}
 for R in b.regs:
     c = np.median([cols[r][k] for r in range(15) for k in range(15) if GRID[r][k] == R], axis=0)

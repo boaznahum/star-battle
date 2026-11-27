@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/sb')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from render_k import _font
 R0,C0,NR,NC=2,5,5,6          # rows 2-6, columns 5-10
@@ -52,4 +52,4 @@ ims=[panel('1. Tips r4c6, r3c9\n(fewest open neighbours)',nbox=0,tips=[(4,6),(3,
 w,h=ims[0].size; g=24
 out=Image.new('RGB',(3*w+2*g,2*h+g),'white')
 for i,im in enumerate(ims): out.paste(im,((i%3)*(w+g),(i//3)*(h+g)))
-out.save('/home/claude/sb/b3/bluegrey_tiling.png'); print(out.size)
+out.save(_sb.OUT + '/bluegrey_tiling.png'); print(out.size)

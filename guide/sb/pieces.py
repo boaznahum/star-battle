@@ -1,6 +1,6 @@
 """Counting with pieces (Boaz's idea, 2026-11-25): in the N-block, a region with an exact tiling
 (as many pieces as its need) may be counted as its pieces, each holding exactly 1 star."""
-import sys, itertools; sys.path.insert(0, '/home/claude/sb')
+import sys, itertools; import _sb
 from engine_k import *
 from engine_k import _free
 

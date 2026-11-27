@@ -1,4 +1,4 @@
-import sys, json; sys.path.insert(0,'/home/claude/sb')
+import sys, json; import _sb
 from engine_k import *
 from render_k import draw
 from p1draw import G, C
@@ -35,7 +35,7 @@ M=[
 ]
 assert sorted(i for m in M for i in m[0])==list(range(1,len(log)+1))
 chunks=[(0,4),(4,8),(8,12),(12,17),(17,21),(21,26)]
-out='/home/claude/sb/out/p1'
+out=_sb.SB + '/out/p1'
 draw(G,out+'_start.png',colors=C,cs=52)
 doneX=set(); stars=[]; pics=[]
 for ci,(a,z) in enumerate(chunks):

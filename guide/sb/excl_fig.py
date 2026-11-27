@@ -3,7 +3,7 @@ A: a test star (blue ring) and the region cells it blocks (blue X).
 B: the cells left, tiled into colored boxes: fewer boxes than the need -> the test cell gets an X.
 excl_figure(region, test, blocked, pieces, path, need, rows=(r0,nr), cols=(c0,nc), dark_x=())
   region: set of (r, c) 1-based; pieces: [(fill, dark, (box_top_r, box_left_c), cells)]"""
-import sys; sys.path.insert(0, '/home/claude/sb')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from render_k import _font, _star
 from shapes_k import placements

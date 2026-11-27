@@ -1,6 +1,6 @@
-import sys,pickle; sys.path.insert(0,'/home/claude/sb')
+import sys,pickle; import _sb
 from engine_k import *
-f=pickle.load(open('clean.pkl','rb'))
+f=pickle.load(open(_sb.DATA + '/clean.pkl','rb'))
 def rc(x): return f"r{x[0]+1}c{x[1]+1}"
 for k,v in f.items():
     for j,(g,i,s0,s,extra) in enumerate(v):

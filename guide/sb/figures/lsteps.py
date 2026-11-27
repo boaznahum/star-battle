@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/sb')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from render_k import _star, _font
 RED, BLUE = "#f2a3a3", "#8fc7f0"
@@ -51,8 +51,8 @@ ims=[draw('/tmp/l1.png','Step 1: tile'),
      draw('/tmp/l2.png','Step 2: X inside',red_x=[(2,1)]),
      draw('/tmp/l3.png','Step 3: lone cell = star',dark_x=[(2,1)],red_x=s3_grey,red_stars=[(1,1)]),
      draw('/tmp/l4.png','Step 4: X outside',dark_x=[(2,1)]+s3_grey,stars=[(1,1)],red_x=[(4,1),(4,2)])]
-for i,im in enumerate(ims,1): im.save(f'ex/fL_step{i}.png')
+for i,im in enumerate(ims,1): im.save(f'{_sb.OUT}/fL_step{i}.png')
 W=sum(i.width for i in ims)+3*24; H=max(i.height for i in ims)
 out=Image.new("RGB",(W,H),"white"); x=0
 for i in ims: out.paste(i,(x,0)); x+=i.width+24
-out.save('ex/fL_steps.png'); print(out.size)
+out.save(_sb.OUT + '/fL_steps.png'); print(out.size)

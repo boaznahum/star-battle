@@ -1,4 +1,4 @@
-import sys, json; sys.path.insert(0,'/home/claude/meow')
+import sys, json; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from engine import *
 from render import draw
 HEX={'P':'#efb8d0','D':'#de8cb5','R':'#c97878','O':'#f1b07a','Y':'#debd62','G':'#b7d89b','T':'#6ab4b3','B':'#83b9e2','S':'#acbdd6','N':'#6478b0','V':'#977ed1','W':'#a6734f'}

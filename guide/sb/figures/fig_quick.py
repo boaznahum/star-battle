@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/sb')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from engine_k import tilings, run_bound
 from render_k import draw_fragment, draw, _font
@@ -42,4 +42,4 @@ d.line([bx,top,bx,top+5*40],fill=RED,width=4)
 for yy in (top,top+5*40): d.line([bx-10,yy,bx,yy],fill=RED,width=4)
 d.text((bx+6,top+100),'5 rows',fill=RED,font=_font(16),anchor='lm')
 Hh=max(A.height,B.height); O=Image.new('RGB',(A.width+B.width+40,Hh),'white')
-O.paste(A,(0,(Hh-A.height)//2)); O.paste(B,(A.width+40,0)); O.save('/home/claude/sb/b3/f4_3b_quick.png'); print(O.size)
+O.paste(A,(0,(Hh-A.height)//2)); O.paste(B,(A.width+40,0)); O.save(_sb.OUT + '/f4_3b_quick.png'); print(O.size)

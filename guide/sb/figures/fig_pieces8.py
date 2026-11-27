@@ -1,11 +1,11 @@
 """Figure 8.3d: counting with pieces (Boaz's idea), practice board 8x8 2*: rows 7-8, X r6c6."""
-import sys, pickle; sys.path.insert(0, '/home/claude/sb')
+import sys, pickle; import _sb
 from PIL import Image, ImageDraw
 from engine_k import Board, State, find_step
 from pieces import rule_nblock_pieces, exact_pieces
 from render_k import draw
 from solver_bt import BT
-G, k, pl, cand = pickle.load(open('/home/claude/ex8.pkl', 'rb'))
+G, k, pl, cand = pickle.load(open(_sb.DATA + '/ex8.pkl', 'rb'))
 b = Board(G, k); st = State(b, cand, pl)
 sol = BT(G, k).solve()['solutions'][0]
 assert find_step(st) is None                       # no guide rule applies (mode 2 stuck)

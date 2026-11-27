@@ -1,5 +1,5 @@
 # Figure 4.3c: the V shape (needs 2) passes all three quick checks but needs 3 boxes.
-import sys; sys.path.insert(0,'/home/claude/sb')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from engine_k import tilings, run_bound
 from shapes_k import placements
@@ -22,4 +22,4 @@ for (r0,c0),col in (((0,0),'#e0503a'),((0,2),'#2f7de1'),((2,0),'#2aa05a')):
     o=5; x,y=X0+c0*70,Y0+r0*70
     d.rounded_rectangle([x+o,y+o,x+140-o,y+140-o],radius=8,outline=col,width=5)
 d.text((8,6),'Needs 2, passes all 3 checks,',fill='#222',font=_font(18)); d.text((8,32),'3 tips don\'t touch: 3 boxes',fill='#222',font=_font(18))
-A.save('/home/claude/sb/b3/f4_3c_v.png'); print(A.size,'checks pass, min boxes 3')
+A.save(_sb.OUT + '/f4_3c_v.png'); print(A.size,'checks pass, min boxes 3')

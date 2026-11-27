@@ -1,7 +1,7 @@
-import sys,pickle; sys.path.insert(0,'/home/claude/sb')
+import sys,pickle; import _sb
 from engine_k import *
 from render_k import draw
-got=pickle.load(open('ex/picked.pkl','rb')); c=pickle.load(open('clean.pkl','rb'))
+got=pickle.load(open(_sb.DATA + '/ex/picked.pkl','rb')); c=pickle.load(open(_sb.DATA + '/clean.pkl','rb'))
 def rc(x): return f"r{x[0]+1}c{x[1]+1}"
 def pic(name,g,s0,new=(),frames=(),test=None,star=None):
     xs=[x for x in Board(g,2).cells if x not in s0.cand and x not in s0.placed]
@@ -12,7 +12,7 @@ def pic(name,g,s0,new=(),frames=(),test=None,star=None):
     lx=[]
     if star:
         t=s0.copy(); t.place(star); lx=sorted(s0.cand-t.cand-{star})
-    draw(g,f'ex/{name}.png',cats=cats,xs=xs,new_xs=sorted(new),frames=sorted(frames),light_xs=lx,cs=48,**kw)
+    draw(g,f'{_sb.OUT}/{name}.png',cats=cats,xs=xs,new_xs=sorted(new),frames=sorted(frames),light_xs=lx,cs=48,**kw)
     b=Board(g,2); sol=b.solution_cells()
     assert not set(new)&sol and (star is None or star in sol)
 E={}

@@ -1,4 +1,4 @@
-import sys,pickle,glob,time,random; sys.path.insert(0,'/home/claude/sb')
+import sys,pickle,glob,time,random; import _sb
 from engine_k import *
 rc=lambda x:f"r{x[0]+1}c{x[1]+1}"
 def follow(st,x,depth):
@@ -30,7 +30,7 @@ def scan(g,k=2):
         apply(st,s)
     return out
 grids=[]
-for f in sorted(glob.glob('harvest_*.pkl')):
+for f in sorted(glob.glob(_sb.DATA + '/harvest_*.pkl')):
     d=pickle.load(open(f,'rb')); grids+=[g for g,_,_ in d['boards']]
 t0=time.time(); res=[]
 for g in grids:
@@ -41,4 +41,4 @@ while time.time()-t0<420 and len([r for r in res if len(r['g'])==8])<3:
     b=generate(8,2,rng)
     if b: res+=scan(b.grid if hasattr(b,'grid') else b.g)
 for r in res: print(len(r['g']),r['gid'],[rc(x) for x in r['ways']],'depth',r['depth'],'dead',[rc(x) for x in r['dead']],'stars',[rc(x) for x in r['stars']])
-pickle.dump(res,open('agree.pkl','wb')); print(len(res),time.time()-t0)
+pickle.dump(res,open(_sb.DATA + '/agree.pkl','wb')); print(len(res),time.time()-t0)

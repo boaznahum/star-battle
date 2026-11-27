@@ -1,4 +1,4 @@
-import sys,time,random; sys.path.insert(0,'/home/claude/sb')
+import sys,time,random; import _sb
 from engine_k import *
 rng=random.Random(1)
 for n in (8,10):

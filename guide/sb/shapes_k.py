@@ -118,7 +118,7 @@ def best_tiling(cells, s):
     fit in one 2x2 box (so each piece holds exactly one star). Prefers tilings with lone cells.
     Returns a list of sets, or None when no such tiling exists."""
     import sys
-    sys.path.insert(0, '/home/claude/sb')
+    import _sb
     from engine_k import tilings
     a = analyse(cells, s)
     if a['impossible']: return None
@@ -136,7 +136,7 @@ def draw_sheet(items, path, s, cols=4, cs=40, label_font=18):
     """items: list of (name, cells). Draws each shape with a 1-cell white ring, black stars,
     red X's inside and outside. Shapes that cannot hold s stars are drawn with a grey label."""
     import sys
-    sys.path.insert(0, '/home/claude/sb')
+    import _sb
     from render_k import draw_fragment, _font
     from PIL import Image, ImageDraw
     tiles = []

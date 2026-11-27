@@ -1,9 +1,9 @@
-import sys,pickle,glob,json; sys.path.insert(0,'/home/claude/sb')
+import sys,pickle,glob,json; import _sb
 from engine_k import *
 from render_k import draw
 want=['forced','exclusion','shape','regioninline','lineinregion','pressured','squeeze','nblock1','nblock2','shapeblock','finned','eitheror','whatif']
 grids=[]
-for f in ['harvest_8_7.pkl','harvest_10_11.pkl']:
+for f in [_sb.DATA + '/harvest_8_7.pkl', _sb.DATA + '/harvest_10_11.pkl']:
     d=pickle.load(open(f,'rb')); grids+=[g for g,_,_ in d['boards']]
 got={}
 for g in grids:
@@ -15,4 +15,4 @@ for g in grids:
             got[t]=(g,i,s0,s)
     if len(got)==len(want): break
 print(sorted(got), set(want)-set(got))
-pickle.dump(got,open('ex/picked.pkl','wb'))
+pickle.dump(got,open(_sb.DATA + '/ex/picked.pkl','wb'))

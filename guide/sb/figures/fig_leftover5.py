@@ -1,12 +1,12 @@
 """Figure 10.1a: the leftover as a group, Board 5 (15x15, 3*), Boaz's position of 2026-11-25 00:57."""
-import sys; sys.path.insert(0, '/home/claude/sb')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from b6 import GRID
 from engine_k import Board, State, capacity
 from render_k import draw
 from solver_bt import BT
 import fig_nblock5 as F
-m = open('/home/claude/sb/data/board5_marks_1125.txt').read().split()
+m = open(_sb.DATA + '/board5_marks_1125.txt').read().split()
 b = Board(GRID, 3); st = State(b)
 for r in range(15):
     for c in range(15):

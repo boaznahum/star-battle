@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'.')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from render_k import _font
 CS=56; M=44
@@ -34,4 +34,4 @@ ps=[panel('1. Find a tip: r2c1\n(only one purple neighbour)',dots=[(1,0)],cells=
 W=sum(p.width for p in ps[:3])+40; H=ps[0].height*2+20
 im=Image.new('RGB',(W,H),'white')
 for i,p in enumerate(ps): im.paste(p,((i%3)*(p.width+20),(i//3)*(p.height+20)))
-im.save('ex/tiling_steps.png'); print(im.size)
+im.save(_sb.OUT + '/tiling_steps.png'); print(im.size)

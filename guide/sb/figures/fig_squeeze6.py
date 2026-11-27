@@ -1,11 +1,11 @@
 """Figure 6.3a: squeeze on r2c3, Board 6 (10x10, 2*), Boaz's position of 2026-11-26.
 Inputs: data/board6.json (grid G and marks from the screenshot), the screenshot for colors (optional)."""
-import sys, json; sys.path.insert(0, '/home/claude/sb')
+import sys, json; import _sb
 from PIL import Image, ImageDraw
 from engine_k import Board, State
 from render_k import draw
 from solver_bt import BT
-d = json.load(open('/home/claude/sb/data/board6.json')); G = d['G']; m = d['marks']
+d = json.load(open(_sb.DATA + '/board6.json')); G = d['G']; m = d['marks']
 S = [(r, c) for r in range(10) for c in range(10) if m[r][c] == '*']
 X = [(r, c) for r in range(10) for c in range(10) if m[r][c] == '.']
 # region colors sampled from Boaz's screenshot (2026-11-26), lightened 30%

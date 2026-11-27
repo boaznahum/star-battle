@@ -1,4 +1,4 @@
-import sys, random, time, pickle; sys.path.insert(0,'/home/claude/sb')
+import sys, random, time, pickle; import _sb
 from engine_k import *; from pieces import *; from solver_bt import BT
 rng=random.Random(int(sys.argv[1])); n=int(sys.argv[2]); k=int(sys.argv[3]); T=float(sys.argv[4])
 t0=time.time(); found=[]; nb=0; stuck=0
@@ -19,4 +19,4 @@ while time.time()-t0<T:
             break
         apply(st,s)
 print(f'n={n} k={k}: {nb} boards, {stuck} stuck, pieces unlock {len(found)}', flush=True)
-pickle.dump(found,open(f'/home/claude/hunt_{n}_{k}_{sys.argv[1]}.pkl','wb'))
+pickle.dump(found,open(f'{_sb.DATA}/hunt_{n}_{k}_{sys.argv[1]}.pkl','wb'))

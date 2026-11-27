@@ -11,7 +11,7 @@ Every step is checked against the solution from mode 1 (solver_bt) when one is g
 Start from the empty board, or from Boaz's position with placed= (stars) and xs= (X's).
 """
 import sys, time
-sys.path.insert(0, '/home/claude/sb')
+import _sb
 from engine_k import Board, State, find_step, apply
 
 

@@ -1,4 +1,4 @@
-import sys,itertools; sys.path.insert(0,'/home/claude/meow')
+import sys,itertools; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from engine import *
 def finned(st,Ns=(3,4)):
     b=st.b

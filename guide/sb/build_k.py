@@ -1,5 +1,5 @@
 """Generic Part 5 puzzle builder for k-star boards: solve from empty, merge steps, write text, draw pictures."""
-import sys, json; sys.path.insert(0, '/home/claude/sb')
+import sys, json; import _sb
 from engine_k import *
 from render_k import draw
 

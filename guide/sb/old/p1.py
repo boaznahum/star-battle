@@ -1,4 +1,4 @@
-import sys, time; sys.path.insert(0,'/home/claude/sb')
+import sys, time; import _sb
 from engine_k import *
 G=["PPPAAAGGGG","PPPPGGGSGG","PPPPPPSSGG","PPPPPPSGGG","PPBPMTTGGG",
    "QPBPMMTTTT","QRBPRMYYTT","QRBPRYYYTT","RRRRRRRYTY","RRRRRRYYYY"]

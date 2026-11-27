@@ -1,4 +1,4 @@
-import sys,time,pickle,glob; sys.path.insert(0,'/home/claude/sb')
+import sys,time,pickle,glob; import _sb
 from engine_k import *
 SIMPLE={'single','forced','inline','exclusion','forcedpressure','squeeze','counting','shapeblock'}
 # note: 'counting' in find_step runs nblock first and lineblock/leftover later; restrict counting to nblock
@@ -19,7 +19,7 @@ RULES={'lineblock':lambda st: rule_counting(st,which=('lineblock',)),
  'revleft':rule_revleft,'frame':rule_frame,'crosscount':rule_crosscount,
  'finned':lambda st: rule_squeeze(st,finned=True)}
 grids=[]
-for f in glob.glob('harvest_*.pkl'):
+for f in glob.glob(_sb.DATA + '/harvest_*.pkl'):
     d=pickle.load(open(f,'rb')); grids+=[g for g,_,_ in d['boards']]
 found={r:[] for r in RULES}
 t0=time.time()
@@ -43,4 +43,4 @@ for gi,g in enumerate(grids):
             apply(st,s)
     if time.time()-t0>500: break
 print({r:len(v) for r,v in found.items()}, f'{time.time()-t0:.0f}s')
-pickle.dump(found,open('found2.pkl','wb'))
+pickle.dump(found,open(_sb.DATA + '/found2.pkl','wb'))

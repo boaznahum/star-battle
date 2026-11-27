@@ -1,5 +1,5 @@
 """Figure 6.2a: pressured exclusion, rule (b), Board 5 (15x15, 3*): slate needs 2, column 1 needs 1."""
-import sys; sys.path.insert(0, '/home/claude/sb')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from b6 import GRID, STARS, XS
 from engine_k import capacity

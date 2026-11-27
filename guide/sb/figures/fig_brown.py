@@ -1,5 +1,5 @@
 """Figure 4.3d: brown region 14 (real board, 15x15, 3*): tiling needs 4 boxes; test a star, then tile what's left."""
-import sys; sys.path.insert(0, '/home/claude/sb')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from render_k import _font, _star
 from engine_k import Board, State, capacity
@@ -78,4 +78,4 @@ W, H = a.size
 out = Image.new('RGB', (2*W+20, 2*H+20), 'white')
 for i, p in enumerate((a, b, cc, dd)):
     out.paste(p, ((i % 2)*(W+20), (i//2)*(H+20)))
-out.save('/home/claude/sb/out/fig4_3d.png'); print('ok', out.size)
+out.save(_sb.SB + '/out/fig4_3d.png'); print('ok', out.size)

@@ -1,4 +1,4 @@
-exec(open('s3.py').read().split("s=find_step(st)")[0].replace("print(","(lambda *a,**k:None)("))
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 's3.py')).read().split("s=find_step(st)")[0].replace("print(","(lambda *a,**k:None)("))
 st.cand.discard((7,7))
 for i in range(4):
     s=find_step(st)

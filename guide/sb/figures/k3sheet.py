@@ -1,6 +1,6 @@
-import sys,pickle; sys.path.insert(0,'.')
+import sys,pickle; import _sb
 from shapes_k import analyse, draw_sheet, normalise
-res=pickle.load(open('k3shapes.pkl','rb'))
+res=pickle.load(open(_sb.DATA + '/k3shapes.pkl','rb'))
 items=[]
 # order: 5-cell, then 6-cell by ways
 for n in (5,6):
@@ -11,7 +11,7 @@ extra={'2×5':[(r,c) for r in range(2) for c in range(5)],'3×3':[(r,c) for r in
 for k,v in extra.items():
     a=analyse(v,3); print(k,a['ways'],a['inside_star'],a['inside_x'],a['outside_x'])
     items.append((f"{k} ({a['ways']} ways)",v))
-draw_sheet(items,'ex/shapes3.png',3,cols=5,cs=34,label_font=16)
+draw_sheet(items,_sb.OUT + '/shapes3.png',3,cols=5,cs=34,label_font=16)
 print(len(items))
 for name,p in items[:23]:
     a=analyse(p,3); print(name,'stars',len(a['inside_star']),'inX',len(a['inside_x']),'outX',len(a['outside_x']))

@@ -1,7 +1,7 @@
-import sys,json; sys.path.insert(0,'/home/claude/sb')
+import sys,json; import _sb
 from engine_k import *
 G=["PPPAAAGGGG","PPPPGGGSGG","PPPPPPSSGG","PPPPPPSGGG","PPBPMTTGGG","QPBPMMTTTT","QRBPRMYYTT","QRBPRYYYTT","RRRRRRRYTY","RRRRRRYYYY"]
-M=json.load(open('m4.json'))
+M=json.load(open(_sb.DATA + '/m4.json'))
 b=Board(G,2); sol=b.solution_cells()
 stars={(r,c) for r in range(10) for c in range(10) if M[r][c]=='*'}
 xs={(r,c) for r in range(10) for c in range(10) if M[r][c]=='.'}

@@ -2,19 +2,22 @@
 
 How to rebuild the working folder and use every tool. Written 2026-11-24 (guide v0.5, rev 892); board workflow and mode 1 added the same day. PDF recipe (section 7) and `check_pdf.py` added 2026-11-27.
 
-## 0. Setting up a new session
+## 0. Setting up a new session (repo, from 2026-11-27)
 
-1. **Best:** Boaz attaches `starbattle_toolkit_v0.5.zip`. Unzip it into `/home/claude/sb`, so every script's `sys.path.insert(0, '/home/claude/sb')` works:
-   `mkdir -p /home/claude/sb && cd /home/claude/sb && unzip -o /mnt/user-data/uploads/<zip>`.
-   The zip holds all scripts, `kit1/` (the 1★ Meowdoku engine and boards), `data/` (generated boards and found examples, pickles), `pics/` (every guide picture named by blob id), `blobmap.json`, and `guide_v0.5b.md` (the guide text).
-2. **Without the zip (the normal case):** `project_read` every file under `claude/tools/` (including `figures/`, `puzzles/`, `tests/`) and write it **flat** into `/home/claude/sb/<file name>`; write `claude/tools/kit1/engine.py` to `/home/claude/sb/kit1/engine.py`. That restores every script. Not in the Project:
-   - **Pictures:** they live in the guide. To get one, read its blob (`mcp__Claude_Docs__read` with ref `{"object":"blob","id":"<blob id>"}`) to get its asset id, then fetch it with the artifacts `read_asset` tool. Only needed for the PDF or for editing an old picture; new pictures are drawn fresh. Boaz may also attach the latest picture zip (`Star_Battle_Guide_v<version>_pictures.zip`, holds `pics/` + `blobmap.json`): unzip it and fetch only the pictures added since.
-   - **Data pickles** (generated boards, found examples): regenerate them with `generate(n, k, random.Random(seed))` and `harvest2.py` / `clean.py` / `pick.py`.
-   - **`kit1/meowdoku-boards.md`** (for `regress.py`): in the zip only, and needed only for the 1★ regression test.
-3. `pip install pillow --break-system-packages` if PIL is missing. The fonts are DejaVu (`/usr/share/fonts/truetype/dejavu`).
-4. Quick check: `cd /home/claude/sb && python3 -c "from engine_k import *; import random; b=generate(8,2,random.Random(1)); print(b.g, solve_log(b)[0])"`.
+Everything is in the repo under `guide/sb` (the old `/home/claude/sb`); nothing to download or rebuild.
 
-## 1. Tools in `claude/tools/` (and in the zip)
+- **Run every script from `guide/sb`:** `cd guide/sb && python3 figures/fig_brown.py`. Each script starts with `import _sb`, which puts `guide/sb` and its subfolders (`figures/`, `puzzles/`, `tests/`, `coach/`) on `sys.path`. In your own scripts use `_sb.SB`, `_sb.DATA` and `_sb.OUT` instead of fixed paths.
+- **Layout:** core modules at `guide/sb/` (engine_k, solver_bt, mode2, pieces, render_k, shapes_k, build_k, short…); `figures/` figure scripts; `puzzles/` Part 5 puzzle builds and board files (`b6.py`); `tests/` regress, sound, gentest, find1, hunt; `coach/` board-coaching scripts; `kit1/` the 1★ Meowdoku kit; `old/` superseded scripts.
+- **Data:** `guide/sb/data/` (generated boards `harvest_*.pkl`, `clean.pkl`, `found2.pkl`, `agree.pkl`, `k3shapes.pkl`, `ex/picked.pkl`, `ex8.pkl`, board files `b2.json`, `b6_raw.json`, `board5_marks_1125.txt`, `board6.json`, `m3.json`, `m4.json`). Scripts read and write it through `_sb.DATA`.
+- **Pictures:** `guide/sb/pics/<blob id>.png` + `guide/sb/blobmap.json` (the guide's pictures as of 24 Nov). New pictures go to `guide/sb/out/` (not in git); copy the ones that go into the guide to `pics/` and add them to `blobmap.json`.
+- **Guide text versions:** `guide/text/` (v0.3–v0.5b markdown exports). The live guide is still the Claude Doc (section 5).
+- **Old working files:** `guide/archive/` (pictures and outputs from earlier sessions, original folder names).
+- `pip install pillow numpy --break-system-packages` if missing (`requirements.txt`). Fonts: DejaVu (`/usr/share/fonts/truetype/dejavu`).
+- **Quick check:** `cd guide/sb && python3 -c "import _sb; from engine_k import *; import random; b=generate(8,2,random.Random(1)); print(b.g, solve_log(b)[0])"` → prints a grid and `True`.
+- **Full check:** every `figures/*.py` (their asserts recheck the claims against the solver), `tests/regress.py` (~30 s), `tests/sound.py` (~6 min).
+- Scripts that read a screenshot (`read_screenshot.py`, `coach/read3.py`, `coach/read4.py`) still point at the upload path of that day's image: change it each time.
+
+## 1. Tools in `guide/sb/`
 
 | File | What it does |
 | --- | --- |
@@ -33,7 +36,7 @@ How to rebuild the working folder and use every tool. Written 2026-11-24 (guide 
 | `make_pdf.py` | PDF from the Docs **HTML** export plus local pictures (`blobmap.json`, `pics/`) through headless Chrome. Title and file name come from the guide's first heading (fixed 2026-11-27; no longer Meowdoku). Stops if a picture is missing; prints "LINK NOT FOUND" for a Contents link it can't match. `python3 make_pdf.py [out.pdf]`. |
 | `check_pdf.py` | Checks a built PDF against `pdf/guide.html`: picture count, every internal link has a target, and **links are clickable in the PDF** (internal link areas = HTML internal links, each lands on a real page; every outside web address kept). Prints ALL OK or the problems. `python3 check_pdf.py pdf/<name>.pdf`. |
 
-Also in the Project (`claude/tools/figures/`, `puzzles/`, `tests/`, `kit1/`): figure scripts (`fig_red.py` red step pictures, `lsteps.py` the L step pictures, `tilefig.py`, `stepfig.py`, `k3sheet.py`, `polys.py`, `exfigs.py`, `fig_see.py` Figure 5.2, `fig9b.py` Figure 9.5, `fig_quick.py` Figure 4.3b, `fig_quick_v.py` Figure 4.3c), the puzzle-picture builds `p1build.py` + `p1draw.py` (Puzzle 1) and `p2s.py` + `b2.json` (Puzzle 2), `find1.py` (1★ pattern search with `kit1/engine.py`), `regress.py` (the k=1 engine against the 22 Meowdoku boards), `sound.py` (tests each counting rule never gives a wrong X). (`gentest.py` is not in the Project.)
+Also in `guide/sb/` (`figures/`, `puzzles/`, `tests/`, `kit1/`): figure scripts (`fig_red.py` red step pictures, `lsteps.py` the L step pictures, `tilefig.py`, `stepfig.py`, `k3sheet.py`, `polys.py`, `exfigs.py`, `fig_see.py` Figure 5.2, `fig9b.py` Figure 9.5, `fig_quick.py` Figure 4.3b, `fig_quick_v.py` Figure 4.3c), the puzzle-picture builds `p1build.py` + `p1draw.py` (Puzzle 1) and `p2s.py` + `data/b2.json` (Puzzle 2), `find1.py` (1★ pattern search with `kit1/engine.py`), `regress.py` (the k=1 engine against the 22 Meowdoku boards), `sound.py` (tests each counting rule never gives a wrong X). `gentest.py`, `hunt.py` (generated 2★ boards where mode 2 is stuck and `pieces.py` gives the next X; writes `data/hunt_<n>_<k>_<seed>.pkl`).
 
 ## 2. Workflow A: every board Boaz uploads (his order, 2026-11-24)
 
@@ -43,7 +46,7 @@ Also in the Project (`claude/tools/figures/`, `puzzles/`, `tests/`, `kit1/`): fi
 4. **Mode 2** (being defined) on his state if it is right; if he has mistakes, on the empty board (or his last right state).
 5. **Mode 3** if mode 2 fails.
 6. Answer as he asks (next step only, with rule and chapter; picture when it helps). If no guide rule applies, look for the missing rule (bootstrap workflow B), one rule at a time, with his OK.
-7. Save the board in `claude/starbattle-boards.md` (grid, colors, k, date, status).
+7. Save the board in `guide/docs/boards.md` (grid, colors, k, date, status).
 
 When he asks only about one region's tiling, check only that region (`shapes_k.analyse`), not the whole board.
 
@@ -52,7 +55,7 @@ When he asks only about one region's tiling, check only that region (`shapes_k.a
 1. Grid, region names and colors (sample from the screenshot, lighten if dark) into a script like `p2s.py`.
 2. `ShortBuilder(grid, k, names, colors).build('out/pN', per=7)`: it solves from the **empty** board and asserts every step is true. Read every step text; fix jumps by hand (the reason must be in the step; refer to the shape).
 3. Upload the pictures (section 5), write the section: title with size, star count and level; "Try it yourself first"; start picture; numbered steps with rule tags; pictures every ~7 moves with the list under each; solved board; one-line lesson; Contents link; back link.
-4. Update `claude/starbattle-boards.md` and the version history.
+4. Update `guide/docs/boards.md` and the version history.
 
 ## 4. Workflow C: an example for a rule
 

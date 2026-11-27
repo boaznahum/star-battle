@@ -1,5 +1,5 @@
 import sys, random, pickle
-sys.path.insert(0,'/home/claude/sb/kit1')
+import _sb; sys.path.insert(0, _sb.SB + '/kit1')
 from engine import *
 def pattern(st):
     b=st.b; out=[]
@@ -34,4 +34,4 @@ for t in range(400):
     if len(found)>=15: break
 print(len(found))
 for g,c,pl,p in found[:15]: print(len(g),len(pl),p[0][0],p[0][1],len(p[0][2]))
-pickle.dump(found,open('found1.pkl','wb'))
+pickle.dump(found,open(_sb.DATA + '/found1.pkl','wb'))

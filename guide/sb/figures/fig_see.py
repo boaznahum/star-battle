@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/sb'); sys.path.insert(0,'/home/claude/sb/kit1')
+import sys; import _sb; sys.path.insert(0, _sb.SB + '/kit1')
 from PIL import Image, ImageDraw
 from render_k import draw, _font, color_map
 from engine import Board, State, find_step, apply

@@ -1,4 +1,4 @@
-import sys, itertools; sys.path.insert(0,'/home/claude/sb')
+import sys, itertools; import _sb
 from PIL import Image, ImageDraw
 from render_k import draw
 n=10; R=lambda r,c:(r-1,c-1); nm=lambda x:f"r{x[0]+1}c{x[1]+1}"

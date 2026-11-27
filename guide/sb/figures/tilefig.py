@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'.')
+import sys; import _sb
 from PIL import Image, ImageDraw
 from render_k import _star, _font
 CS=56; M=44
@@ -24,4 +24,4 @@ b=panel(cells,[(0,0),(1,1),(2,3)][:0]+[(0,0),(2,1),(2,3)],[],'B: also 3 boxes, a
 c=panel(cells,[(0,0),(1,0),(2,1),(2,2)],[],'C: 4 boxes.\nProves nothing: try again')
 W=a.width*2+20; im=Image.new('RGB',(W,a.height),'white')
 for i,p in enumerate((a,b)): im.paste(p,(i*(a.width+20),0))
-im.save('ex/tiling_steelblue.png'); print(im.size)
+im.save(_sb.OUT + '/tiling_steelblue.png'); print(im.size)

@@ -1,7 +1,7 @@
-import sys,re,time; sys.path.insert(0,'/home/claude/sb')
+import sys,re,time; import _sb
 from engine_k import *
 from collections import Counter
-t=open('/home/claude/sb/kit1/meowdoku-boards.md').read()
+t=open(_sb.SB + '/kit1/meowdoku-boards.md').read()
 boards=[]
 m=re.search(r'GRID = \[(.*?)\]',t,re.S); boards.append(('Puzzle1',re.findall(r'"([A-Z]+)"',m.group(1))))
 for name,g in re.findall(r'- (IMG_\d+) \([^)]*\): ([A-Z /]+)',t): boards.append((name,g.strip().split(' / ')))

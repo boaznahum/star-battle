@@ -1,6 +1,6 @@
-import sys,json,time; sys.path.insert(0,'/home/claude/sb')
+import sys,json,time; import _sb
 from engine_k import *
-d=json.load(open('b2.json')); G=d['grid']; M=d['marks']
+d=json.load(open(_sb.DATA + '/b2.json')); G=d['grid']; M=d['marks']
 b=Board(G,3); t=time.time()
 import pickle
 sols=b.count_solutions(2); print('solutions',len(sols),round(time.time()-t,1))

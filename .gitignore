@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Star Battle: generated pictures (scripts write them to guide/sb/out/ or the folder they run in)
+guide/sb/out/
+guide/sb/*.png
+/tmp/

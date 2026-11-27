@@ -1,4 +1,4 @@
-import sys,time,pickle,glob,random; sys.path.insert(0,'/home/claude/sb')
+import sys,time,pickle,glob,random; import _sb
 from engine_k import *
 from engine_k import _exclusion_for, _free
 def simple_dead(st):
@@ -38,7 +38,7 @@ def simple_dead(st):
 R={'lineblock':lambda st: rule_counting(st,which=('lineblock',)),'leftover':lambda st: rule_counting(st,which=('leftover',)),
  'revleft':rule_revleft,'frame':rule_frame,'crosscount':rule_crosscount}
 grids=[]
-for f in sorted(glob.glob('harvest_*.pkl')):
+for f in sorted(glob.glob(_sb.DATA + '/harvest_*.pkl')):
     d=pickle.load(open(f,'rb')); grids+=[g for g,_,_ in d['boards']]
 found={k:[] for k in R}; t0=time.time()
 for g in grids:
@@ -52,4 +52,4 @@ for g in grids:
                 if extra: found[name].append((g,i,s0,s,extra))
     if all(len(v)>=4 for v in found.values()) or time.time()-t0>450: break
 print({k:len(v) for k,v in found.items()},f'{time.time()-t0:.0f}s')
-pickle.dump(found,open('clean.pkl','wb'))
+pickle.dump(found,open(_sb.DATA + '/clean.pkl','wb'))

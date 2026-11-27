@@ -1,11 +1,11 @@
-import sys; sys.path.insert(0,'/home/claude/sb')
+import sys; import _sb
 from engine_k import *
 from render_k import draw, draw_fragment
 from p1draw import G, C
 from PIL import Image, ImageDraw
 import itertools
 b=Board(G,2); ok,log=solve_log(b); sol=b.solution_cells()
-O='/home/claude/sb/out/'
+O=_sb.SB + '/out/'
 def real(step, path, frames=None, test=None, extra_new=()):
     s0,s=log[step-1]
     xs=[x for x in b.cells if x not in s0.cand and x not in s0.placed]

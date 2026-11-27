@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/sb')
+import sys; import _sb
 from build_k import Builder, RULE, LEVEL, LEVN
 from engine_k import capacity
 from short import sc
