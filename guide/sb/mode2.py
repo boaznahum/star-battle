@@ -1,6 +1,7 @@
 """Mode 2: solve with the guide's rules only (ch 2-12), no last resort (no either-or, no what-if).
 
-run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print)
+run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, surepiece=True)
+  surepiece: try the sure piece (no test star) before the test-star rules; False = the old order
   -> dict(status, steps, state, seconds)
   status: 'solved'  - the rules alone finished the board (Logic-only)
           'stuck'   - no guide rule applies; `state` is the stuck position (for mode 3 / rule hunting)
@@ -12,10 +13,10 @@ Start from the empty board, or from Boaz's position with placed= (stars) and xs=
 """
 import sys, time
 import _sb
-from engine_k import Board, State, find_step, apply
+from engine_k import Board, State, find_step, apply, rule_surepiece
 
 
-def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print):
+def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, surepiece=True):
     b = Board(grid, k)
     st = State(b)
     for x in placed: st.place(x)
@@ -26,7 +27,9 @@ def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print):
             return dict(status='wrong', steps=steps, state=st, seconds=time.time() - t0, why='position broken')
         if max_steps is not None and len(steps) >= max_steps:
             return dict(status='limit', steps=steps, state=st, seconds=time.time() - t0)
-        s = find_step(st)            # book order, rules of ch 2-12 only
+        # book order, ch 2-12 only; Boaz's rule (2026-11-27): the sure piece (no test star) comes
+        # before every test-star rule (exclusion, 6a, 6b, 8b ...)
+        s = find_step(st, only={'single', 'forced', 'inline'}) or (rule_surepiece(st) if surepiece else None) or find_step(st)
         if s is None:
             return dict(status='stuck', steps=steps, state=st, seconds=time.time() - t0)
         if solution is not None:
@@ -60,6 +63,7 @@ def report(steps, names=None):
                 where = ', '.join(gname(g) for g in L)
             if s.get('regs'): where += ' / ' + ', '.join(gname(('reg', R)) for R in s['regs'])
         elif 'rows' in s: where = f"rows {[i + 1 for i in s['rows']]} + columns {[j + 1 for j in s['cols']]}"
+        if s['tech'] == 'surepiece': where += f" (piece [{sc(s['key'])}] must hold a star)"
         if 'killer' in s and 'place' not in s: where += f" (a star on {sc([s['killer']])} would break it)" if where else ''
         out.append(f"{i}. {RULE.get(s['tech'], s['tech'])}: {what} — {where}")
     return out

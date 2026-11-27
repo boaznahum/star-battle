@@ -11,11 +11,12 @@ RULE = {'single': 'Single cell, ch 2a', 'forced': 'Forced star, ch 4', 'exclusio
         'nblock2': 'N-block, ch 8', 'shapeblock': 'Shape block, ch 8a', 'finned': 'Finned N-block, ch 8b',
         'lineblock': 'Line-block, ch 9', 'leftover': 'Leftover, ch 10', 'revleft': 'Leftover in reverse, ch 10a',
         'frame': 'Frame block, ch 11', 'crosscount': 'Crossing count, ch 11a', 'eitheror': 'Either-or, ch 13',
-        'whatif': 'What-if, ch 13', 'leftovergroup': 'Leftover as a group, ch 10'}  # chapter numbers as in guide v0.5.1
+        'whatif': 'What-if, ch 13', 'leftovergroup': 'Leftover as a group, ch 10',
+        'surepiece': 'Sure piece (X outside), mode 2 only, not yet in the guide'}  # chapter numbers as in guide v0.5.1
 LEVEL = {'single': 0, 'forced': 0, 'exclusion': 0, 'shape': 0, 'regioninline': 0, 'lineinregion': 0,
          'pressured': 1, 'forcedpressure': 1, 'squeeze': 1, 'nblock1': 1, 'nblock2': 1, 'shapeblock': 1,
          'eitheror': 1, 'whatif': 1, 'finned': 2, 'lineblock': 2, 'leftover': 2, 'revleft': 2, 'frame': 2, 'crosscount': 2,
-         'leftovergroup': 2}
+         'leftovergroup': 2, 'surepiece': 0}
 LEVN = ['Beginner', 'Intermediate', 'Advanced']
 
 

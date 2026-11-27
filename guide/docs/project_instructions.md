@@ -26,6 +26,7 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 - From a screenshot, **first check for wrong X's**. A row, column or region with fewer open cells than the stars it still needs means an earlier mistake.
 - When I ask for a tip, give **only the next step**, with the rule and chapter that justify it. Use a picture when it helps.
 - Explain with no jumps: name every cell and give the reason for each X. Always use the **simplest** rule that works. Don't use a fancy rule when a plain count does it.
+- **Rules without a test star come before test-star rules** (2026-11-27). When a step can be seen directly (e.g. "this piece must hold a star, so the cell touching all of it gets an X"), give that, not "a star there would break …". Mode 2 follows this order (`rule_surepiece` before exclusion, 6a, 6b, 8b).
 - Never claim something without testing it. Check every example, figure and claim with the Python solver.
 - When I want to discuss a board, first give me the screenshot with row and column numbers on all four sides.
 

@@ -565,6 +565,35 @@ def whatif(st, maxk=3):
 ORDER = ['single', 'forced', 'inline', 'exclusion', 'squeeze', 'counting', 'shapeblock', 'finned', 'frame']
 
 
+def _pieces_of(b, cells):
+    """Split cells into pieces: sets of cells joined by touching (8 neighbours)."""
+    left, out = set(cells), []
+    while left:
+        x = left.pop(); comp, todo = {x}, [x]
+        while todo:
+            y = todo.pop()
+            for z in b.nbrs(y):
+                if z in left: left.discard(z); comp.add(z); todo.append(z)
+        out.append(comp)
+    return out
+
+
+def rule_surepiece(st):
+    """Sure piece (Boaz, 2026-11-27): no test star. A group with need s splits its open cells into
+    pieces (cells joined by touching). If the other pieces can hold at most s - 1 stars (touching only),
+    piece P must hold a star, so every open cell outside P that touches all of P gets an X.
+    Smallest piece first. Used by mode 2 before the test-star rules (exclusion, 6a, 6b, 8b)."""
+    b = st.b; best = None
+    for gid, op, need in st.groups():
+        for P in _pieces_of(b, op):
+            if need - capacity(st, op - P, use_caps=False) < 1: continue
+            dead = {x for x in st.cand - P if all(b.touch(x, p) for p in P)}
+            if dead:
+                c = (len(P), len(op), dict(tech='surepiece', dead=dead, group=gid, key=set(P), need=need))
+                if best is None or c[:2] < best[:2]: best = c
+    return best[2] if best else None
+
+
 def find_step(st, only=None):
     use = lambda t: only is None or t in only
     if use('single'):
