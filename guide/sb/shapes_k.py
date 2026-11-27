@@ -154,7 +154,7 @@ def draw_sheet(items, path, s, cols=4, cs=40, label_font=18):
             return letter.get(x, 'w' if T else 'T')
         rows = ["".join(lt((r - 1, c - 1)) for c in range(C)) for r in range(R)]
         sh = lambda L: [(r + 1, c + 1) for r, c in L]
-        f = f'/tmp/_shape_{len(tiles)}.png'
+        f = f'{_sb.OUT}/_shape_{len(tiles)}.png'
         near = [y for y in a['outside_x'] + a['inside_x'] if any(touch(y, z) for z in a['inside_star'])]
         far = [y for y in a['outside_x'] + a['inside_x'] if y not in near]
         pal = {'T': '#c8c1a4', 'w': '#ffffff', 'a': PIECE_COLORS[0], 'b': PIECE_COLORS[1], 'c': PIECE_COLORS[2],

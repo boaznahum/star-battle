@@ -14,8 +14,8 @@ sh=[(r+2,c+2) for r,c in V]
 assert not any(len(t)<=2 for t in tilings(sh,40,2,limit=500)) and any(len(t)<=3 for t in tilings(sh,40,3,limit=50))
 tips=[(0,0),(0,2),(2,0)]; assert tips in [list(p) for p in placements(V,3)]
 rows=[''.join('B' if (r,c) in V else '.' for c in range(4)) for r in range(4)]
-draw_fragment(rows,'/tmp/v.png',r0=1,c0=1,cs=70,colors={'B':'#8fc7f0'},pad=0.25,frames=tips)
-a=Image.open('/tmp/v.png').convert('RGB')
+draw_fragment(rows,_sb.OUT+'/v.png',r0=1,c0=1,cs=70,colors={'B':'#8fc7f0'},pad=0.25,frames=tips)
+a=Image.open(_sb.OUT+'/v.png').convert('RGB')
 A=Image.new('RGB',(max(a.width,380),a.height+64),'white'); A.paste(a,(0,64)); d=ImageDraw.Draw(A)
 X0,Y0=48,48+64
 for (r0,c0),col in (((0,0),'#e0503a'),((0,2),'#2f7de1'),((2,0),'#2aa05a')):

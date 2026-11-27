@@ -1,5 +1,7 @@
 # Star Battle project: bootstrap prompt
 
+> **Historical (2026-11-22):** the spec that started the project in the Claude Project. In the repo, the starter kit is `guide/sb/kit1/`, the old `04_toolkit.md` is `guide/docs/toolkit.md`, and the k★ tools it asks for are in `guide/sb/`. Follow `toolkit.md` for current paths and tools.
+
 Paste this whole file as the **first message** in the new "Star Battle" project, and attach `starbattle_starter_kit.zip`. Claude should read all of it before doing anything, then reply with a short plan and the first question.
 
 ---
@@ -218,7 +220,7 @@ The kit holds the Meowdoku (1★) code. Unzip it into your working folder, read 
 - **Pictures:** upload the PNG with the artifacts `upload_asset` tool (the doc's artifact slug), then `batch` `create` an `object:"blob"`, `engine:"blob"` with `payload:{"asset":opaque_id}`. Embed it in markdown as `![alt](blob/<minted>)`.
 - **Finding things:** read with `{"kind":"search","text"|"pattern":…}`. Find my inline "Boaz: …" notes by searching for "Boaz". Find comment threads with `query` on utterances.
 - **In-doc links:** `[text](#<heading block id>)`. Add a "↑ Back to contents" paragraph before every next heading.
-- **PDF** (full recipe in `04_toolkit.md`, section 7):
+- **PDF** (full recipe in `guide/docs/toolkit.md`, section 7):
   1. Export the tab as **HTML** and decode `bytes_b64` into `export.html` (the result is too big for chat; it is saved to a file, decode that).
   2. Get every picture: for each `blob/<id>` in the HTML, read the blob (gives the asset id), then `read_asset` (saves a PNG). Save as `pics/<id>.png` and write `blobmap.json`. Keep a **picture-pack zip** named by blob id.
   3. Run `make_pdf.py`, then **`check_pdf.py`**. It must print ALL OK:
@@ -249,7 +251,7 @@ The kit holds the Meowdoku (1★) code. Unzip it into your working folder, read 
 
 **C. Adding a solved puzzle** (later, in Part 5). Build it from the **empty board** with `puzzle_build.py`. Label it by the hardest rule. Check that every step reads with no jumps.
 
-**D. Converting to PDF.** Follow section 6 (and `04_toolkit.md` section 7), including `check_pdf.py`, and send the file with steps to find and save it.
+**D. Converting to PDF.** Follow section 6 (and `guide/docs/toolkit.md` section 7), including `check_pdf.py`, and send the file with steps to find and save it.
 
 ---
 

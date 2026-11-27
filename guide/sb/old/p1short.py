@@ -1,4 +1,4 @@
-import json
+import json; import _sb
 P1=[
 (".16015","d98432ca","Grey-green is a 1×3 (r1c4-6): stars on both ends, **r1c4** and **r1c6**.","Shapes, ch 5a"),
 (".16226","cedd5cd3","Teal is a 1×3 (r6-8c1): **r6c1** and **r8c1**.","Shapes, ch 5a"),
@@ -29,5 +29,5 @@ P1=[
 ]
 ops=[{"op":"replace","target":{"kind":"blocks","ids":["mbfkahrf196"+i]},"ifHash":h,"ifRev":72,"with":{"from":{"kind":"inline","content":f"**{n}.** {t} *({r})*"},"as":"markdown"}} for n,(i,h,t,r) in enumerate(P1,1)]
 ops.append({"op":"replace","target":{"kind":"blocks","ids":["mbfkahrf196.15773"]},"ifHash":"91ad4f43","ifRev":72,"with":{"from":{"kind":"inline","content":"**Rules used:** single cells, lines and the L (ch 2), exclusion (ch 4), shapes (ch 5a), region in one line (ch 5b), pressured exclusion (ch 6a), N-block (ch 8)."},"as":"markdown"}})
-json.dump({"ops":ops},open('/tmp/p1ops.json','w'),ensure_ascii=False)
+json.dump({"ops":ops},open(_sb.OUT+'/p1ops.json','w'),ensure_ascii=False)
 print(json.dumps({"ops":ops},ensure_ascii=False))

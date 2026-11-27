@@ -149,7 +149,12 @@ def solve(grid, k, limit=2, **kw):
 
 
 if __name__ == '__main__':
+    # python3 solver_bt.py <board.json> [k]   (the JSON holds the grid as 'grid' or 'G'; k from the file or the argument)
     import sys, json
+    if len(sys.argv) < 2: sys.exit('usage: python3 solver_bt.py <board.json> [k]')
     d = json.load(open(sys.argv[1]))
-    r = solve(d['grid'], d['k'])
+    grid = d.get('grid') or d.get('G')
+    k = int(sys.argv[2]) if len(sys.argv) > 2 else d.get('k')
+    if grid is None or k is None: sys.exit("the JSON needs a grid ('grid' or 'G'), and k in the file or as the 2nd argument")
+    r = solve(grid, k)
     print(r['status'], r['nodes'], 'nodes', f"{r['seconds']:.2f}s")

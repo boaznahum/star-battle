@@ -20,8 +20,8 @@ late=[(1,9),(2,9),(3,9),(3,8)]; print('P1 green later min boxes',minbox(late)[0]
 RED='#e0201c'
 # panel a
 rows=[''.join('B' if (r,c) in D else '.' for c in range(3)) for r in range(6)]
-draw_fragment(rows,'/tmp/qa.png',r0=1,c0=1,cs=70,colors={'B':'#8fc7f0'},pad=0.25)
-a=Image.open('/tmp/qa.png').convert('RGB'); W,H=a.size
+draw_fragment(rows,_sb.OUT+'/qa.png',r0=1,c0=1,cs=70,colors={'B':'#8fc7f0'},pad=0.25)
+a=Image.open(_sb.OUT+'/qa.png').convert('RGB'); W,H=a.size
 A=Image.new('RGB',(W+90,H+60),'white'); A.paste(a,(0,60)); d=ImageDraw.Draw(A)
 X0=30+int(0.25*140)//2; X0=a.size[0]-(3*70)-int(0.25*140)//2
 X0=48; Y0=48+60
@@ -33,10 +33,10 @@ bx=X0+3*70+20; d.line([bx,Y0,bx,Y0+5*70],fill=RED,width=4)
 for yy in (Y0,Y0+5*70): d.line([bx-10,yy,bx,yy],fill=RED,width=4)
 d.text((bx+8,Y0+5*35),'5 rows',fill=RED,font=_font(18),anchor='lm')
 d.text((10,8),'Diagram (2★): needs 2,',fill='#222',font=_font(19)); d.text((10,32),'but takes 3 boxes',fill='#222',font=_font(19))
-A.save('/tmp/qa2.png')
+A.save(_sb.OUT+'/qa2.png')
 # panel b
-draw(G,'/tmp/qb.png',colors=C,frames=green0,cs=40,title='Puzzle 1, start: green')
-b=Image.open('/tmp/qb.png').convert('RGB'); B=Image.new('RGB',(b.width+90,b.height),'white'); B.paste(b,(0,0)); d=ImageDraw.Draw(B)
+draw(G,_sb.OUT+'/qb.png',colors=C,frames=green0,cs=40,title='Puzzle 1, start: green')
+b=Image.open(_sb.OUT+'/qb.png').convert('RGB'); B=Image.new('RGB',(b.width+90,b.height),'white'); B.paste(b,(0,0)); d=ImageDraw.Draw(B)
 top=34+44; bx=34+10*40+20
 d.line([bx,top,bx,top+5*40],fill=RED,width=4)
 for yy in (top,top+5*40): d.line([bx-10,yy,bx,yy],fill=RED,width=4)

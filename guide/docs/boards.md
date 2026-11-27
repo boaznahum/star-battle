@@ -1,6 +1,6 @@
 # Star Battle real boards (Boaz's games)
 
-Transcription: one letter per region, rows top to bottom. Cells are rXcY, 1-based, in the guide; the engine uses (r, c) 0-based. Check with `solver_bt.py` (mode 1: `BT(grid, k).solve()`), then `mode2.py` (guide rules only). To add a board to Part 5, see `claude/04_toolkit.md`, workflow B.
+Transcription: one letter per region, rows top to bottom. Cells are rXcY, 1-based, in the guide; the engine uses (r, c) 0-based. Check with `solver_bt.py` (mode 1: `BT(grid, k).solve()`), then `mode2.py` (guide rules only). To add a board to Part 5, see `guide/docs/toolkit.md`, workflow B. Board files and positions live in `guide/sb/data/` and `guide/sb/puzzles/` (named per board below).
 
 ## Puzzle 1 — 10×10, 2★ (saved 2026-11-22)
 Status: in the guide as Part 5 Puzzle 1 (solved from the empty board, short-notation steps, hardest rule: N-block, ch 8). Also the real board behind many Part 1–2 examples (1×3, S shape, region in one column, pressured exclusion on tan, the green and column 2 forced stars). Pictures rebuilt with `p1build.py` (red = this step).
@@ -50,7 +50,7 @@ Status: not in the guide. Mode 1: one solution (78 s). **Mode 2 (guide rules onl
 Boaz's screenshots that day had mistakes: stars r5c13 and r7c14 wrong; X's on solution stars r4c12, r6c13, r6c15, r7c4, r8c13, r8c15, r15c12. A later try with pink stars r6c8, r7c6, r8c8 has no solution: r6c8 is an X outside from the blue-grey tiling (green piece [r5c7-8]).
 Transcribed with `read_screenshot.py` (N=15, threshold 5) plus a color split: the thick borders between the big green (D), grey-green (N) and slate (O) were missed, so those cells were split by sampled color. Checked cell by cell against the screenshot.
 Regions: A mauve-grey (top left), B tan (top), C blue (top, r1c7-12), D green (right edge, column 15 and more), E green (top middle), F mauve (right), G blue-grey (r3c7: r3c7-9, r4c6-9, r5c7-8), H tan (left), I pink (middle), J purple (middle), K blue-grey (left), L pink (right), M purple (bottom left), N grey-green (middle), O slate (bottom).
-Colors (sampled, lightened 30%): in `b3/colors.json` of the session; resample from the screenshot if needed.
+Colors: not in the repo (the session file `b3/colors.json` was not kept); resample from the screenshot if needed.
 ```
 GRID = ["AAABBBCCCCCCDDD",
         "AAABBCCCEECCFDD",
@@ -68,7 +68,7 @@ GRID = ["AAABBBCCCCCCDDD",
         "MMMMMMOOOONNNDD",
         "MMMMMMOOOOOOOOD"]
 ```
-Solution (mode 1), stars per row (1-based columns): computed in session; rerun `BT(GRID, 3).solve()` (78 s) to get it again.
+Solution (mode 1, 68 s; stars per row, 1-based columns): 1: 6,8,10 · 2: 2,4,12 · 3: 7,9,14 · 4: 1,5,12 · 5: 3,7,9 · 6: 11,13,15 · 7: 4,6,8 · 8: 2,13,15 · 9: 5,7,11 · 10: 1,3,14 · 11: 5,8,10 · 12: 1,3,13 · 13: 9,11,15 · 14: 2,4,6 · 15: 10,12,14.
 
 ## Board 4 "Genius 10" — 15×15, 3★ (saved 2026-11-24)
 Status: not in the guide. Mode 1 from scratch: one solution (under 0.1 s). Boaz's position (17 stars, 108 X's): no mistakes. **Mode 2: solved** from his position (29 steps) and from the empty board (48 steps: 27 forced, 18 single, 2 region-in-one-line, 1 exclusion) → Logic-only, Beginner.
@@ -104,12 +104,13 @@ GRID = ["AAAAABBCCDDDDDD","AAAAAABCCCDDDDD","AAAAAABCCCDDDDD","EAAAAABFFCDDGGD",
         "EAAAAAFFFFFGHHD","EEAAIIIFFFGGHHD","EEEAIFFFFHHHHHJ","KEEAIIIHHHHHHJJ","KEKKKLIIIMJJJJJ",
         "KKKNNLLIMMJOOOJ","KNNNNNLLMOJOOOJ","NNNNNNLLMOOOOOO","NNNNNLLLMOOOOOO","NNNNNLLOOOOOOOO"]
 ```
-Boaz's position used for the ch 8 examples: stars r1c6, r5c5, r5c12, r7c5, r9c5, r10c10, r11c6, r12c9, r13c7, r14c9, r15c6 (X's in session file `b6.py`).
+Boaz's position used for the ch 8 examples: stars r1c6, r5c5, r5c12, r7c5, r9c5, r10c10, r11c6, r12c9, r13c7, r14c9, r15c6. **Files:** grid and position (`GRID`, `STARS`, `XS`, 80 X's) in `guide/sb/puzzles/b6.py` (named after the session's file; it is Board 5), screenshot colors in `guide/sb/data/b6_raw.json`, marks of 2026-11-25 in `data/board5_marks_1125.txt`. Mode 2 from this position (2026-11-27): solved in 48 steps.
 Solution (stars per row, 1-based columns): 1: 3,6,13 · 2: 8,10,15 · 3: 2,4,12 · 4: 7,10,14 · 5: 2,5,12 · 6: 7,9,14 · 7: 1,5,11 · 8: 3,8,14 · 9: 1,5,12 · 10: 8,10,15 · 11: 1,3,6 · 12: 9,11,15 · 13: 4,7,13 · 14: 2,9,11 · 15: 4,6,13.
 
 ## Board 6 — 10×10, 2★ (saved 2026-11-26)
-Status: in the guide as the ch 6b real-board example (Figure 6.3a, squeeze on r2c3, blob 58e5a133-4393). Boaz's app said no pure logic left and a what-if is needed. Mode 1: one solution (0.01 s); Boaz's position (3 stars r5c3, r6c5, r7c9; 37 X's): no mistakes. **Mode 2 from his position: 3 steps (squeeze X r2c3, squeeze X r3c3, finned N-block X r2c5), then stuck.** Counting pieces (`pieces.py`) then gives X r1c5, r8c5 (columns 2–4 need 5: blue 2 + light blue's piece [r2-3c4] 1 + purple 2); after 2 more steps stuck again. Not yet classified.
+Status: in the guide as the ch 6b real-board example (Figure 6.3a, squeeze on r2c3, blob 58e5a133-4393). Boaz's app said no pure logic left and a what-if is needed. Mode 1: one solution (0.01 s); Boaz's position (3 stars r5c3, r6c5, r7c9; 35 X's): no mistakes. **Mode 2 from his position: 3 steps (squeeze X r2c3, squeeze X r3c3, finned N-block X r2c5), then stuck.** Counting pieces (`pieces.py`) then gives X r1c5, r8c5 (columns 2–4 need 5: blue 2 + light blue's piece [r2-3c4] 1 + purple 2); after 2 more steps stuck again. Not yet classified.
 Transcribed with the thick-border flood fill (N=10, box x 44-1245, y 160-1432); r2c3 was highlighted by Boaz (tan), not a region color.
+**Files:** `guide/sb/data/board6.json` (`G` = grid; `marks`: `*` star, `.` X, `_` open). Colors (sampled, lightened 30%) in `guide/sb/figures/fig_squeeze6.py`: A #a2a9bc, B #b4a8af, C #b8a3ab, D #a6b4bb, E #b2aaae, F #abb4b1, G #a7acb7, H #bbb6a4, I #aea2bb, J #a6bbb3.
 Regions: A blue (top left), B mauve (middle), C rose (top right), D light blue (r2c4-5, r3c4, r4c4-6), E mauve-grey (left, r4-7c1), F grey-green (r5c2-4, r6c3-5), G grey (column 6 and bottom), H tan (r6-7c7, r7c8-9), I purple (bottom left), J green (bottom right).
 ```
 GRID = ["AAAAABCCCC","AAADDBCCCC","AAADBBBBCC","EEADDDBBCC","EFFFBBBBBC",

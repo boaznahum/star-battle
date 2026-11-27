@@ -19,4 +19,4 @@ while time.time()-t0<T:
             break
         apply(st,s)
 print(f'n={n} k={k}: {nb} boards, {stuck} stuck, pieces unlock {len(found)}', flush=True)
-pickle.dump(found,open(f'{_sb.DATA}/hunt_{n}_{k}_{sys.argv[1]}.pkl','wb'))
+pickle.dump(found,open(_sb.data_out(f'hunt_{n}_{k}_{sys.argv[1]}.pkl'),'wb'))

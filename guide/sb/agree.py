@@ -41,4 +41,4 @@ while time.time()-t0<420 and len([r for r in res if len(r['g'])==8])<3:
     b=generate(8,2,rng)
     if b: res+=scan(b.grid if hasattr(b,'grid') else b.g)
 for r in res: print(len(r['g']),r['gid'],[rc(x) for x in r['ways']],'depth',r['depth'],'dead',[rc(x) for x in r['dead']],'stars',[rc(x) for x in r['stars']])
-pickle.dump(res,open(_sb.DATA + '/agree.pkl','wb')); print(len(res),time.time()-t0)
+pickle.dump(res,open(_sb.data_out('agree.pkl'),'wb')); print(len(res),time.time()-t0)

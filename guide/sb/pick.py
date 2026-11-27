@@ -15,4 +15,4 @@ for g in grids:
             got[t]=(g,i,s0,s)
     if len(got)==len(want): break
 print(sorted(got), set(want)-set(got))
-pickle.dump(got,open(_sb.DATA + '/ex/picked.pkl','wb'))
+pickle.dump(got,open(_sb.data_out('ex/picked.pkl'),'wb'))
