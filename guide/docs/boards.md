@@ -117,5 +117,16 @@ GRID = ["AAAAABCCCC","AAADDBCCCC","AAADBBBBCC","EEADDDBBCC","EFFFBBBBBC",
         "EEFFFGHBBB","EIIIIGHHHJ","IIIIIGJJJJ","IIIIIGJJJJ","IIIIGGGGJJ"]
 ```
 
+## Board 7 — 10×10, 2★ (saved 2026-11-27)
+Status: not in the guide. Mode 1: one solution (0.01 s). Boaz's position (12 stars r1c4,9; r2c1,6; r3c3,8; r4c6; r5c4; r6c7; r7c5; r9c5,10; 66 X's): no mistakes. **Mode 2 from his position: 4 steps, then stuck:** exclusion X r7c2 (row 8 keeps only the pair r8c7-8), pressured exclusion X r7c3 (purple), squeeze X r5c1, squeeze X r6c1. Not yet classified.
+Transcribed with `read_screenshot.py` (N=10, box x 44-1246, y 166-1441, border threshold 5); matches the by-eye reading cell for cell.
+**Files:** `guide/sb/data/board7.json` (`grid`, `k`, `marks`: `*` star, `.` X, `_` open; `colors` sampled from the screenshot). `python3 solver_bt.py data/board7.json`.
+Regions: A green (top left), B grey-green (r1c4-9), C grey-blue (big, right), D mauve (r2c6-8, r3c7-8), E rose (r3c3-5, r4-6c5, r7c5-8, r8c6), F purple, G tan (r6c7-9, r7c9), H teal (bottom left), I blue (r8c7-8, r9c8-10), J brown-mauve (r9c5-7, r10c7-10).
+```
+GRID = ["AAABBBBBBC","AAAAADDDCC","AAEEECDDCC","AAAAECCCCC","AAFFECCCCC",
+        "AFFFECGGGC","HHHFEEEEGC","HHHFFEIICC","HFFFJJJIII","HHFFFFJJJJ"]
+```
+Solution (stars per row, 1-based columns): 1: 4,9 · 2: 1,6 · 3: 3,8 · 4: 1,6 · 5: 4,10 · 6: 2,7 · 7: 5,9 · 8: 3,7 · 9: 5,10 · 10: 2,8.
+
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.
