@@ -593,7 +593,7 @@ def _pieces_of(b, cells):
     return out
 
 
-def rule_surepiece(st):
+def rule_surepiece(st, any_piece=True):
     """Sure piece (Boaz, 2026-11-27): no test star. A group with need s splits its open cells into
     pieces (cells joined by touching). If the other pieces can hold at most s - 1 stars (touching only),
     piece P must hold a star, so every open cell outside P that touches all of P gets an X.
@@ -606,7 +606,7 @@ def rule_surepiece(st):
             if dead:
                 c = (len(P), len(op), dict(tech='surepiece', dead=dead, group=gid, key=set(P), need=need))
                 if best is None or c[:2] < best[:2]: best = c
-    if best: return best[2]
+    if best or not any_piece: return best[2] if best else None
     # Any piece (Boaz's Board 8, 2026-11-28): the cells that x touches form piece T of the group; if the
     # rest of the group holds at most need - 1 (touching only), T must hold a star and x gets an X.
     for gid, op, need in st.groups():
