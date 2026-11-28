@@ -1,4 +1,9 @@
-"""Mode 2: solve with the guide's rules only (ch 2-12), no last resort (no either-or, no what-if).
+"""Modes a, b, c (Boaz's names, 2026-11-28): solve with the guide's rules, every step checked against mode d (solver_bt).
+  mode a: rules without a test star       run_mode(grid, k, 'a', ...)  = run(..., tests=False)
+  mode b: plus the one-look test stars    run_mode(grid, k, 'b', ...)  = run(...)
+  mode c: plus a what-if of <= 3 steps    run_mode(grid, k, 'c', ...)  = run(..., whatif=3)
+(Old names: mode 1.5, mode 2, mode 3; mode d = solver_bt = old mode 1.)
+
 
 run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0, order='smallest')
   order:      cells for test stars and what-ifs: 'smallest' = cells of the smallest open group first (Boaz,
@@ -99,3 +104,11 @@ def report(steps, names=None):
         if 'killer' in s and 'place' not in s: where += f" (a star on {sc([s['killer']])} would break it)" if where else ''
         out.append(f"{i}. {RULE.get(s['tech'], s['tech'])}: {what} — {where}")
     return out
+
+
+MODES = {'a': dict(tests=False), 'b': {}, 'c': dict(whatif=3)}
+
+
+def run_mode(grid, k, mode, **kw):
+    """Run mode 'a', 'b' or 'c' (see the top of this file). Same keywords as run()."""
+    return run(grid, k, **MODES[mode], **kw)

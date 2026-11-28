@@ -26,7 +26,7 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 - From a screenshot, **first check for wrong X's**. A row, column or region with fewer open cells than the stars it still needs means an earlier mistake.
 - When I ask for a tip, give **only the next step**, with the rule and chapter that justify it. Use a picture when it helps.
 - Explain with no jumps: name every cell and give the reason for each X. Always use the **simplest** rule that works. Don't use a fancy rule when a plain count does it.
-- **Rules without a test star come before test-star rules** (2026-11-27). When a step can be seen directly (e.g. "this piece must hold a star, so the cell touching all of it gets an X"), give that, not "a star there would break …". Mode 2 follows this order: single, forced, region in one line, sure piece, then all counting rules, and only then the test-star rules (exclusion, 6a, 6b, 8b, leftover as a group).
+- **Rules without a test star come before test-star rules** (2026-11-27). When a step can be seen directly (e.g. "this piece must hold a star, so the cell touching all of it gets an X"), give that, not "a star there would break …". Mode b follows this order: single, forced, region in one line, sure piece, then all counting rules, and only then the test-star rules (exclusion, 6a, 6b, 8b, leftover as a group).
 - Never claim something without testing it. Check every example, figure and claim with the Python solver.
 - When I want to discuss a board, first give me the screenshot with row and column numbers on all four sides.
 
@@ -52,17 +52,18 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026-11-27):
 1. **Read it** with `read_screenshot.py`, and check it cell by cell against your own reading. Ask when a color is unclear.
 2. **Save it:** `guide/sb/data/board<N>.json` and an entry in `guide/docs/boards.md`. Commit and push.
-3. **Mode 1 from the empty board:** exactly one solution?
-4. **Mode 1 on my position:** list my wrong stars and X's, or say there are none.
-5. **Mode 2 from my position** (rules without a test star first): the step list, one picture per step, and a picture of where it stops or of the solved board.
+3. **Mode d from the empty board:** exactly one solution?
+4. **Mode d on my position:** list my wrong stars and X's, or say there are none.
+5. **Modes a, b, c from my position**, in that order; the first that solves gives the board's level (d = only brute force). Show me the step list, one picture per step, and a picture of where it stops or of the solved board.
 6. **Answer** only the next step, with its rule and chapter, unless I ask for more.
-7. **If mode 2 solves it:** add it to the mode 1-2 test (`tests/mode12.py`), push, and **ask me whether to add the board to the guide** (Part 5).
-   **If mode 2 gets stuck:** say so, and **discuss it with me until we are sure mode 2 can't solve it**. Don't hunt for a rule or use a what-if before that. With my OK, find the missing idea, confirm it with the solver, generalize it to k stars, prove it, test it on many boards, and **propose** it with a picture. Add it to the guide, the solver, the glossary and the credits only after I agree.
+7. **If mode a, b or c solves it:** add it with its level to the levels test (`tests/mode12.py`), push, and **ask me whether to add the board to the guide** (Part 5).
+   **If even mode c gets stuck (level d):** say so, and **discuss it with me until we are sure no mode solves it**. Don't hunt for a rule before that.
 8. **When we finish discussing a board, ask me whether to add it to Part 5** with its full solution (workflow B). Don't wait for me to bring it up.
 
-## The mode 1-2 test
+## The levels test
 
-- `guide/sb/tests/mode12.py` checks that every board in it has one solution (mode 1) and is solved by mode 2. Every board mode 2 solves goes into it.
+- Every board has a **level**: the first mode that solves it (a, b, c, or d = only brute force). `guide/sb/tests/mode12.py` checks that each board still solves in its level's mode (a regression fails the test), and tells when one now solves a mode lower.
+- Every board that mode a, b or c solves goes into it; level-d boards may too (they check that mode c still fails).
 - When I ask, tell me how many boards it has. When I ask you to run it, run it and report the result and how long it took.
 
 ## Deliverables
