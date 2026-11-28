@@ -18,8 +18,9 @@ The guide itself is a Claude Doc (link and ids in `status.md`), edited in place 
 
 - Run scripts from `guide/sb`. Each starts with `import _sb` (path setup: `_sb.SB`, `_sb.DATA`, `_sb.OUT`). Never hard-code `/home/claude/...`.
 - Everything a script generates goes to `guide/sb/out/` (ignored by git): pictures, temporary panels, and data files via `_sb.data_out(name)` (→ `out/data/`). Only `--save` writes data into `guide/sb/data/`; commit it when you do. Never write to `/tmp` or the current folder. A picture that goes into the guide is copied to `guide/sb/pics/<blob id>.png` and added to `blobmap.json`.
-- Solver modes: mode 1 = `solver_bt.py` (backtracking, the truth), mode 2 = `mode2.py` (guide rules only, each step checked against mode 1). Every new rule or figure claim is checked against mode 1.
-- Checks before pushing engine changes: all `figures/*.py` (their asserts), `tests/mode12.py` (~45 s: every board in `data/mode12_boards.json` still solved at its level — 1.5 / 2 / 3 — and the level-1 boards still unsolved), `tests/regress.py` (~30 s), `tests/sound.py` (~6 min).
+- Solver modes (least to most power): **a** = guide rules without a test star, **b** = plus one-look test-star rules, **c** = plus a what-if of at most 3 steps (all three in `mode2.py`: `run_mode(grid, k, 'a'|'b'|'c')`), **d** = brute force (`solver_bt.py`, the truth). Every step of a–c, every new rule and every figure claim is checked against mode d. A board's level = the first mode that solves it.
+- Checks before pushing engine changes: all `figures/*.py` (their asserts), `tests/mode12.py` (~2 s: every board in `data/mode12_boards.json` still solved in its level's mode; after adding a rule or fixing a bug also `--better`, ~45 s, to find boards that now solve a mode lower), `tests/regress.py` (~30 s), `tests/sound.py` (~6 min).
+- After adding or changing a rule, or fixing a solver bug: suggest to Boaz running `tests/mode12.py --better` (finds boards that now solve a mode lower).
 - New boards: add to `guide/docs/boards.md` and their data to `guide/sb/data/`.
 
 ## Working with Boaz

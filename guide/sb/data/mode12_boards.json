@@ -1,5 +1,5 @@
 {
- "note": "Levels test (tests/mode12.py). level = the smallest mode that solves the board: 1.5 (rules without a test star), 2 (plus test-star rules), 3 (plus a what-if of at most 3 steps), 1 (mode 1 only). solution = mode 1's unique solution. Cells are [row, col], 0-based.",
+ "note": "Levels test (tests/mode12.py). level = the first mode that solves the board: a (rules without a test star), b (plus one-look test-star rules), c (plus a what-if of at most 3 steps), d (brute force only). solution = mode d's unique solution. Cells are [row, col], 0-based.",
  "boards": [
   {
    "name": "Puzzle 1 (10x10, 2*), empty board",
@@ -16,7 +16,7 @@
     "RRRRRRRYTY",
     "RRRRRRYYYY"
    ],
-   "level": "2",
+   "level": "b",
    "solution": [
     [
      0,
@@ -119,7 +119,7 @@
     "NNNNNNMMMMMKKK",
     "NNNNNNNNNNNKKK"
    ],
-   "level": "1.5",
+   "level": "a",
    "solution": [
     [
      0,
@@ -311,7 +311,7 @@
     "LLLLLLOOOOOOMMM",
     "LLLLLLLOOOOMMMM"
    ],
-   "level": "1.5",
+   "level": "a",
    "solution": [
     [
      0,
@@ -515,7 +515,7 @@
     "NNNNNLLLMOOOOOO",
     "NNNNNLLOOOOOOOO"
    ],
-   "level": "1.5",
+   "level": "a",
    "solution": [
     [
      0,
@@ -1087,7 +1087,7 @@
      9
     ]
    ],
-   "level": "1.5",
+   "level": "a",
    "solution": [
     [
      0,
@@ -1602,7 +1602,7 @@
      9
     ]
    ],
-   "level": "3",
+   "level": "c",
    "solution": [
     [
      0,
@@ -1703,7 +1703,7 @@
    ],
    "stars": [],
    "xs": [],
-   "level": "1",
+   "level": "d",
    "solution": [
     [
      0,
@@ -1958,7 +1958,7 @@
      0
     ]
    ],
-   "level": "1",
+   "level": "d",
    "solution": [
     [
      0,
@@ -2059,7 +2059,7 @@
    ],
    "stars": [],
    "xs": [],
-   "level": "1",
+   "level": "d",
    "solution": [
     [
      0,
