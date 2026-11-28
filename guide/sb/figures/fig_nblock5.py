@@ -1,4 +1,4 @@
-"""Figures 8.3a/8.3b: N-block on Board 5 (15x15, 3*): columns 11-15 by regions (after r5c12 blocks r6c11), columns 6-10 by needs."""
+"""Figures 8.4/8.5: N-block on Board 5 (15x15, 3*): columns 11-15 by regions (after r5c12 blocks r6c11), columns 6-10 by needs."""
 import sys, json; import _sb
 import numpy as np
 from PIL import Image, ImageDraw
@@ -46,7 +46,7 @@ pc = draw(GRID, 'out/fig8_3b.png', cats=STARS, xs=XS, new_xs=sorted(DEAD),
 band(pc, 4, 10)
 print('ok')
 
-# Figure 8.3a (new order): rows 13-15, block takes all, by needs (count of regions fails)
+# Figure 8.4 (new order): rows 13-15, block takes all, by needs (count of regions fails)
 R3 = range(12, 15)
 T3 = {b.col(x) for x in st.cand if x[0] in R3}
 assert T3 == set('NO') and sum(st.need(('row', r)) for r in R3) == 6 == sum(st.need(('reg', R)) for R in T3)
@@ -61,7 +61,7 @@ im = Image.open(pr); d = ImageDraw.Draw(im)
 d.rectangle([m - 2, top + 12 * cs - 2, m + 15 * cs + 2, top + 15 * cs + 2], outline='#1d3fbf', width=4); im.save(pr)
 print('rows ok')
 
-# Figure 8.3b (final): columns 7-10, regions fill all, enclosed regions B, C, F, I (the app's hint)
+# Figure 8.5 (final): columns 7-10, regions fill all, enclosed regions B, C, F, I (the app's hint)
 C4 = range(6, 10)
 E4 = [R for R in b.regs if st.need(('reg', R)) > 0 and st.open(('reg', R)) and all(x[1] in C4 for x in st.open(('reg', R)))]
 assert sorted(E4) == list('BCFI') and sum(st.need(('col', c)) for c in C4) == 8 == sum(st.need(('reg', R)) for R in E4)

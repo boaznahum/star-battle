@@ -1,4 +1,4 @@
-"""Figures 8.3e (least) and 8.3f (most): counting with most and least, Board 8 (10x10, 2*).
+"""Figures 8.8 (least) and 8.9 (most): counting with most and least, Board 8 (10x10, 2*).
 Position: Boaz's marks of 2026-11-28 without his 3 wrong X's (r2c2, r4c1, r5c3).
 Each claim is checked: the counts, the X's are off mode d's solution, and the rule's numbers."""
 import _sb, json, os
@@ -29,7 +29,7 @@ def counts(cols):
     return need, out
 
 
-# Figure 8.3e, least: columns 1-4 need 8; A, B, H enclosed (2 each), E and J least 1, I least 0 -> X r6c4
+# Figure 8.8, least: columns 1-4 need 8; A, B, H enclosed (2 each), E and J least 1, I least 0 -> X r6c4
 need, c = counts([0, 1, 2, 3])
 assert need == 8
 assert {R: v[0] for R, v in c.items()} == {'A': 2, 'B': 2, 'E': 1, 'H': 2, 'I': 0, 'J': 1}, c
@@ -40,7 +40,7 @@ assert {x for x in st.open(('reg', 'J')) if x[1] > 3} == {(9, 4), (9, 5)}
 draw(g, os.path.join(str(_sb.OUT), 'fig8_3e_least.png'), cats=stars, xs=xs, new_xs=[(5, 3)],
      frames=[(7, 4), (9, 4), (9, 5)], colors=d['colors'])
 
-# Figure 8.3f, most: columns 7-10 need 5; C most 2, G most 2, I most 1 (r10c7-8 touch) -> X r1c5-6, r2c6
+# Figure 8.9, most: columns 7-10 need 5; C most 2, G most 2, I most 1 (r10c7-8 touch) -> X r1c5-6, r2c6
 need, c = counts([6, 7, 8, 9])
 assert need == 5
 assert {R: v[1] for R, v in c.items()} == {'C': 2, 'G': 2, 'I': 1}, c

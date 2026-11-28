@@ -367,7 +367,7 @@ def too_few(st, groups_of_kind, maxm=3):
 
 
 def rule_squeeze(st, finned=False):
-    """Ch 6b (m=2) / ch 8b (m>=3): a star on x would push some groups into lines that can't hold them."""
+    """Ch 6b (m=2) / ch 8.4 (m>=3): a star on x would push some groups into lines that can't hold them."""
     b = st.b
     for x in test_cells(st):
         t = st.copy(); t.place(x)
@@ -433,7 +433,7 @@ def rule_counting(st, maxN=4, which=('nblock', 'lineblock', 'leftover')):
 
 
 def rule_shapeblock(st, maxN=2):
-    """Ch 8a: N lines whose open cells split into exactly (total need) one-star pieces.
+    """Ch 8.3: N lines whose open cells split into exactly (total need) one-star pieces.
     Every piece holds exactly one star: a 1-cell piece is a star; a cell outside the piece that touches
     every cell of it gets an X."""
     b = st.b; n = b.n
