@@ -25,7 +25,7 @@ Start from the empty board, or from Boaz's position with placed= (stars) and xs=
 """
 import sys, time
 import _sb
-from engine_k import Board, State, find_step, apply, rule_surepiece, whatif as engine_whatif
+from engine_k import Board, State, find_step, apply, rule_surepiece, rule_roomcount, whatif as engine_whatif
 
 NO_TEST = {'forcedpressure', 'counting', 'shapeblock', 'frame', 'revleft', 'crosscount'}   # find_step groups without a test star
 
@@ -56,10 +56,10 @@ def _run(grid, k, solution, placed, xs, max_steps, log, tests_last, tests, whati
         # tests_last=False: the old book order (find_step alone, no sure piece).
         if not tests:
             s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
-                 or find_step(st, only=NO_TEST))
+                 or find_step(st, only=NO_TEST) or rule_roomcount(st))
         elif tests_last:
             s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
-                 or find_step(st, only=NO_TEST) or find_step(st))
+                 or find_step(st, only=NO_TEST) or rule_roomcount(st) or find_step(st))
         else:
             s = find_step(st)
         if s is None and whatif:

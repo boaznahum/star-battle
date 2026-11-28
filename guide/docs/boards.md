@@ -138,7 +138,7 @@ GRID = ["AAABBBBBBC","AAAAADDDCC","AAEEECDDCC","AAAAECCCCC","AAFFECCCCC",
 Solution (stars per row, 1-based columns): 1: 4,9 · 2: 1,6 · 3: 3,8 · 4: 1,6 · 5: 4,10 · 6: 2,7 · 7: 5,9 · 8: 3,7 · 9: 5,10 · 10: 2,8.
 
 ## Board 8 — 10×10, 2★ (saved 2026-11-28)
-**Level:** his position (wrong X's removed) **c**: modes a and b find no step; mode c solves it in 26 steps (4 what-ifs first: X r6c3, r7c5, r4c3, r7c4, then a sure piece X r6c2 and plain rules). Empty board **d**: mode a stops after 4 steps, mode b after 10, mode c after 15. Both in the levels test.
+**Level:** empty board **a** (35 steps) and his position without the wrong X's **a** (20 steps), since the two mode a rules of 2026-11-28 (sure piece with any piece, counting with room). Before them: his position c, empty board d. Both in the levels test.
 Status: not in the guide. Mode d: one solution (0.01 s). Boaz's position (4 stars r3c10, r4c6, r5c9, r6c7; 47 X's): stars all right, **3 wrong X's: r2c2 (his highlighted cell), r4c1 (both on mauve's stars), r5c3**. His position as it stands has no solution.
 Transcribed with `read_screenshot.py` (N=10, box x 44-1246, y 138-1412, border threshold 5); matches the by-eye reading cell for cell. r2c2 shows tan because Boaz highlighted it.
 **Files:** `guide/sb/data/board8.json` (`grid`, `k`, `marks`: `*` star, `.` X, `_` open; `colors` sampled).
