@@ -12,7 +12,7 @@ RULE = {'single': 'Single cell, ch 2a', 'forced': 'Forced star, ch 4', 'exclusio
         'lineblock': 'Line-block, ch 9', 'leftover': 'Leftover, ch 10', 'revleft': 'Leftover in reverse, ch 10a',
         'frame': 'Frame block, ch 11', 'crosscount': 'Crossing count, ch 11a', 'eitheror': 'Either-or, ch 13',
         'whatif': 'What-if, ch 13', 'leftovergroup': 'Leftover as a group, ch 10',
-        'surepiece': 'Sure piece, ch 3',
+        'surepiece': 'Sure part, ch 3',
         'roomcount': 'Most and least (N-block), ch 8.2.2'}  # chapter numbers as in the guide, rev 1007
 LEVEL = {'single': 0, 'forced': 0, 'exclusion': 0, 'shape': 0, 'regioninline': 0, 'lineinregion': 0,
          'pressured': 1, 'forcedpressure': 1, 'squeeze': 1, 'nblock1': 1, 'nblock2': 1, 'shapeblock': 1,
