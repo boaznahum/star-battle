@@ -19,7 +19,7 @@ The guide itself is a Claude Doc (link and ids in `status.md`), edited in place 
 - Run scripts from `guide/sb`. Each starts with `import _sb` (path setup: `_sb.SB`, `_sb.DATA`, `_sb.OUT`). Never hard-code `/home/claude/...`.
 - Everything a script generates goes to `guide/sb/out/` (ignored by git): pictures, temporary panels, and data files via `_sb.data_out(name)` (→ `out/data/`). Only `--save` writes data into `guide/sb/data/`; commit it when you do. Never write to `/tmp` or the current folder. A picture that goes into the guide is copied to `guide/sb/pics/<blob id>.png` and added to `blobmap.json`.
 - Solver modes: mode 1 = `solver_bt.py` (backtracking, the truth), mode 2 = `mode2.py` (guide rules only, each step checked against mode 1). Every new rule or figure claim is checked against mode 1.
-- Checks before pushing engine changes: all `figures/*.py` (their asserts), `tests/mode12.py` (~2 s: every board in `data/mode12_boards.json` solved by mode 1 and mode 2), `tests/regress.py` (~30 s), `tests/sound.py` (~6 min).
+- Checks before pushing engine changes: all `figures/*.py` (their asserts), `tests/mode12.py` (~45 s: every board in `data/mode12_boards.json` still solved at its level — 1.5 / 2 / 3 — and the level-1 boards still unsolved), `tests/regress.py` (~30 s), `tests/sound.py` (~6 min).
 - New boards: add to `guide/docs/boards.md` and their data to `guide/sb/data/`.
 
 ## Working with Boaz

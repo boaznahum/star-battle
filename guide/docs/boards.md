@@ -1,6 +1,6 @@
 # Star Battle real boards (Boaz's games)
 
-**Level** of a board = the smallest mode that solves it (Boaz, 2026-11-27): **1.5** rules without a test star · **2** plus the one-look test-star rules · **3** plus a what-if of at most 3 steps (ch 13) · **1** mode 1 only (no rules finish it). Boards with a level of 1.5–3 are in the levels test (`guide/sb/tests/mode12.py`, `data/mode12_boards.json`).
+**Level** of a board = the smallest mode that solves it (Boaz, 2026-11-27): **1.5** rules without a test star · **2** plus the one-look test-star rules · **3** plus a what-if of at most 3 steps (ch 13) · **1** mode 1 only (no rules finish it). Boards are in the levels test (Board 3 left out: mode 3 takes about 4 minutes on it) (`guide/sb/tests/mode12.py`, `data/mode12_boards.json`).
 
 Transcription: one letter per region, rows top to bottom. Cells are rXcY, 1-based, in the guide; the engine uses (r, c) 0-based. Check with `solver_bt.py` (mode 1: `BT(grid, k).solve()`), then `mode2.py` (guide rules only). To add a board to Part 5, see `guide/docs/toolkit.md`, workflow B. Board files and positions live in `guide/sb/data/` and `guide/sb/puzzles/` (named per board below).
 
