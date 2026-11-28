@@ -137,5 +137,18 @@ GRID = ["AAABBBBBBC","AAAAADDDCC","AAEEECDDCC","AAAAECCCCC","AAFFECCCCC",
 ```
 Solution (stars per row, 1-based columns): 1: 4,9 · 2: 1,6 · 3: 3,8 · 4: 1,6 · 5: 4,10 · 6: 2,7 · 7: 5,9 · 8: 3,7 · 9: 5,10 · 10: 2,8.
 
+## Board 8 — 10×10, 2★ (saved 2026-11-28)
+**Level:** his position (wrong X's removed) **c**: modes a and b find no step; mode c solves it in 26 steps (4 what-ifs first: X r6c3, r7c5, r4c3, r7c4, then a sure piece X r6c2 and plain rules). Empty board **d**: mode a stops after 4 steps, mode b after 10, mode c after 15. Both in the levels test.
+Status: not in the guide. Mode d: one solution (0.01 s). Boaz's position (4 stars r3c10, r4c6, r5c9, r6c7; 47 X's): stars all right, **3 wrong X's: r2c2 (his highlighted cell), r4c1 (both on mauve's stars), r5c3**. His position as it stands has no solution.
+Transcribed with `read_screenshot.py` (N=10, box x 44-1246, y 138-1412, border threshold 5); matches the by-eye reading cell for cell. r2c2 shows tan because Boaz highlighted it.
+**Files:** `guide/sb/data/board8.json` (`grid`, `k`, `marks`: `*` star, `.` X, `_` open; `colors` sampled).
+Regions: A mauve (top left, r1-3c1-3, r4c1), B blue (r1-3c4, r4c2-4), C grey-green (big, top right), D small mauve (r3c10, r4c9-10, r5c9), E teal (left middle), F green (r4-6c6, r6c7), G purple (right), H slate (r6c2, r7c1-2, r8-9c1), I tan (middle bottom), J rose (bottom left).
+Colors: A #91868c, B #7b85a0, C #889490, D #8f848c, E #81959e, F #819f93, G #898095, H #828999, I #9e977d, J #9b7b88.
+```
+GRID = ["AAABCCCCCC","AAABCCCCCC","AAABCCCCCD","ABBBEFCCDD","EEEEEFCCDG",
+        "EHEIIFFGGG","HHEEIIGGGG","HJEEEIGIGG","HJJJJIIIGG","JJJJJJIIGG"]
+```
+Solution (stars per row, 1-based columns): 1: 4,10 · 2: 2,8 · 3: 4,10 · 4: 1,6 · 5: 3,9 · 6: 5,7 · 7: 2,9 · 8: 5,7 · 9: 1,3 · 10: 6,8.
+
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.

@@ -49,6 +49,8 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 
 ## Boards I send
 
+**When I ask you to check ("check", "check state"; 2026-11-28): only check my marks, nothing else.** Read the board, run mode d on my position: if it has a solution, my marks are valid; if not, solve the empty board with mode d and compare it with every star and X I placed, and list my wrong stars and X's, and draw my position with the wrong stars and X's in red (render_k.draw: new_cats, new_xs). Then stop: no modes a–c, no next step, no levels test, unless I ask. (Still save a new board, as in step 2 below.)
+
 When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026-11-27):
 1. **Read it** with `read_screenshot.py`, and check it cell by cell against your own reading. Ask when a color is unclear.
 2. **Save it:** `guide/sb/data/board<N>.json` and an entry in `guide/docs/boards.md`. Commit and push.

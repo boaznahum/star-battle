@@ -56,6 +56,8 @@ Also in `guide/sb/` (`figures/`, `puzzles/`, `tests/`, `kit1/`): figure scripts 
 
 When he asks only about one region's tiling, check only that region (`shapes_k.analyse`), not the whole board.
 
+**When he asks to check ("check", "check state"; Boaz, 2026-11-28):** steps 1, 2 and 4 only. Mode d on his position: a solution → his marks are valid; none → solve the empty board with mode d and list his stars off the solution and his X's on solution stars, and draw his position with those marks in red (`render_k.draw`, `new_cats` = wrong stars, `new_xs` = wrong X's). Stop there unless he asks for more.
+
 ## 3. Workflow B: add a solved board to Part 5
 
 1. Grid, region names and colors (sample from the screenshot, lighten if dark) into a script like `p2s.py`.
