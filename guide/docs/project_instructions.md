@@ -62,8 +62,8 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
 
 ## The levels test
 
-- Every board has a **level**: the first mode that solves it (a, b, c, or d = only brute force). `guide/sb/tests/mode12.py` checks that each board still solves in its level's mode (a regression fails the test), and tells when one now solves a mode lower.
-- Every board that mode a, b or c solves goes into it; level-d boards may too (they check that mode c still fails).
+- Every board has a **level**: the first mode that solves it (a, b, c, or d = only brute force). `guide/sb/tests/mode12.py` checks that each board still solves in its level's mode (a regression fails the test). Only when we add a rule or fix a bug, also run it with `--better`: it tells which boards now solve a mode lower.
+- Every board that mode a, b or c solves goes into it; level-d boards too (with `--better` they show when a new rule solves them).
 - When I ask, tell me how many boards it has. When I ask you to run it, run it and report the result and how long it took.
 
 ## Deliverables
