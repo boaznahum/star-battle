@@ -7,7 +7,7 @@ from render_k import draw
 from solver_bt import BT
 import mode2, fig_nblock5 as F      # reuses the Board 5 colors
 sol = BT(GRID, 3).solve()['solutions'][0]
-r = mode2.run(GRID, 3, solution=sol, placed=STARS, xs=XS, log=None)
+r = mode2.run(GRID, 3, solution=sol, placed=STARS, xs=XS, log=None, tests_last=False)   # the published figure uses the old book order
 st = r['steps'][22][0].copy()                     # the position of Boaz's screenshot (slate r4-7c1, r5c2 open)
 E = ('reg', 'E')
 assert st.open(E) == {(3, 0), (4, 0), (5, 0), (6, 0), (4, 1)} and st.need(E) == 2 and st.need(('col', 0)) == 1

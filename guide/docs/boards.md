@@ -1,8 +1,11 @@
 # Star Battle real boards (Boaz's games)
 
+**Level** of a board = the smallest mode that solves it (Boaz, 2026-11-27): **1.5** rules without a test star · **2** plus the one-look test-star rules · **3** plus a what-if of at most 3 steps (ch 13) · **1** mode 1 only (no rules finish it). Boards are in the levels test (Board 3 left out: mode 3 takes about 4 minutes on it) (`guide/sb/tests/mode12.py`, `data/mode12_boards.json`).
+
 Transcription: one letter per region, rows top to bottom. Cells are rXcY, 1-based, in the guide; the engine uses (r, c) 0-based. Check with `solver_bt.py` (mode 1: `BT(grid, k).solve()`), then `mode2.py` (guide rules only). To add a board to Part 5, see `guide/docs/toolkit.md`, workflow B. Board files and positions live in `guide/sb/data/` and `guide/sb/puzzles/` (named per board below).
 
 ## Puzzle 1 — 10×10, 2★ (saved 2026-11-22)
+**Level:** empty board **2** (mode 1.5 stuck after 20 steps). In the levels test.
 Status: in the guide as Part 5 Puzzle 1 (solved from the empty board, short-notation steps, hardest rule: N-block, ch 8). Also the real board behind many Part 1–2 examples (1×3, S shape, region in one column, pressured exclusion on tan, the green and column 2 forced stars). Pictures rebuilt with `p1build.py` (red = this step).
 Regions: P purple (big, top left), A grey-green (r1c4-6), G green (top right), S slate (small S shape), B blue (r5-8c3), M mauve (small S shape), T tan, Q teal (r6-8c1), R rose (bottom left), Y grey (bottom right).
 Picture colors (sampled from the screenshot, lightened 30%): P #8c7b9f, A #889490, G #819f93, S #828999, B #7b85a0, M #94838d, T #9e977d, Q #81959e, R #9a7c88, Y #91868c.
@@ -21,6 +24,7 @@ GRID = ["PPPAAAGGGG",
 Checked: one solution. Boaz's screenshot (10 stars placed, many X's) had no wrong X.
 
 ## Puzzle 2 — 14×14, 3★ (saved 2026-11-22)
+**Level:** empty board **1.5** (54 steps). In the levels test.
 Status: in the guide as Part 5 Puzzle 2 (solved from the empty board, 42 moves, Beginner: forced stars, exclusion, region in one line), text and pictures uploaded. Built with `p2s.py` + `b2.json` (`ShortBuilder`). Steel blue is also the k = 3 tiling example (Figures 4.3 and 5.6).
 Transcribed automatically from the screenshot (`read_screenshot.py`, thick-border flood fill). Boaz's screenshot: 21 stars, no wrong X.
 Regions: A light teal (top), B steel blue (path, cols 10–12), C lilac (top right), D cream (left), E mint, F taupe, G lavender, H light grey, I olive, J peach, K green (bottom right), L rose, M periwinkle, N pink (bottom).
@@ -46,6 +50,7 @@ GRID = [
 Checked: one solution (mode 1: 0.9 s).
 
 ## Board 3 — 15×15, 3★ (saved 2026-11-24)
+**Level:** empty board **1**: mode 1.5 and mode 2 stuck after 14 steps; mode 3 (what-if ≤ 3 steps) adds 6 what-if X's (r2c10, r2c7, r5c6, r5c11, r7c11, r7c12) and is still stuck after 22 steps (217 s; mode 1 58 s).
 Status: not in the guide. Mode 1: one solution (78 s). **Mode 2 (guide rules only) gets stuck after 14 steps** with 3 stars (r7c6, r7c8, r9c7) and 38 X's; every step agrees with mode 1. Not yet classified Logic-only or Trial (mode 3 not built). The stuck position is the next thing to study: find the step Boaz would take there and why mode 2 misses it.
 Boaz's screenshots that day had mistakes: stars r5c13 and r7c14 wrong; X's on solution stars r4c12, r6c13, r6c15, r7c4, r8c13, r8c15, r15c12. A later try with pink stars r6c8, r7c6, r8c8 has no solution: r6c8 is an X outside from the blue-grey tiling (green piece [r5c7-8]).
 Transcribed with `read_screenshot.py` (N=15, threshold 5) plus a color split: the thick borders between the big green (D), grey-green (N) and slate (O) were missed, so those cells were split by sampled color. Checked cell by cell against the screenshot.
@@ -71,6 +76,7 @@ GRID = ["AAABBBCCCCCCDDD",
 Solution (mode 1, 68 s; stars per row, 1-based columns): 1: 6,8,10 · 2: 2,4,12 · 3: 7,9,14 · 4: 1,5,12 · 5: 3,7,9 · 6: 11,13,15 · 7: 4,6,8 · 8: 2,13,15 · 9: 5,7,11 · 10: 1,3,14 · 11: 5,8,10 · 12: 1,3,13 · 13: 9,11,15 · 14: 2,4,6 · 15: 10,12,14.
 
 ## Board 4 "Genius 10" — 15×15, 3★ (saved 2026-11-24)
+**Level:** empty board **1.5** (48 steps). In the levels test. His position isn't in the repo.
 Status: not in the guide. Mode 1 from scratch: one solution (under 0.1 s). Boaz's position (17 stars, 108 X's): no mistakes. **Mode 2: solved** from his position (29 steps) and from the empty board (48 steps: 27 forced, 18 single, 2 region-in-one-line, 1 exclusion) → Logic-only, Beginner.
 Transcribed by eye from zoomed crops plus sampled colors (same palette as Puzzle 1; one color can cover two regions, split by thick borders). Marks read automatically (dark-pixel count per cell).
 Regions: A blue (big, top left), B teal (left: r3c3-4, r4c2-3, r5c3, r6c2-3), C green (top middle: r2c8, r3c7-9, col 7-8), D teal (middle: r5c5-6, r6-7c4-6, r8c6), E tan (big, right), F tan (top strip: r1c11-15, r2c11, r2c13), G purple (middle), H purple (left: r9c3-6, r10c3,5, r11c3), I slate, J grey-green, K mauve (r8-12c1), L green (big, bottom left), M grey (bottom right), N violet, O rose.
@@ -95,6 +101,7 @@ GRID = ["AAAAAAAAAEFFFFF",
 Solution (stars per row, 1-based columns): 1: 4,6,15 · 2: 2,11,13 · 3: 4,7,9 · 4: 2,11,13 · 5: 6,8,15 · 6: 2,10,12 · 7: 4,6,8 · 8: 1,11,14 · 9: 3,7,9 · 10: 1,5,13 · 11: 3,10,15 · 12: 1,8,12 · 13: 5,10,14 · 14: 3,7,12 · 15: 5,9,14.
 
 ## Board 5 — 15×15, 3★ (saved 2026-11-24)
+**Level:** empty board **1.5** (56 steps); his position **1.5** (39 steps). Both in the levels test.
 Status: in the guide as two real-board examples: Figure 4.3d (green region C, r1-3c8-9; r2-4c10, takes 4 boxes for 3 stars; test stars give X's on r2c9, r3c9; the app called it "region 14" and showed it brown when highlighted) and, as suggestions waiting for Boaz (rev 923), ch 8 N-block examples: columns 11-15 counting regions (D, G, H, J, O; X r1c10, r8c10, r9c8) and columns 6-10 counting needs (B 1, C 3, F 3, I 1 = 8; same X's).
 Mode 1: one solution (0.3 s). Boaz's position (11 stars, 80 X's): no mistakes.
 Transcribed with a thick-border flood fill (dark pixels < 130, border if ≥ 5 dark pixels across, cell box x 44-1245, y 188-1460). **Colors are not reliable on this board:** Boaz used the app's Highlight, so some cells (r10c4-5, r12c1, region J, r9c4) show tan or other colors that are not their region's. Trust the borders.
@@ -108,6 +115,7 @@ Boaz's position used for the ch 8 examples: stars r1c6, r5c5, r5c12, r7c5, r9c5,
 Solution (stars per row, 1-based columns): 1: 3,6,13 · 2: 8,10,15 · 3: 2,4,12 · 4: 7,10,14 · 5: 2,5,12 · 6: 7,9,14 · 7: 1,5,11 · 8: 3,8,14 · 9: 1,5,12 · 10: 8,10,15 · 11: 1,3,6 · 12: 9,11,15 · 13: 4,7,13 · 14: 2,9,11 · 15: 4,6,13.
 
 ## Board 6 — 10×10, 2★ (saved 2026-11-26)
+**Level:** **1** from the empty board and from his position: mode 3 (what-if ≤ 3 steps) still gets stuck (28 / 14 steps).
 Status: in the guide as the ch 6b real-board example (Figure 6.3a, squeeze on r2c3, blob 58e5a133-4393). Boaz's app said no pure logic left and a what-if is needed. Mode 1: one solution (0.01 s); Boaz's position (3 stars r5c3, r6c5, r7c9; 35 X's): no mistakes. **Mode 2 from his position: 3 steps (squeeze X r2c3, squeeze X r3c3, finned N-block X r2c5), then stuck.** Counting pieces (`pieces.py`) then gives X r1c5, r8c5 (columns 2–4 need 5: blue 2 + light blue's piece [r2-3c4] 1 + purple 2); after 2 more steps stuck again. Not yet classified.
 Transcribed with the thick-border flood fill (N=10, box x 44-1245, y 160-1432); r2c3 was highlighted by Boaz (tan), not a region color.
 **Files:** `guide/sb/data/board6.json` (`G` = grid; `marks`: `*` star, `.` X, `_` open). Colors (sampled, lightened 30%) in `guide/sb/figures/fig_squeeze6.py`: A #a2a9bc, B #b4a8af, C #b8a3ab, D #a6b4bb, E #b2aaae, F #abb4b1, G #a7acb7, H #bbb6a4, I #aea2bb, J #a6bbb3.
@@ -116,6 +124,18 @@ Regions: A blue (top left), B mauve (middle), C rose (top right), D light blue (
 GRID = ["AAAAABCCCC","AAADDBCCCC","AAADBBBBCC","EEADDDBBCC","EFFFBBBBBC",
         "EEFFFGHBBB","EIIIIGHHHJ","IIIIIGJJJJ","IIIIIGJJJJ","IIIIGGGGJJ"]
 ```
+
+## Board 7 — 10×10, 2★ (saved 2026-11-27)
+**Level:** his position **3**: mode 1.5 stops after 3 steps, mode 2 after 4 (X r7c2, r6c1, r5c1, r7c3); one what-if gives the next X (mode 3: star r8c2 → r7c9 → r6c2 breaks the board; Boaz's own: star r6c9 → r5c2 → r4c10 → r10c3 → r7c1 breaks it, 4 steps), then mode 1.5 finishes with single cells. In the levels test. Empty board **1**: mode 3 stops after 27 steps with 9 stars (one what-if, r6c5); Boaz's position has 3 more stars, r2c1, r3c3, r5c4 (+ X r2c2, r3c4, r5c3), which he says he probably reached by chance (2026-11-28). So no logical path from the empty board is known yet; the missing step is in that stuck position (Boaz copied it into his app to check: same state).
+Status: not in the guide. Mode 1: one solution (0.01 s). Boaz's position (12 stars r1c4,9; r2c1,6; r3c3,8; r4c6; r5c4; r6c7; r7c5; r9c5,10; 66 X's): no mistakes. **Mode 2 from his position (no-test rules first): 4 steps, then stuck:** sure piece X r7c2 (row 8 = [r8c1-3] + [r8c7-8]; the pair holds at most 1, so [r8c1-3] must hold a star and r7c2 touches all of it — Boaz's rule), N-block X r6c1 (rows 4–5 lie in green and grey-blue, needing 1 each — Boaz's count), shape block X r5c1 (columns 2–3), pressured exclusion X r7c3 (purple; the only test star). (Old book order gave the same X's through test stars: exclusion r7c2, pressured r7c3, squeeze r5c1, r6c1.) Not yet classified. From the stuck point, a 3-step what-if (ch 13) works: a star on r8c2 → r7c9 (row 7) → r6c2 (row 6) fills column 2 and purple, so column 3 has no room → X r8c2; then mode 2 finishes (8 steps). No counting rule found yet (not searched).
+Transcribed with `read_screenshot.py` (N=10, box x 44-1246, y 166-1441, border threshold 5); matches the by-eye reading cell for cell.
+**Files:** `guide/sb/data/board7.json` (`grid`, `k`, `marks`: `*` star, `.` X, `_` open; `colors` sampled from the screenshot). `python3 solver_bt.py data/board7.json`.
+Regions: A green (top left), B grey-green (r1c4-9), C grey-blue (big, right), D mauve (r2c6-8, r3c7-8), E rose (r3c3-5, r4-6c5, r7c5-8, r8c6), F purple, G tan (r6c7-9, r7c9), H teal (bottom left), I blue (r8c7-8, r9c8-10), J brown-mauve (r9c5-7, r10c7-10).
+```
+GRID = ["AAABBBBBBC","AAAAADDDCC","AAEEECDDCC","AAAAECCCCC","AAFFECCCCC",
+        "AFFFECGGGC","HHHFEEEEGC","HHHFFEIICC","HFFFJJJIII","HHFFFFJJJJ"]
+```
+Solution (stars per row, 1-based columns): 1: 4,9 · 2: 1,6 · 3: 3,8 · 4: 1,6 · 5: 4,10 · 6: 2,7 · 7: 5,9 · 8: 3,7 · 9: 5,10 · 10: 2,8.
 
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.

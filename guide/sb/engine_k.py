@@ -299,12 +299,27 @@ def _exclusion_for(st, x, use_caps):
     return best
 
 
+# Order in which test-star rules (exclusion, squeeze/finned) and the what-if try cells.
+# 'reading' (default; the book, its figures and the Part 5 builder use it): row by row.
+# 'smallest' (mode 2, Boaz 2026-11-27): cells of the smallest open group (fewest open cells) first.
+TEST_ORDER = 'reading'
+
+
+def test_cells(st):
+    if TEST_ORDER == 'reading':
+        return sorted(st.cand)
+    b = st.b
+    def size(x):
+        return min((len(st.open(g)) for g in b.gids(x) if st.need(g) > 0), default=b.n * b.n)
+    return sorted(st.cand, key=lambda x: (size(x), x))
+
+
 def rule_exclusion(st):
     """Ch 4 / 5 / 6a. A star on x leaves a group unable to hold its need.
     Pure (only touching, ch 4 or ch 5 if x lies in the region) is tried before pressured (ch 6a)."""
     b = st.b
     best = None
-    for x in sorted(st.cand):
+    for x in test_cells(st):
         r = _exclusion_for(st, x, use_caps=False)
         if r:
             gid, s, s2, nd2 = r
@@ -318,7 +333,7 @@ def rule_exclusion(st):
                                                                    key=set(s), left=set(s2), need=nd2))
             if best is None or cand[:2] < best[:2]: best = cand
     if best and best[0] == 0: return best[2]
-    for x in sorted(st.cand):
+    for x in test_cells(st):
         r = _exclusion_for(st, x, use_caps=True)
         if r:
             gid, s, s2, nd2 = r
@@ -354,7 +369,7 @@ def too_few(st, groups_of_kind, maxm=3):
 def rule_squeeze(st, finned=False):
     """Ch 6b (m=2) / ch 8b (m>=3): a star on x would push some groups into lines that can't hold them."""
     b = st.b
-    for x in sorted(st.cand):
+    for x in test_cells(st):
         t = st.copy(); t.place(x)
         G = t.groups()
         for kind in KINDS:
@@ -549,7 +564,7 @@ def rule_leftover_group(st, maxN=3):
 def whatif(st, maxk=3):
     """Ch 13 fallback: a test star that breaks the board within maxk single/forced steps."""
     best = None
-    for x in sorted(st.cand):
+    for x in test_cells(st):
         t = st.copy(); t.place(x); chain = []
         while not t.broken() and len(chain) < maxk:
             s = find_step(t, only={'single', 'forced'})
@@ -563,6 +578,35 @@ def whatif(st, maxk=3):
 
 
 ORDER = ['single', 'forced', 'inline', 'exclusion', 'squeeze', 'counting', 'shapeblock', 'finned', 'frame']
+
+
+def _pieces_of(b, cells):
+    """Split cells into pieces: sets of cells joined by touching (8 neighbours)."""
+    left, out = set(cells), []
+    while left:
+        x = left.pop(); comp, todo = {x}, [x]
+        while todo:
+            y = todo.pop()
+            for z in b.nbrs(y):
+                if z in left: left.discard(z); comp.add(z); todo.append(z)
+        out.append(comp)
+    return out
+
+
+def rule_surepiece(st):
+    """Sure piece (Boaz, 2026-11-27): no test star. A group with need s splits its open cells into
+    pieces (cells joined by touching). If the other pieces can hold at most s - 1 stars (touching only),
+    piece P must hold a star, so every open cell outside P that touches all of P gets an X.
+    Smallest piece first. Used by mode 2 before the test-star rules (exclusion, 6a, 6b, 8b)."""
+    b = st.b; best = None
+    for gid, op, need in st.groups():
+        for P in _pieces_of(b, op):
+            if need - capacity(st, op - P, use_caps=False) < 1: continue
+            dead = {x for x in st.cand - P if all(b.touch(x, p) for p in P)}
+            if dead:
+                c = (len(P), len(op), dict(tech='surepiece', dead=dead, group=gid, key=set(P), need=need))
+                if best is None or c[:2] < best[:2]: best = c
+    return best[2] if best else None
 
 
 def find_step(st, only=None):

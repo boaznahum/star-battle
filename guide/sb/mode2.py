@@ -1,6 +1,14 @@
 """Mode 2: solve with the guide's rules only (ch 2-12), no last resort (no either-or, no what-if).
 
-run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print)
+run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0, order='smallest')
+  order:      cells for test stars and what-ifs: 'smallest' = cells of the smallest open group first (Boaz,
+              2026-11-27); 'reading' = row by row (the book's order)
+  whatif:     > 0 = 'mode 3': when no rule applies, use the last resort (ch 13): a test star that breaks the
+              board within `whatif` single/forced steps gets an X (engine_k.whatif; slow on 15x15)
+  tests:      False = 'mode 2 without tests': only rules without a test star; stops (status 'stuck') where only
+              a test-star rule (exclusion, 6a, 6b, 8b, leftover as a group) would help
+  tests_last: rules without a test star (sure piece, all counting rules) before the test-star rules
+              (Boaz, 2026-11-27); False = the old book order of engine_k.find_step
   -> dict(status, steps, state, seconds)
   status: 'solved'  - the rules alone finished the board (Logic-only)
           'stuck'   - no guide rule applies; `state` is the stuck position (for mode 3 / rule hunting)
@@ -12,10 +20,21 @@ Start from the empty board, or from Boaz's position with placed= (stars) and xs=
 """
 import sys, time
 import _sb
-from engine_k import Board, State, find_step, apply
+from engine_k import Board, State, find_step, apply, rule_surepiece, whatif as engine_whatif
+
+NO_TEST = {'forcedpressure', 'counting', 'shapeblock', 'frame', 'revleft', 'crosscount'}   # find_step groups without a test star
 
 
-def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print):
+def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0, order='smallest'):
+    import engine_k
+    old_order, engine_k.TEST_ORDER = engine_k.TEST_ORDER, order
+    try:
+        return _run(grid, k, solution, placed, xs, max_steps, log, tests_last, tests, whatif)
+    finally:
+        engine_k.TEST_ORDER = old_order
+
+
+def _run(grid, k, solution, placed, xs, max_steps, log, tests_last, tests, whatif):
     b = Board(grid, k)
     st = State(b)
     for x in placed: st.place(x)
@@ -26,7 +45,20 @@ def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print):
             return dict(status='wrong', steps=steps, state=st, seconds=time.time() - t0, why='position broken')
         if max_steps is not None and len(steps) >= max_steps:
             return dict(status='limit', steps=steps, state=st, seconds=time.time() - t0)
-        s = find_step(st)            # book order, rules of ch 2-12 only
+        # ch 2-12 only. Boaz's order (2026-11-27): every rule without a test star first, test stars last:
+        #   single, forced, region in one line -> sure piece -> counting (6a forced, 8, 8a, 9, 10, 10a, 11, 11a)
+        #   -> test-star rules (exclusion 3/5/6a, squeeze 6b, finned 8b, leftover as a group 10).
+        # tests_last=False: the old book order (find_step alone, no sure piece).
+        if not tests:
+            s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
+                 or find_step(st, only=NO_TEST))
+        elif tests_last:
+            s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
+                 or find_step(st, only=NO_TEST) or find_step(st))
+        else:
+            s = find_step(st)
+        if s is None and whatif:
+            s = engine_whatif(st, maxk=whatif)
         if s is None:
             return dict(status='stuck', steps=steps, state=st, seconds=time.time() - t0)
         if solution is not None:
@@ -49,6 +81,9 @@ def report(steps, names=None):
         return f"row {v+1}" if k == 'row' else f"column {v+1}" if k == 'col' else (names or {}).get(v, f"region {v}")
     out = []
     for i, (s0, s) in enumerate(steps, 1):
+        if s['tech'] == 'whatif':
+            ch = ' → '.join(sc([c['place']]) for c in s['chain'] if 'place' in c)
+            out.append(f"{i}. What-if, ch 13: X {sc(s['dead'])} — a star on {sc([s['killer']])}{' → ' + ch if ch else ''} breaks the board"); continue
         what = f"star {sc([s['place']])}" if 'place' in s else f"X {sc(s['dead'])}"
         where = ''
         if s.get('group') is not None: where = gname(s['group'])
@@ -60,6 +95,7 @@ def report(steps, names=None):
                 where = ', '.join(gname(g) for g in L)
             if s.get('regs'): where += ' / ' + ', '.join(gname(('reg', R)) for R in s['regs'])
         elif 'rows' in s: where = f"rows {[i + 1 for i in s['rows']]} + columns {[j + 1 for j in s['cols']]}"
+        if s['tech'] == 'surepiece': where += f" (piece [{sc(s['key'])}] must hold a star)"
         if 'killer' in s and 'place' not in s: where += f" (a star on {sc([s['killer']])} would break it)" if where else ''
         out.append(f"{i}. {RULE.get(s['tech'], s['tech'])}: {what} — {where}")
     return out
