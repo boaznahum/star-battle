@@ -58,6 +58,14 @@ When he asks only about one region's tiling, check only that region (`shapes_k.a
 
 **When he asks to check ("check", "check state"; Boaz, 2026-11-28):** steps 1, 2 and 4 only. Mode d on his position: a solution → his marks are valid; none → solve the empty board with mode d and list his stars off the solution and his X's on solution stars, and draw his position with those marks in red (`render_k.draw`, `new_cats` = wrong stars, `new_xs` = wrong X's). Then ask him whether to assume his position was reached with mode a and compare it with mode a from the empty board (his marks the solver lacks, and the other way, picture: black = solver, red = only his). Stop there unless he asks for more.
 
+## 2c. Workflow F: guide → web page (GitHub Pages, Boaz, 2026-11-29)
+
+The public reading copy: **https://boaznahum.github.io/star-battle/**, one page, every "ch 8.2.2" a jump link to that exact section. Served by GitHub Pages from the repo's `docs/` folder (Settings → Pages; the repo is public).
+
+1. Export the Claude Doc as HTML (Docs export tool, format html) to `guide/sb/out/site/export.html`.
+2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/` (only the pictures used). It reports broken contents links.
+3. Commit `docs/` and push; the page updates within a minute or two.
+
 ## 2b. Workflow E: guide → Notion (Boaz, 2026-11-29)
 
 The reading copy for Boaz's sister: a Notion page "Star Battle: The No-Guessing Guide" under his page "Star-Battle", with sub-pages Part 1–5 and Back of the book, and under each part **one page per chapter** (puzzle, back-of-book section). Part pages hold only a short intro and their chapter pages. Every "ch 8.2.2" / "chapter 3" in the text links to that chapter's page. Ids in `guide/sb/notion_map.json` (`pages`, `chapter_pages`). Boaz publishes the main page once (Share → Publish); sub-pages follow. The Claude Doc stays the master; edits made in Notion are overwritten.
