@@ -66,17 +66,6 @@ The public reading copy: **https://boaznahum.github.io/star-battle/**, one page,
 2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/` (only the pictures used). It reports broken contents links.
 3. Commit `docs/` and push; the page updates within a minute or two.
 
-## 2b. Workflow E: guide → Notion (Boaz, 2026-11-29)
-
-The reading copy for Boaz's sister: a Notion page "Star Battle: The No-Guessing Guide" under his page "Star-Battle", with sub-pages Part 1–5 and Back of the book, and under each part **one page per chapter** (puzzle, back-of-book section). Part pages hold only a short intro and their chapter pages. Every "ch 8.2.2" / "chapter 3" in the text links to that chapter's page. Ids in `guide/sb/notion_map.json` (`pages`, `chapter_pages`). Boaz publishes the main page once (Share → Publish); sub-pages follow. The Claude Doc stays the master; edits made in Notion are overwritten.
-
-Needs the Notion connector and the cloud environment **star-battle** (it allows api.notion.com for picture uploads).
-
-1. `python3 notion_build.py <export.html>` → `out/notion/<n>_<slug>.md` and `pages.json`.
-2. `python3 notion_chapters.py list` (chapter keys per part), then `python3 notion_chapters.py render` → `out/notion/ch_<key>.md` (pictures and chapter links filled in) and `part_<slug>_index.md`. Pictures come from `out/notion/src_<slug>.txt` ("<blob id> <block id>/<file id>"): to rebuild it, fetch any chapter page that shows the picture and copy its `notion-file-block://<block>/<file>` source. A **new or changed picture** needs a fresh upload: `notion-create-file-upload`, `notion_send.py`, then use `<image source="file-upload://<upload id>">` for it (see `notion_upload.py`).
-3. For each chapter whose text changed: `notion-update-page` `replace_content` on its page id with `ch_<key>.md` (big chapters: replace with the first half, then `insert_content` at the end). A new chapter: create its page under its part, add it to `chapter_pages`, and redo the part page (intro + `<page url=…>` tags of all its chapters, in order; never leave a chapter's tag out, or Notion deletes that page).
-4. Update `notion_map.json`, commit.
-
 ## 3. Workflow B: add a solved board to Part 5
 
 1. Grid, region names and colors (sample from the screenshot, lighten if dark) into a script like `p2s.py`.
