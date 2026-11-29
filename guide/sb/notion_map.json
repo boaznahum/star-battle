@@ -109,5 +109,30 @@
    "blob/1a786dfe-51f4": "427909dd-0e7b-8181-b71e-00b2c23bb62c",
    "blob/78b594e1-a8df": "427909dd-0e7b-8135-9b55-00b25553a641"
   }
+ },
+ "chapter_pages": {
+  "1": "427909dd-0e7b-81c2-84b6-d1b7f43dc61d",
+  "2": "427909dd-0e7b-816c-a2fe-e97320f75c4b",
+  "3": "427909dd-0e7b-81ea-b016-d548e50d2da9",
+  "4": "427909dd-0e7b-8116-a5ee-f3cebaa24f3a",
+  "5": "427909dd-0e7b-8105-bc8a-ed7526c76d5b",
+  "6": "427909dd-0e7b-81f0-937b-e924efaad535",
+  "7": "427909dd-0e7b-811e-a75e-fcc0110d7db9",
+  "8": "427909dd-0e7b-81cb-9bc3-f45ea77c05cc",
+  "9": "427909dd-0e7b-81ff-9b0a-d8d06093bc88",
+  "10": "427909dd-0e7b-8197-a86e-c005f07f1129",
+  "11": "427909dd-0e7b-81d3-a714-c0e073725edb",
+  "12": "427909dd-0e7b-8182-8571-f6e435a353f0",
+  "13": "427909dd-0e7b-8174-884a-f8ec69322be3",
+  "P1": "427909dd-0e7b-8184-96c7-d3899d948e71",
+  "P2": "427909dd-0e7b-81af-b303-ebafba7aee5a",
+  "P3": "427909dd-0e7b-81d2-a5ab-ebec8fa4f4a5",
+  "B_solving_routine": "427909dd-0e7b-810b-bea3-da45034bd4c3",
+  "B_stuck_checklist": "427909dd-0e7b-81ad-8404-dece9dad4d24",
+  "B_cheat_sheet": "427909dd-0e7b-8136-b087-e215ffebc353",
+  "B_glossary": "427909dd-0e7b-81a5-a92e-fe6985b8f5fa",
+  "B_coming_from_meowdoku": "427909dd-0e7b-810a-90b0-d596967547a0",
+  "B_credits_and_sources": "427909dd-0e7b-81df-ad59-f4937566d249",
+  "B_version_history": "427909dd-0e7b-81e4-b5fc-dd61f457f30c"
  }
 }
