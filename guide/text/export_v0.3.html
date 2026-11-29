@@ -1,0 +1,401 @@
+<h1 id="star-battle-the-no-guessing-guide-version-03">Star Battle: The No-Guessing Guide · Version 0.3</h1>
+<p><time data-atom="date" datetime="2026-11-22">2026-11-22</time> · <span data-atom="mention" data-principal="u_UjYYIgO8gp5j43ODXXOl7A">@u_UjYYIgO8gp5j43ODXXOl7A</span></p>
+<h2 id="contents">Contents</h2>
+<p>Tap a line to jump there. Every section ends with a link back here.</p>
+<ul><li><p><a href="#mbfkahrf196.140">A note before you start</a></p></li><li><p><a href="#mbfkahrf196.869">How to read this guide</a></p></li><li><p><a href="#mbfkahrf196.2391">Part 1: Foundations</a></p><ul><li><p><a href="#mbfkahrf196.2411">1. Rules and coordinates</a></p></li><li><p><a href="#mbfkahrf196.3221">2. Seeing: what a star blocks</a></p><ul><li><p><a href="#mbfkahrf196.4311">Single cells and forced stars</a></p></li><li><p><a href="#mbfkahrf196.60335">How to find a tiling</a></p></li><li><p><a href="#mbfkahrf196.65259">Forced stars in practice</a></p></li></ul></li><li><p><a href="#mbfkahrf196.5778">3. Reading a board</a></p></li></ul></li></ul>
+<ul><li><p><a href="#mbfkahrf196.6362">Part 2: Quick rules</a></p><ul><li><p><a href="#mbfkahrf196.6468">4. Exclusion</a></p></li><li><p><a href="#mbfkahrf196.7876">5. Shapes</a></p><ul><li><p><a href="#mbfkahrf196.8037">5a. Small regions needing 2 stars</a></p></li><li><p><a href="#mbfkahrf196.9789">5b. A region in one line, a line in one region</a></p></li><li><p><a href="#mbfkahrf196.58241">5c. Small regions needing 3 stars</a></p></li></ul></li><li><p><a href="#mbfkahrf196.11164">6. Stronger exclusions</a></p><ul><li><p><a href="#mbfkahrf196.11202">6a. Pressured exclusion</a></p></li><li><p><a href="#mbfkahrf196.12641">6b. Squeeze</a></p></li></ul></li></ul></li></ul>
+<ul><li><p><a href="#mbfkahrf196.12745">Part 3: Counting rules</a></p><ul><li><p><a href="#mbfkahrf196.12887">7. The counting idea</a></p></li><li><p><a href="#mbfkahrf196.13333">8. N-block</a></p><ul><li><p><a href="#mbfkahrf196.39406">8a. Shape block</a></p></li><li><p><a href="#mbfkahrf196.40629">8b. Finned N-block</a></p></li></ul></li><li><p><a href="#mbfkahrf196.41463">9. Line-block (fish)</a></p></li><li><p><a href="#mbfkahrf196.42591">10. Leftover</a></p><ul><li><p><a href="#mbfkahrf196.43543">10a. Leftover in reverse</a></p></li></ul></li><li><p><a href="#mbfkahrf196.44806">11. Frame block</a></p><ul><li><p><a href="#mbfkahrf196.45941">11a. Crossing count</a></p></li></ul></li><li><p><a href="#mbfkahrf196.47111">12. All counting rules on one page</a></p></li></ul></li></ul>
+<ul><li><p><a href="#mbfkahrf196.15055">Part 4: The last resort</a></p><ul><li><p><a href="#mbfkahrf196.15079">13. Either-or and what-if</a></p></li></ul></li><li><p><a href="#mbfkahrf196.15241">Part 5: Real puzzles</a></p><ul><li><p><a href="#mbfkahrf196.15611">Puzzle 1 · Intermediate (2★)</a></p></li><li><p><a href="#mbfkahrf196.24319">Puzzle 2 · Beginner (3★)</a></p></li></ul></li></ul>
+<ul><li><p><a href="#mbfkahrf196.21040">Solving routine</a></p></li><li><p><a href="#mbfkahrf196.51041">Stuck checklist</a></p></li><li><p><a href="#mbfkahrf196.51978">Cheat sheet</a></p></li><li><p><a href="#mbfkahrf196.21576">Glossary</a></p></li><li><p><a href="#mbfkahrf196.22402">Coming from Meowdoku / 1★?</a></p></li><li><p><a href="#mbfkahrf196.23114">Credits and sources</a></p></li><li><p><a href="#mbfkahrf196.23458">Version history</a></p></li></ul>
+<h2 id="a-note-before-you-start">A note before you start</h2>
+<p>I&#39;m a strong player, but I&#39;m not an expert. This guide is what I&#39;ve worked out so far, and it will keep growing as I find new rules and better examples. If you spot a mistake or know a better way, I&#39;d love to hear it. Each new version lists what changed at the end of the guide.</p>
+<p><strong>What &quot;no guessing&quot; means.</strong> You never tap a cell just to see if it&#39;s right. Every X and every star you place follows from a reason you could say out loud.</p>
+<p><strong>One guide for every star count.</strong> Every rule is written for <strong>k stars</strong> per row, column and region. The worked examples are for <strong>k = 2</strong>, the classic 10×10 game. A short note under each rule says what changes for k = 1 (Meowdoku, one cat per line) and for k = 3.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="how-to-read-this-guide">How to read this guide</h2>
+<p>The rules come in the order you should try them on a board. Each chapter carries a level tag, so you know where to start and what you can skip for now:</p>
+<table><thead><tr><th>Level</th><th>Chapters</th><th>Start here if…</th></tr></thead><tbody><tr><td>Beginner</td><td>1–5</td><td>You&#39;re new, or you still tap cells to test them</td></tr><tr><td>Intermediate</td><td>6–8, 13</td><td>You solve easy boards but get stuck on harder ones</td></tr><tr><td>Advanced</td><td>9–12</td><td>You&#39;re stuck on hard boards even with the usual tricks</td></tr></tbody></table>
+<p>Chapter 5 (Shapes) runs from easy to hard, so its shapes carry their own tags.</p>
+<p>Proofs sit in boxes right under each rule. Skip them if you just want the rule; read them if you want to know why it always works.</p>
+<p><strong>Diagrams, practice boards and real boards.</strong> A <em>diagram</em> shows only the part of a board that matters; white cells there are other regions that play no part. A <em>practice board</em> is a board generated by computer, with exactly one solution, where every step shown was checked to follow from the rule. A <em>real board</em> comes from my own games, and every step shown was checked by the same solver. Practice boards are 8×8 or 10×10 with 2 stars; their region names are their picture colors.</p>
+<p><strong>Pictures.</strong> Black stars are placed stars. Red X&#39;s are the new X&#39;s of that step, dark grey X&#39;s were there before, and light grey X&#39;s are the cells a new star blocks. A black frame marks the key cells. In a what-if test, a blue ring marks the test star and blue X&#39;s show what it would block. Every picture has a number: Figure 8.1 is chapter 8&#39;s first picture, and P1.2 is Puzzle 1&#39;s second.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="part-1-foundations">Part 1: Foundations</h2>
+<h3 id="1-rules-and-coordinates-beginner">1. Rules and coordinates · Beginner</h3>
+<p><strong>Rules of the game.</strong> An n×n grid is split into n regions. Place exactly <strong>k stars</strong> in every row, every column and every region. Stars never touch, not even diagonally. Common sizes: 1★ on 5×5 to 11×11, 2★ on 8×8 to 10×10 (10×10 is the classic), 3★ on 12×12 to 14×14.</p>
+<p><strong>Coordinates.</strong> &quot;Row R, column C&quot;, counted from the top left, starting at 1. Row 1 is the top row, column 1 is the left column. Regions are named by how they look: &quot;the blue region&quot;, &quot;the grey-green region at the top&quot;.</p>
+<p><strong>Short notation.</strong> New text in this guide writes cells the short way:</p>
+<table><thead><tr><th>Write</th><th>Means</th></tr></thead><tbody><tr><td>r2c10</td><td>row 2, column 10</td></tr><tr><td>r2-4c10</td><td>rows 2–4 of column 10</td></tr><tr><td>r4c9-10</td><td>row 4, columns 9–10</td></tr><tr><td>r3-4c9-10</td><td>the rectangle from r3c9 to r4c10 (rows × columns)</td></tr><tr><td>r2,4c10</td><td>r2c10 and r4c10</td></tr></tbody></table>
+<p><strong>Words used everywhere.</strong> A <em>group</em> is a row, a column or a region. A group&#39;s <strong>need</strong> is k minus the stars it already has; a group with need 0 is done.</p>
+<p><img src="blob/36cc424d-7a33" alt="Puzzle 1, empty board"></p>
+<p><em>Figure 1.1 — A 10×10 board with 2 stars per line (Puzzle 1, real board). Ten regions, ten rows, ten columns, and each needs 2 stars.</em></p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="2-seeing-what-a-star-blocks-beginner">2. Seeing: what a star blocks · Beginner</h3>
+<p><strong>What a star blocks.</strong> A star gives an X to its <strong>8 neighbours</strong>, because stars never touch. When a row, column or region gets its k-th star, the rest of that group gets an X too. That&#39;s all: with k = 2, a star does <em>not</em> block the rest of its row, column and region until the group is full.</p>
+<p><img src="blob/838eb51f-8633" alt="A star blocks its 8 neighbours"></p>
+<p><em>Figure 2.1 — Diagram: a star blocks its 8 neighbours (light grey X&#39;s).</em></p>
+<p><strong>The 2×2 box.</strong> Any two cells of a 2×2 box touch, so <strong>a 2×2 box holds at most 1 star</strong>. This is the main tool for counting how many stars fit somewhere.</p>
+<p><img src="blob/30b3209d-402f" alt="A 2x2 box holds at most one star"></p>
+<p><em>Figure 2.2 — Diagram: a star in a 2×2 box (framed) blocks the other three cells of the box.</em></p>
+<p><strong>Capacity.</strong> The <em>capacity</em> of some open cells is the largest number of stars that fit in them without touching. An easy upper bound: cover the cells with t 2×2 boxes, and they hold at most t stars. Every rule in this guide compares a group&#39;s capacity with its need.</p>
+<p><strong>First check on any board.</strong> If some group&#39;s open cells can&#39;t hold its need (for example, a region needing 2 whose open cells fit in one 2×2 box), an earlier X was wrong. Fix that before going on.</p>
+<h4 id="single-cells-and-forced-stars-beginner">Single cells and forced stars · Beginner</h4>
+<p><strong>Rule (single cells).</strong> If a group&#39;s open cells are exactly as many as its need, each of them gets a star. With k = 2, the most common case is a line with one star and one open cell left.</p>
+<p><strong>Rule (forced stars).</strong> If a group needing s stars has open cells that fit in exactly s 2×2 boxes, each box holds exactly one star. A box with a single open cell makes that cell a star.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Each box holds at most 1 star (any two of its cells touch), and the group needs s stars from s boxes, so every box must hold exactly 1. If a box has only one open cell, that cell is the star.</p></blockquote>
+<h4 id="how-to-find-a-tiling-beginner">How to find a tiling · Beginner</h4>
+<p>A <strong>tiling</strong> splits a group&#39;s open cells into pieces that each fit in one 2×2 box, so each piece holds at most 1 star. When a group needs s stars and you find a tiling with <strong>exactly s pieces</strong>, each piece holds exactly one star.</p>
+<p><strong>There is often more than one tiling, and that&#39;s fine.</strong> Every tiling with exactly s pieces is true at the same time, so you never need <em>the</em> right one, only one that tells you something. Choose a tiling that leaves <strong>one cell alone</strong> in its piece: that cell is a star. A tiling with no lone cell is still true, but it only gives X&#39;s to cells that touch a whole piece.</p>
+<p><strong>How to draw one.</strong></p>
+<ol><li><p><strong>Start at a tip</strong>: the open cell with the fewest open neighbours (the end of an arm, a corner). Every tiling has to cover it.</p></li><li><p><strong>Draw a 2×2 box around it</strong> that also covers <strong>as many other open cells as it can</strong>, pushed toward the tip rather than the middle. A box may hold 1, 2, 3 or 4 open cells, side by side or diagonal, and may stick out of the shape.</p></li><li><p><strong>Go to the next uncovered tip</strong> and repeat until every open cell is in a box. Boxes <strong>may overlap</strong>.</p></li><li><p><strong>Count the boxes</strong> and compare with the need s. Fewer than s: an earlier X was wrong. Exactly s: each box holds exactly one star. More than s: shift a box and try again; if it still needs more, the tiling proves nothing here.</p></li><li><p><strong>Read the X&#39;s.</strong> A cell inside two boxes gets an X (a star there would use up both boxes). A cell that touches every remaining cell of one box gets an X. A box with one cell left is a star.</p></li></ol>
+<p>A cell left over where the shape turns a corner often ends up alone in its box, like row 3, column 10 below.</p>
+<p><strong>Example (real board, Puzzle 2).</strong> Steel blue needs 3 stars and is a path of 6 cells. Starting at the top tip, the boxes leave row 3, column 10 alone (A): it is a star. Tiling B is just as true, but every box has two cells, so it gives no star.</p>
+<p><img src="blob/2b3cbd32-d705" alt="Two tilings of steel blue"></p>
+<p><em>Figure 2.3 — Two tilings of steel blue (Puzzle 2). A leaves a lone cell: a star. B is also true but forces nothing.</em></p>
+<p><strong>Step by step, with overlapping boxes (diagram).</strong> A region needs 2 stars and has 6 open cells: row 1, columns 2–3; row 2, columns 1–3; row 3, column 2. (1) Row 2, column 1 is a tip. (2) The blue box takes it plus row 2, column 2 and row 3, column 2. (3) The next tip is row 1, column 2: the red box takes row 1, columns 2–3 and row 2, columns 2–3, overlapping blue at row 2, column 2. (4) 2 boxes for 2 stars: one star in each. Row 2, column 2 is in both boxes, so it gets an X. (5) Blue is left with row 2, column 1 and row 3, column 2, and row 3, column 1 touches both: X.</p>
+<p><img src="blob/e0225b49-c1b6" alt="Tiling step by step with overlapping boxes"></p>
+<p><em>Figure 2.4 — Diagram: tiling step by step. Overlapping boxes are fine, and the shared cell gets an X.</em></p>
+<p><strong>A common mistake: loose boxes.</strong> A region&#39;s last open cells are two neighbouring cells (row 2, columns 2–3). Drawing one box around each cell gives 2 boxes, and &quot;at most 2 stars&quot; is true, but it is useless: the two cells touch, so they can&#39;t both hold a star. Step 2 says a box takes <strong>as many cells as it can</strong>: one box covers both, so they hold <strong>at most 1</strong>. If the region needs 2, that is fewer than its need, so an earlier X was wrong. Boxes only ever give &quot;at most&quot;; &quot;exactly one per box&quot; needs the fewest boxes you can draw to equal the need.</p>
+<p><img src="blob/bf72b426-b91b" alt="Loose boxes versus one box"></p>
+<p><em>Figure 2.5 — Diagram: loose boxes (left) prove nothing; use as few boxes as you can (right).</em></p>
+<p>The shape pictures in chapter 5 (Figures 5.1 and 5.6) show one tiling for every shape: each color is one piece.</p>
+<p><strong>Lines.</strong> In a single row or column, a piece is 2 neighbouring cells, so a run of L open cells holds at most ⌈L/2⌉ stars; a run of 3 holds 2 only on its ends.</p>
+<h4 id="forced-stars-in-practice-beginner">Forced stars in practice · Beginner</h4>
+<p>Two of the examples below are this <strong>L</strong> shape: 4 cells needing 2 stars. Its only tiling (red, blue) leaves the end of the long arm alone, so that cell is a star, and the cell next to it gets an X. (All the other shapes are in chapter 5.)</p>
+<p><img src="blob/f4755d5d-0325" alt="The L shape needing 2 stars"></p>
+<p><em>Figure 2.6 — Diagram: the L shape needing 2 stars.</em></p>
+<p><strong>Real board.</strong> Green needs 2, and its open cells r2-4c10 + r4c9 are an <strong>L</strong> (Figure 2.6): the star goes on the end of the long arm, <strong>r2c10</strong>.</p>
+<p><img src="blob/d04b1017-e90e" alt="Forced star: green"></p>
+<p><em>Figure 2.7 — Forced star: green (real board, Puzzle 1 step 15).</em></p>
+<p><strong>Real board.</strong> Column 2 needs 2: r2-3c2 and r10c2. By <strong>Lines</strong> above, the run r2-3c2 holds at most 1, so <strong>r10c2</strong> is a star.</p>
+<p><img src="blob/c8df7c16-12fa" alt="Forced star: column 2"></p>
+<p><em>Figure 2.8 — Forced star in a column (real board, Puzzle 1 step 14).</em></p>
+<p><strong>Practice board (8×8).</strong> Purple needs 2, and its open cells r5c6-8 + r6c6 are an <strong>L</strong> (Figure 2.6): the star goes on the end of the long arm, <strong>r5c8</strong> (light grey X&#39;s: what it blocks).</p>
+<p><img src="blob/738aa152-5977" alt="Forced star practice"></p>
+<p><em>Figure 2.9 — Forced star (practice board).</em></p>
+<p><strong>k = 1.</strong> No boxes needed: a group needing 1 star with one open cell gets its star. <strong>k = 3.</strong> The same with three boxes; steel blue (Figure 2.3) is the 3★ example, and chapter 5c shows every small 3★ shape tiled.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="3-reading-a-board-beginner">3. Reading a board · Beginner</h3>
+<p><strong>Open cell.</strong> A cell with no X and no star yet. <strong>Blocked cell.</strong> A cell that can&#39;t hold a star; you put an X on it.</p>
+<p><strong>Where to look first.</strong></p>
+<ol><li><p>Small regions. A region of 3, 4 or 5 cells needing 2 stars often has only one way to place them (chapter 5).</p></li><li><p>Regions lying in one row or column (chapter 5).</p></li><li><p>Rows and columns with few open cells, or with a star already in them.</p></li><li><p>Every new star: check its 8 neighbours, and whether it completes a row, column or region.</p></li></ol>
+<p>Puzzle 1 in Part 5 is a full real board solved from the empty grid, step by step.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="part-2-quick-rules">Part 2: Quick rules</h2>
+<p>These rules look at just a few cells. Try them first, and again after every new star.</p>
+<h3 id="4-exclusion-beginner">4. Exclusion · Beginner</h3>
+<p><strong>Rule.</strong> Put an X on a cell if a star there would leave some row, column or region with <strong>room for fewer stars than it needs</strong>. Count the cells the star would touch, and the cells it would rule out by completing a row, column or region.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Every group must end with exactly k stars. If a star on cell A leaves a group whose open cells can&#39;t hold its need, the board can&#39;t be finished with a star on A. So A gets an X.</p></blockquote>
+<p><strong>How to spot it with k = 2.</strong> Look for:</p>
+<ul><li><p>a line or region needing <strong>1</strong> star whose open cells all touch one outside cell;</p></li><li><p>a group needing <strong>2</strong> stars where one cell would leave it only cells that touch each other (one 2×2 box holds just 1 star).</p></li></ul>
+<p><strong>Diagram.</strong> The middle column needs 1 more star and has two open cells (framed). Each red-X cell touches both of them, so a star there would leave the column with no room.</p>
+<p><img src="blob/53061511-12ea" alt="Exclusion diagram"></p>
+<p><em>Figure 4.1 — Diagram: exclusion on a column needing 1 star.</em></p>
+<p><strong>Example (real board).</strong> Column 7 already has a star on row 4 and needs 1 more. Its only open cells are row 9 and row 10. Row 9, column 8 and row 10, column 8 each touch both, so each gets an X.</p>
+<p><img src="blob/fd5e6927-bb33" alt="Exclusion on column 7"></p>
+<p><em>Figure 4.2 — Exclusion (real board, Puzzle 1 step 6).</em></p>
+<p><strong>Practice board (8×8).</strong> Column 3 needs 2 stars, in rows 1–4 (framed). A star on row 1, column 2 would touch rows 1 and 2 of column 3, leaving rows 3 and 4, which touch each other: room for 1 star only. Row 1, column 2 gets an X.</p>
+<p><img src="blob/02b168f7-883a" alt="Exclusion practice"></p>
+<p><em>Figure 4.3 — Exclusion on a column needing 2 (practice board).</em></p>
+<p><strong>The test cell can be inside the group.</strong> Light blue needs 2 stars, and its open cells are row 1, columns 6–8; row 2, columns 6–8; and row 3, column 8. A star on row 2, column 7 would be light blue&#39;s first star, but it touches every other open cell of light blue, so the second star would have no room. Row 2, column 7 gets an X.</p>
+<p><img src="blob/568b5b14-c7fd" alt="Exclusion from inside a region"></p>
+<p><em>Figure 4.4 — Exclusion from inside a region (practice board, 10×10).</em></p>
+<p><strong>k = 1.</strong> This is Meowdoku&#39;s kill-all: a cat there would block every open cell of a group. <strong>k = 3.</strong> The same test; groups needing 2 or 3 stars are the usual targets.</p>
+<p>Source: this is &quot;exclusion&quot; in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle guide</a>.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="5-shapes-all-levels">5. Shapes · All levels</h3>
+<p>Shapes are small regions, or lines with few open cells, whose stars can go only a few ways. Learn them once and you see them at a glance.</p>
+<h4 id="5a-small-regions-needing-2-stars">5a. Small regions needing 2 stars</h4>
+<p>These are all the shapes in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s guide</a> (the I-tromino, every tetromino and pentomino, and the 2×3), plus the U pentomino. Each one is a set of open cells that must hold <strong>2 stars</strong>, such as a region needing 2 whose open cells form that shape. Turned or mirrored shapes work the same way. Black stars always hold a star. Red X&#39;s never can, inside the shape or <strong>next to it</strong>: a star on a red X outside would touch too much of the shape. Light grey X&#39;s are cells the forced stars block.</p>
+<p><img src="blob/f8e3fc66-09cf" alt="All 2-star shapes, tiled"></p>
+<p><em>Figure 5.1 — Diagram: every shape that must hold 2 stars. Stars always hold a star; red X&#39;s never can, inside or outside; light grey X&#39;s are blocked by the stars. Red arrows: a shape in one line holds all that line&#39;s stars, so the rest of the line gets an X (as in Kris&#39;s guide). Each color is one piece of a tiling (see How to find a tiling, chapter 2): it fits in a 2×2 box and holds exactly one star. Tan shapes have no such tiling.</em></p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Each shape is small enough to list every way to put 2 stars in it without touching; the shape tool in my solver did this for every shape. A cell used by every way always holds a star; a cell used by no way never can. A cell outside the shape gets an X when, in every way, it touches one of the two stars: a star there would leave no way at all. These X&#39;s only use touching, so they hold on any board, whatever the rows, columns and other regions do.</p></blockquote>
+<p><strong>When the region is only partly open</strong>, look at its open cells as the shape. A region needing 2 whose open cells form a 1×3 gets stars on both ends, whatever its full shape.</p>
+<p><strong>Example (real board).</strong> In Puzzle 1, the grey-green region at the top is a 1×3 (row 1, columns 4–6): stars on row 1, column 4 and row 1, column 6. The mauve region is an S (row 5, column 5; row 6, columns 5–6; row 7, column 6): stars on its two ends, row 5, column 5 and row 7, column 6.</p>
+<p><img src="blob/ae7572a7-7bf6" alt="1x3 and S shapes"></p>
+<p><em>Figure 5.2 — A 1×3 and an S shape (real board, Puzzle 1 steps 1 and 3).</em></p>
+<h4 id="5b-a-region-in-one-line-a-line-in-one-region">5b. A region in one line, a line in one region</h4>
+<p><strong>Rule (region in one line).</strong> If a region&#39;s open cells all lie in one row (or column), and its need equals that line&#39;s need, the line&#39;s stars are all the region&#39;s. The rest of the line gets an X.</p>
+<p><strong>Rule (line in one region).</strong> If a line&#39;s open cells all lie in one region, and its need equals that region&#39;s need, the region&#39;s stars are all in this line. The rest of the region gets an X.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Region in one line: the region&#39;s stars can only go in the line, and they fill all the line still needs. So no other cell of the line can hold a star. Line in one region: the line&#39;s stars can only be the region&#39;s, and they are all the region still needs. So no other cell of the region can hold a star.</p></blockquote>
+<p><strong>Example (real board).</strong> The blue region is column 3, rows 5–8, and needs 2 stars. Column 3 needs 2 as well, so its stars are blue&#39;s. Rows 3, 4, 9 and 10 of column 3 get an X.</p>
+<p><img src="blob/b51a3d8a-9c0e" alt="Blue region in column 3"></p>
+<p><em>Figure 5.3 — A region in one column (real board, Puzzle 1 step 5).</em></p>
+<p><strong>Practice board (8×8), region in one line.</strong> Teal&#39;s open cells are column 4, rows 5–8, and teal needs 2 stars. Column 4 needs 2 as well, so column 4&#39;s stars are teal&#39;s: rows 1–4 of column 4 get an X.</p>
+<p><img src="blob/1d79a144-d810" alt="Region in one column"></p>
+<p><em>Figure 5.4 — Region in one column (practice board).</em></p>
+<p><strong>Practice board (8×8), line in one region.</strong> Column 5&#39;s open cells are rows 5–8, all teal. Column 5 and teal both need 2, so teal&#39;s stars are all in column 5: teal&#39;s other open cell, row 5, column 6, gets an X.</p>
+<p><img src="blob/c916aca2-7113" alt="Column in one region"></p>
+<p><em>Figure 5.5 — Column in one region (practice board).</em></p>
+<p><strong>k = 1.</strong> These are Meowdoku&#39;s &quot;color in one line&quot; and &quot;line all one color&quot;; the 1★ shape table (pairs, three in a line, L, diagonal pair) is in the Meowdoku guide, chapter 5. <strong>k = 3.</strong> A region needing 3 stars needs at least 5 cells; the 3★ shapes are in 5c.</p>
+<p>Source: &quot;simple shapes&quot; in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle guide</a>. Every entry above was checked by the solver.</p>
+<h4 id="5c-small-regions-needing-3-stars-k-3">5c. Small regions needing 3 stars (k = 3)</h4>
+<p>The same idea as 5a, for shapes that must hold <strong>3 stars</strong>. Three stars that don&#39;t touch need at least 5 cells, so the list starts there. The figure shows <strong>every</strong> 5-cell and 6-cell shape that can hold 3 stars, plus three bigger ones that come up often (2×5, 3×3, 1×7). Turned or mirrored shapes work the same way. The number under each shape is how many ways the 3 stars fit.</p>
+<p><img src="blob/5c6e1d6a-97e8" alt="All 3-star shapes of 5 and 6 cells, tiled"></p>
+<p><em>Figure 5.6 — Diagram: shapes that must hold 3 stars. Stars always hold a star; red X&#39;s never can, inside or outside; light grey X&#39;s are blocked by the stars. Red arrows: a shape in one line holds all that line&#39;s stars, so the rest of the line gets an X. Each color is one piece of a tiling: it holds exactly one star.</em></p>
+<p><strong>What to remember.</strong></p>
+<ul><li><p><strong>5 cells:</strong> only three shapes can hold 3 stars (the 1×5, the V and the long T), and each has exactly one way. Place all 3 stars at once.</p></li><li><p><strong>6 cells:</strong> 20 of the 35 six-cell shapes can hold 3 stars. 9 have one way, and all but the 1×6 force at least one star. The other 15 shapes can&#39;t hold 3 at all, which means an earlier mistake.</p></li><li><p><strong>Bigger shapes</strong> rarely force a star, but still give X&#39;s: a 2×5 gives X&#39;s on its 2nd and 4th columns and beside both short ends; a 3×3 gives an X in the centre and beside the middle of each side; a 1×7 gives X&#39;s beside cells 2, 4 and 6.</p></li></ul>
+<blockquote><p><strong>Proof</strong> (skip if you like). The same as in 5a: the shape tool listed every way to put 3 stars in each shape without touching, and every shape of 5 and 6 cells was checked.</p></blockquote>
+<p><strong>Example (real board).</strong> In Puzzle 2 (3★), steel blue&#39;s 6-cell path and taupe&#39;s 6 open cells each have two ways, and both ways share two stars, so those two stars are forced (steps 1 and 21).</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="6-stronger-exclusions-intermediate">6. Stronger exclusions · Intermediate</h3>
+<h4 id="6a-pressured-exclusion">6a. Pressured exclusion</h4>
+<p><strong>Rule.</strong> Do the exclusion test of chapter 4, but look at everything the test star does, not only the cells it touches:</p>
+<ol><li><p>the cells it touches;</p></li><li><p>the rest of any row, column or region it would complete;</p></li><li><p>the room left in lines: cells of a region that sit in a row with room for 1 more star can give that region at most 1 star.</p></li></ol>
+<p>If, after all that, some group can&#39;t reach its need, the cell gets an X.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Same as chapter 4. A star on the cell would force every one of these X&#39;s, and the group would end with fewer stars than it needs. So the cell can&#39;t hold a star.</p></blockquote>
+<p><strong>How to spot it.</strong> Test cells that would be the <strong>last star</strong> of a row, column or region, and cells next to a region with few open cells.</p>
+<p><strong>Example (real board).</strong> Tan needs 2 stars. Test a star on row 8, column 8 (blue ring):</p>
+<ul><li><p>(a) it touches row 8, column 9 and row 9, columns 7 and 9;</p></li><li><p>(b) it would be column 8&#39;s second star, so row 6, column 8 and row 7, column 8 get an X;</p></li><li><p>(c) it would be row 8&#39;s second star, so row 8, columns 3 and 10 get an X.</p></li></ul>
+<p>Tan is left with row 6, columns 9–10 and row 7, column 10 (framed). All three fit in one 2×2 box, room for 1 star only. So row 8, column 8 gets an X.</p>
+<p><img src="blob/9c905796-81b4" alt="Pressured exclusion on tan"></p>
+<p><em>Figure 6a.1 — Pressured exclusion (real board, Puzzle 1 step 9). Blue X&#39;s: what the test star would block.</em></p>
+<p><strong>Practice board (8×8), pressure from a row.</strong> Pink needs 2 stars, in row 1, columns 1–4, and row 2, column 2 (framed). Test a star on row 1, column 5 (blue ring): (a) it touches row 1, column 4; (b) it is row 1&#39;s first star, so row 1 has room for just 1 more. Pink is left with row 1, columns 1–3, which can give it at most 1 star, and row 2, column 2, which touches all three of them. So pink can get only 1 star: row 1, column 5 gets an X.</p>
+<p><img src="blob/a90901d8-731d" alt="Pressured exclusion practice"></p>
+<p><em>Figure 6a.2 — Pressured exclusion through the room left in a row (practice board).</em></p>
+<p><strong>k = 1.</strong> This is Meowdoku&#39;s extended kill-all. <strong>k = 3.</strong> The same test; a line is completed only by its third star.</p>
+<p>Source: &quot;pressured exclusion&quot; in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle guide</a>.</p>
+<h4 id="6b-squeeze">6b. Squeeze</h4>
+<p><strong>Rule.</strong> Put an X on a cell if a star there would leave <strong>two</strong> groups of the same kind (two regions, or two rows, or two columns) whose open cells all lie in lines that can&#39;t take their stars: the groups need more stars together than those lines still need.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Two regions never share a cell, so their stars are different stars. If they need s stars together and all their open cells lie in lines that need fewer than s, some of those stars have nowhere to go. So the test star is impossible.</p></blockquote>
+<p><strong>Practice board (8×8).</strong> Test a star on row 7, column 7 (blue ring). It is grey&#39;s first star, and it blocks grey&#39;s other cells nearby, so grey&#39;s second star can only be row 8, column 5. Teal needs 2 stars, and its open cells are row 4, column 5 and row 6, column 5. So teal and grey would need 3 stars from column 5, but column 5 needs only 2. Row 7, column 7 gets an X.</p>
+<p><img src="blob/d0cfaae9-4d6a" alt="Squeeze practice"></p>
+<p><em>Figure 6b.1 — Squeeze (practice board): teal and grey (framed) pushed into column 5.</em></p>
+<p><strong>k = 1.</strong> Meowdoku&#39;s squeeze: two groups pushed into one line. <strong>k = 2 and 3.</strong> Compare needs: two regions needing 3 or more stars pushed into one line needing 2, or into two lines needing 3.</p>
+<p>Three or more groups at once is the finned N-block (chapter 8b). Kris&#39;s &quot;squeeze&quot; is a different idea, the shape block of chapter 8a.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="part-3-counting-rules">Part 3: Counting rules</h2>
+<p>These rules look at several rows, columns or regions at once and count their stars. Use them when no quick rule works.</p>
+<h3 id="7-the-counting-idea-intermediate">7. The counting idea · Intermediate</h3>
+<p>N rows need their total need of stars: 2N on an empty board with k = 2, fewer once some stars are placed. If you know <strong>where</strong> those stars must come from, you can count them from both sides. When the two counts match, every star is accounted for, and the cells left over get an X.</p>
+<p>Always count <strong>needs</strong>, not k: a row with one star already needs 1, and a done row or region drops out of the count.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="8-n-block-intermediate">8. N-block · Intermediate</h3>
+<p><strong>Rule, two directions.</strong></p>
+<ul><li><p><strong>Direction 1.</strong> If N rows have open cells only in some regions, and those regions need exactly as many stars as the rows, then all those regions&#39; stars are in these rows. The regions&#39; cells outside the rows get an X.</p></li><li><p><strong>Direction 2.</strong> If some regions lie fully inside N rows, and they need exactly as many stars as the rows, then the rows&#39; stars all come from these regions. Other cells in the rows get an X.</p></li></ul>
+<p>The same works with columns.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Direction 1: every star the rows still need lies in those regions, so the regions put at least that many stars in the rows. They need exactly that many in total, so none are left for anywhere else. Direction 2: all the regions&#39; stars lie in the rows, and they are exactly as many as the rows still need. So the rows have no room for a star from any other region.</p></blockquote>
+<p><strong>The too-few check.</strong> If N rows can hold fewer stars than they need (count their regions&#39; needs, or cover their open cells with 2×2 boxes), an earlier X was wrong.</p>
+<p><strong>Example (real board).</strong> Rows 2, 3 and 4 need 4 stars (1 + 2 + 1). Their open cells are all purple or green (framed). Purple and green need 4 stars together (2 + 2), so all of them are in rows 2–4. Green&#39;s two cells below, row 5, columns 9 and 10, get an X.</p>
+<p><img src="blob/8ff23dff-c846" alt="N-block on rows 2-4"></p>
+<p><em>Figure 8.1 — N-block, direction 1 (real board, Puzzle 1 step 12).</em></p>
+<p><strong>Practice board (8×8), direction 2.</strong> Pink, light blue, purple and orange lie fully inside columns 1–4 (framed) and need 8 stars together. Columns 1–4 need 8 too, so all their stars are these regions&#39;. The one other open cell in columns 1–4, row 5, column 4 (teal), gets an X.</p>
+<p><img src="blob/40ed29c0-78a6" alt="N-block direction 2 practice"></p>
+<p><em>Figure 8.2 — N-block, direction 2 (practice board).</em></p>
+<p><strong>Practice board (10×10), direction 1.</strong> Columns 1–3 need 6 stars, and their open cells are all pink, green or grey (framed). Those three regions need 6 together, so all their stars are in columns 1–3. Their cells outside get an X: row 1, columns 4 and 5; rows 2 and 3, column 4.</p>
+<p><img src="blob/6ce42500-09bb" alt="N-block direction 1 practice"></p>
+<p><em>Figure 8.3 — N-block, direction 1 (practice board).</em></p>
+<p><strong>k = 1.</strong> The Meowdoku N-block: N rows, N colors. <strong>k = 3.</strong> The same, with needs up to 3 per group.</p>
+<p>Source: &quot;undercounting&quot; and &quot;overcounting&quot; in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle guide</a>.</p>
+<h4 id="8a-shape-block-intermediate">8a. Shape block · Intermediate</h4>
+<p><strong>Rule.</strong> Take 1 row (or column), or 2 neighbouring rows, that need s stars together. If their open cells split into exactly s pieces that each fit in one 2×2 box, each piece holds <strong>exactly one</strong> star. Then:</p>
+<ul><li><p>a piece with a single cell is a star;</p></li><li><p>any cell, inside or outside these rows, that touches every cell of one piece gets an X.</p></li></ul>
+<blockquote><p><strong>Proof</strong> (skip if you like). Each piece holds at most 1 star, and s pieces must give s stars, so each holds exactly 1. A star on a cell that touches the whole piece would leave that piece empty.</p></blockquote>
+<p><strong>Practice board (8×8).</strong> Rows 6 and 7 need 4 stars. Their open cells (framed) split into 4 pieces: {row 6, column 1; row 7, columns 1–2}, {row 6, columns 3–4; row 7, column 3}, {row 6, columns 5–6} and {rows 6–7, columns 7–8}. So row 6, columns 5–6 hold exactly one star. Row 5, column 5 touches both of them: X.</p>
+<p><img src="blob/4929ea93-e852" alt="Shape block practice"></p>
+<p><em>Figure 8a.1 — Shape block on two rows (practice board).</em></p>
+<p><strong>k = 1.</strong> One row tiled into one piece: every outside cell touching the whole row segment gets an X (the 1★ version came from a Reddit comment, credited in the Meowdoku guide). <strong>k = 3.</strong> A single row needing 3 split into 3 pieces works the same way.</p>
+<p>Source: this is &quot;the squeeze&quot; in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle guide</a>.</p>
+<h4 id="8b-finned-n-block-advanced">8b. Finned N-block · Advanced</h4>
+<p><strong>Rule.</strong> Test a cell. If a star there would leave some N rows (or columns, or regions) needing more stars than the groups of the other kind they now lie in can still take, the cell gets an X. The squeeze (chapter 6b) is the case with 2 groups.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). After the test star, the N rows still need their stars, and every one of them must come from the regions their open cells lie in. If those regions need fewer stars in total, the rows can&#39;t be filled.</p></blockquote>
+<p><strong>Practice board (8×8).</strong> Test a star on row 2, column 2 (blue ring). Rows 1–3 would then need 5 stars (2 + 1 + 2), and their open cells (framed) all lie in light blue and green. Those two regions need only 4. So row 2, column 2 gets an X.</p>
+<p><img src="blob/bd05558b-f39e" alt="Finned N-block practice"></p>
+<p><em>Figure 8b.1 — Finned N-block (practice board).</em></p>
+<p>Source: &quot;finned counts&quot; in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle guide</a>.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="9-line-block-fish-advanced">9. Line-block (fish) · Advanced</h3>
+<p><strong>Rule.</strong> If some rows have open cells only in some columns, and those columns need exactly as many stars as the rows, then all the columns&#39; stars are in these rows. The columns get an X everywhere else. It also works with rows and columns swapped.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Every star the rows still need lies in those columns, so the columns get at least that many stars from these rows. They need exactly that many, so they have none left for other rows.</p></blockquote>
+<p><strong>Diagram.</strong> Rows 1, 3 and 5 need 6 stars, and their open cells (framed) are only in columns 2, 4 and 6, which need 6 too. So columns 2, 4 and 6 get all their stars from rows 1, 3 and 5: rows 2, 4 and 6 of those columns get an X.</p>
+<p><img src="blob/99249501-4c7f" alt="Line-block diagram"></p>
+<p><em>Figure 9.1 — Diagram: a line-block with 3 rows and 3 columns.</em></p>
+<p><strong>How rare is it?</strong> In 65 generated 2★ boards, the line-block never gave an X that an earlier rule (exclusion, squeeze, N-block or shape block) didn&#39;t also give. It is in the guide because it is quick to spot when rows are nearly full.</p>
+<p><strong>k = 1.</strong> Meowdoku&#39;s line-block: N rows, N columns. <strong>k = 3.</strong> The same, comparing needs.</p>
+<p>Source: &quot;fish&quot; in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle guide</a>.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="10-leftover-advanced">10. Leftover · Advanced</h3>
+<p><strong>Rule.</strong> Some rows need S stars and contain some regions fully, which need R stars. The rows still need S − R stars from their other open cells. If those cells lie in columns that need exactly S − R stars, those columns get an X outside the rows. (The same works with rows and columns swapped.)</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). The regions fully inside give exactly R of the rows&#39; stars, so the other S − R stars come from the other cells. They all lie in those columns, which need exactly that many, so the columns have no stars left for anywhere else.</p></blockquote>
+<p><strong>Practice board (8×8).</strong> Columns 5 and 7 need 4 stars. Teal lies fully inside them and needs 2, so columns 5 and 7 need 2 more from their other open cells: row 8, columns 5 and 7 (framed). Both are in row 8, which needs 2, so row 8&#39;s stars are these two. Row 8, column 3 gets an X (and so does row 8, column 8, which a simpler rule also gives).</p>
+<p><img src="blob/b7f7bf39-80c9" alt="Leftover practice"></p>
+<p><em>Figure 10.1 — Leftover (practice board).</em></p>
+<h4 id="10a-leftover-in-reverse-advanced">10a. Leftover in reverse · Advanced</h4>
+<p><strong>Rule.</strong> Some rows need S stars, and their open cells lie in regions that need Q stars, more than S. Those regions put exactly S stars in the rows, so their other Q − S stars lie outside. If those outside cells lie in lines that need exactly Q − S stars, those lines get their stars there, and the rest of those lines gets an X.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). The rows&#39; stars all come from these regions, so the regions have exactly Q − S stars left for outside the rows. They all lie in those lines, which need exactly Q − S, so the lines have no room for other stars.</p></blockquote>
+<p><strong>Practice board (10×10, empty board).</strong> Columns 1 and 3 need 4 stars. Their cells (framed) belong to pink, green, purple, teal and red, which need 10. So 6 stars of those five regions lie outside columns 1 and 3, and all their outside cells are in columns 2, 4 and 5, which need exactly 6. So columns 2, 4 and 5 get all their stars from these five regions: their light blue and grey cells get an X.</p>
+<p><img src="blob/f0f379ef-503a" alt="Leftover in reverse practice"></p>
+<p><em>Figure 10a.1 — Leftover in reverse on the empty board (practice board).</em></p>
+<p><strong>k = 1.</strong> The Meowdoku leftover cat and its reverse. <strong>k = 3.</strong> The same, with needs.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="11-frame-block-advanced">11. Frame block · Advanced</h3>
+<p><strong>Rule.</strong> Take a rows and b columns. Together they need N stars, but a star on a <strong>crossing</strong> (a cell in one of the rows and one of the columns) is counted twice. If some regions lie fully inside these lines and need exactly N stars together, then every star in the lines belongs to those regions, and none of them sits on a crossing. So the other regions&#39; cells in the lines and all crossing cells get an X.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). Count the stars in the lines, a crossing star twice: the total is N. The regions fully inside give at least their own need, N, so there is nothing left over: no star from another region, and no star counted twice, so none on a crossing.</p></blockquote>
+<p><strong>Warning.</strong> Count each region once, and only if every one of its open cells lies in the chosen lines.</p>
+<p><strong>Practice board (10×10).</strong> Row 6 needs 2 and column 5 needs 1: 3 stars. Orange (needs 2) and periwinkle (needs 1) lie fully inside them (framed). So all 3 stars are orange&#39;s and periwinkle&#39;s: row 6, column 9 gets an X (as do row 6, columns 1 and 10, and row 7, column 5, which simpler rules also give).</p>
+<p><img src="blob/4e8359a1-65dc" alt="Frame block practice"></p>
+<p><em>Figure 11.1 — Frame block (practice board).</em></p>
+<h4 id="11a-crossing-count-advanced">11a. Crossing count · Advanced</h4>
+<p><strong>Rule.</strong> The frame block, with one more fact: a region whose open cells all lie on crossings puts its stars on crossings, so each of them counts twice. If the regions fully inside need F stars, and those on crossings need M of them, and F + M equals the lines&#39; need N, then nothing else fits: other regions get an X in the lines, and so do the crossing cells of every region not on crossings.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). The regions inside count at least F + M (their stars, plus M again for the crossing ones). That already equals N, so every other star or double count is ruled out.</p></blockquote>
+<p><strong>Practice board (10×10).</strong> Rows 1 and 3 need 2 each, and column 4 needs 2: 6 in all. Pink needs 1 and its only open cell is row 1, column 4, a crossing: it counts twice. Light blue (needs 2) and yellow (needs 2) also lie fully inside (framed). 2 + 2 + 1 + 1 = 6, so yellow&#39;s stars sit off the crossings: row 3, column 4 gets an X.</p>
+<p><img src="blob/7e6f1234-058b" alt="Crossing count practice"></p>
+<p><em>Figure 11a.1 — Crossing count (practice board).</em></p>
+<p><strong>When a crossing must hold a star:</strong> a region whose open cells are all on crossings, or a chosen line whose open cells all lie in the chosen lines of the other kind.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="12-all-counting-rules-on-one-page-advanced">12. All counting rules on one page · Advanced</h3>
+<table><thead><tr><th>Rule</th><th>Count these</th><th>Against these</th><th>When they match</th></tr></thead><tbody><tr><td>N-block, direction 1 (ch 8)</td><td>N rows</td><td>the regions their open cells lie in</td><td>X on those regions outside the rows</td></tr><tr><td>N-block, direction 2 (ch 8)</td><td>regions fully inside N rows</td><td>the N rows</td><td>X on other cells of the rows</td></tr><tr><td>Shape block (ch 8a)</td><td>1–2 rows</td><td>one-star pieces tiling their open cells</td><td>one star per piece</td></tr><tr><td>Finned N-block (ch 8b)</td><td>N groups, after a test star</td><td>the lines they&#39;re pushed into</td><td>too few: X on the test cell</td></tr><tr><td>Line-block (ch 9)</td><td>N rows</td><td>the columns their open cells lie in</td><td>X on those columns outside the rows</td></tr><tr><td>Leftover (ch 10)</td><td>N rows minus regions fully inside</td><td>the columns of the other cells</td><td>X on those columns outside</td></tr><tr><td>Leftover in reverse (ch 10a)</td><td>regions touching N rows minus the rows</td><td>the lines of their outside cells</td><td>X on the rest of those lines</td></tr><tr><td>Frame block (ch 11)</td><td>a rows + b columns</td><td>regions fully inside</td><td>X on other regions and crossings</td></tr><tr><td>Crossing count (ch 11a)</td><td>a rows + b columns</td><td>regions inside, crossing ones twice</td><td>X on other regions and spare crossings</td></tr></tbody></table>
+<blockquote><p><strong>The one idea behind all counting rules: set differentials.</strong> Take two sets of cells whose star counts you know (some rows, some regions). If one set lies inside the other, the cells in the bigger set but not the smaller one hold the difference. When the difference is 0, every one of those cells gets an X. When it equals the number of one-star pieces left, each piece gets one star. Every rule in this table is one way of picking the two sets. Source: &quot;set differentials&quot; in <a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle guide</a>.</p></blockquote>
+<p><strong>Always count needs, not k</strong>, and drop any group that is already done.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="part-4-the-last-resort">Part 4: The last resort</h2>
+<h3 id="13-either-or-intermediate">13. Either-or · Intermediate</h3>
+<p><strong>Rule.</strong> When no rule above works, pick a group with few ways left, often a group needing 1 star with 2 open cells. Follow each way for at most 3 forced steps (single cells, forced stars, exclusions). If one way breaks the board (some group can&#39;t reach its need), the other way is true. If both ways agree on an X or a star, it is true either way.</p>
+<blockquote><p><strong>Proof</strong> (skip if you like). One of the ways must be the solution. A way that leads to a contradiction can&#39;t be, and anything both ways agree on holds in the solution.</p></blockquote>
+<p><strong>A what-if on one cell</strong> is the same idea with one test star.</p>
+<p><strong>Practice board (8×8).</strong> Test a star on row 2, column 1 (blue ring). (a) It is pink&#39;s first star and blocks row 1, columns 1–2 and row 3, columns 1–2 (blue X&#39;s), so pink&#39;s only other open cell is row 4, column 1. (b) Column 2 needs 2 stars and is left with rows 5 and 7 only, so both are stars. (c) Row 5, column 2 touches row 4, column 1: pink has no room for its second star. The test breaks, so row 2, column 1 gets an X.</p>
+<p><img src="blob/1a786dfe-51f4" alt="What-if practice"></p>
+<p><em>Figure 13.1 — What-if in 2 steps (practice board).</em></p>
+<p><strong>A what-if longer than 3 steps usually hides a simpler count.</strong> Before you go deep, try the counting rules of Part 3 again: Puzzle 22 of the Meowdoku guide needed a 2-step what-if, and the step after it turned out to be a crossing count.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="part-5-real-puzzles">Part 5: Real puzzles</h2>
+<p>Real boards from my games, each solved from the <strong>empty board</strong>, step by step. Every step was checked by the solver: the puzzle has exactly one solution, every X is right, and each step uses the simplest rule that works. Each puzzle is labelled by the hardest rule it needs.</p>
+<table><thead><tr><th>Puzzle</th><th>Size</th><th>Level</th></tr></thead><tbody><tr><td>Puzzle 1</td><td>10×10, 2★</td><td>Intermediate: needs the N-block</td></tr><tr><td>Puzzle 2</td><td>14×14, 3★</td><td>Beginner: forced stars and exclusion</td></tr></tbody></table>
+<h3 id="puzzle-1-intermediate-needs-the-n-block">Puzzle 1 · Intermediate: needs the N-block</h3>
+<p><strong>Try it yourself first.</strong> A 10×10 board with 2 stars per row, column and region.</p>
+<p><img src="blob/36cc424d-7a33" alt="Puzzle 1, empty board"></p>
+<p><em>Figure P1.1 — Puzzle 1, the empty board.</em></p>
+<p><strong>Rules used:</strong> single cells and forced stars (ch 2), exclusion (ch 4), shapes (ch 5a), region in one line (ch 5b), pressured exclusion (ch 6a), N-block (ch 8).</p>
+<p><img src="blob/011cdcbe-7682" alt="Puzzle 1 steps 1-4"></p>
+<p><em>Figure P1.2 — Steps 1–4: four small regions, each with only one way to hold 2 stars.</em></p>
+<p><strong>1.</strong> The grey-green region at the top is three cells in a line: row 1, columns 4–6. It needs 2 stars that can&#39;t touch, so they go on both ends: <strong>row 1, column 4</strong> and <strong>row 1, column 6</strong> get a star. <em>(Shapes, 1×3, ch 5a)</em></p>
+<p><strong>2.</strong> Same shape for the teal region on the left: column 1, rows 6–8. Stars on both ends: <strong>row 6, column 1</strong> and <strong>row 8, column 1</strong>. <em>(Shapes, 1×3, ch 5a)</em></p>
+<p><strong>3.</strong> The mauve region is an S shape: row 5, column 5; row 6, columns 5–6; row 7, column 6. The only 2 cells that don&#39;t touch are the two ends: <strong>row 5, column 5</strong> and <strong>row 7, column 6</strong> get a star. <em>(Shapes, S, ch 5a)</em></p>
+<p><strong>4.</strong> The slate region is the same S shape: row 2, column 8; row 3, columns 7–8; row 4, column 7. Stars on the ends: <strong>row 2, column 8</strong> and <strong>row 4, column 7</strong>. <em>(Shapes, S, ch 5a)</em></p>
+<p><img src="blob/8fb8eee9-8334" alt="Puzzle 1 steps 5-8"></p>
+<p><em>Figure P1.3 — Steps 5–8: blue fills column 3, then exclusions on columns 7, 8 and 3.</em></p>
+<p><strong>5.</strong> The blue region lies fully in column 3 (rows 5–8) and needs 2 stars. Those are column 3&#39;s 2 stars, so the rest of column 3 gets an X: rows 3, 4, 9 and 10. <em>(Region in one line, ch 5b)</em></p>
+<p><strong>6.</strong> Column 7 has one star (row 4) and needs 1 more. Its only open cells are row 9 and row 10. <strong>Row 9, column 8</strong> and <strong>row 10, column 8</strong> each touch both, so a star there would leave column 7 no room for its second star: X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>7.</strong> Column 8 has one star (row 2) and needs 1 more, in rows 6, 7 or 8. <strong>Row 7, column 9</strong> touches all three: X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>8.</strong> Column 3 still needs 2 stars, in rows 5–8. (a) A star on <strong>row 7, column 4</strong> would touch rows 6, 7 and 8 of column 3, leaving only row 5: X. (b) A star on <strong>row 8, column 4</strong> would touch rows 7 and 8, leaving rows 5 and 6, which touch each other, so only 1 star fits: X. <em>(Exclusion, ch 4)</em></p>
+<p><img src="blob/94a083a2-f241" alt="Puzzle 1 steps 9-12"></p>
+<p><em>Figure P1.4 — Steps 9–12: a pressured exclusion on tan, two exclusions, then the N-block on rows 2–4.</em></p>
+<p><strong>9.</strong> Tan needs 2 stars. Test <strong>row 8, column 8</strong>: (a) it touches row 8, column 9 and row 9, column 9; (b) it would be column 8&#39;s second star, so row 6, column 8 and row 7, column 8 get an X; (c) it would be row 8&#39;s second star, so row 8, column 10 gets an X. Tan is left with row 6, columns 9–10 and row 7, column 10, all in one 2×2 box, room for 1 star only. So row 8, column 8 gets an X. <em>(Pressured exclusion, ch 6a)</em></p>
+<p><strong>10.</strong> Column 8 still needs 1 star, now in row 6 or row 7. <strong>Row 6, column 9</strong> touches both: X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>11.</strong> Column 9 needs 2 stars, in rows 4, 5, 8, 9 or 10. A star on <strong>row 9, column 10</strong> would touch rows 8, 9 and 10, leaving rows 4 and 5, which touch: only 1 star fits. X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>12.</strong> Rows 2, 3 and 4 need 4 stars (1 + 2 + 1). Their open cells are all purple or green. Purple and green need 4 stars together, so all of them are in rows 2–4. Green&#39;s cells outside these rows get an X: <strong>row 5, column 9</strong> and <strong>row 5, column 10</strong>. <em>(N-block, ch 8)</em></p>
+<p><img src="blob/b43cd467-d761" alt="Puzzle 1 steps 13-17"></p>
+<p><em>Figure P1.5 — Steps 13–17: single cells and forced stars, then a pressured exclusion on column 7.</em></p>
+<p><strong>13.</strong> Row 5 has one star (column 5) and one open cell left: <strong>row 5, column 3</strong> gets a star. It is blue&#39;s first star. <em>(Single cell, ch 2)</em></p>
+<p><strong>14.</strong> Column 2 needs 2 stars, and its open cells are rows 2, 3 and 10. Rows 2 and 3 touch, so they hold at most 1. <strong>Row 10, column 2</strong> must be a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>15.</strong> Green needs 2 stars. Its open cells are row 2, column 10; row 3, column 10; row 4, columns 9–10. The last three fit in one 2×2 box, so they hold at most 1. <strong>Row 2, column 10</strong> must be a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>16.</strong> Row 2 now has 2 stars, so row 2, column 2 gets an X. Column 2 has one open cell left: <strong>row 3, column 2</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>17.</strong> Column 7 still needs 1 star, in row 9 or row 10. A star on <strong>row 10, column 4</strong> would be row 10&#39;s second star (X on row 10, column 7) and rose&#39;s second star (X on row 9, column 7), leaving column 7 no room for its second star. The same goes for <strong>row 10, column 5</strong>. Both get an X. <em>(Pressured exclusion, ch 6a)</em></p>
+<p><img src="blob/06b12fc8-580f" alt="Puzzle 1 steps 18-21"></p>
+<p><em>Figure P1.6 — Steps 18–21: grey runs out of room, and the stars start to fall.</em></p>
+<p><strong>18.</strong> Grey needs 2 stars: row 7, column 8, or row 10, columns 7, 9 and 10. A star on <strong>row 6, column 8</strong> touches row 7, column 8, so grey would need both its stars in row 10, but row 10 has room for only 1 more. X. <em>(Pressured exclusion, ch 6a)</em></p>
+<p><strong>19.</strong> Row 6 has one open cell left: <strong>row 6, column 10</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>20.</strong> Row 4 has one open cell left: <strong>row 4, column 9</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>21.</strong> Column 8 has one open cell left: <strong>row 7, column 8</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><img src="blob/010609fb-0b6a" alt="Puzzle 1 steps 22-26"></p>
+<p><em>Figure P1.7 — Steps 22–26: the last single cells.</em></p>
+<p><strong>22.</strong> Row 8 has one open cell left: <strong>row 8, column 3</strong> gets a star (blue&#39;s second). <em>(Single cell, ch 2)</em></p>
+<p><strong>23.</strong> Column 4 has one open cell left: <strong>row 3, column 4</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>24.</strong> Column 5 has one open cell left: <strong>row 9, column 5</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>25.</strong> Row 9 has one open cell left: <strong>row 9, column 9</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>26.</strong> Row 10 has one open cell left: <strong>row 10, column 7</strong> gets the last star. Solved. <em>(Single cell, ch 2)</em></p>
+<p><img src="blob/5f5841c6-910b" alt="Puzzle 1 solved"></p>
+<p><em>Figure P1.8 — Puzzle 1, solved.</em></p>
+<p><strong>Lesson.</strong> Small regions place many stars for free; after that, the key move was counting rows 2–4 against purple and green (N-block).</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h3 id="puzzle-2-beginner-needs-only-forced-stars-and-exclusion">Puzzle 2 · Beginner: needs only forced stars and exclusion</h3>
+<p><strong>Try it yourself first.</strong> A 14×14 board with <strong>3 stars</strong> per row, column and region (real board).</p>
+<p><img src="blob/efb28dc7-82ae" alt="Puzzle 2, empty board"></p>
+<p><em>Figure P2.1 — Puzzle 2, the empty board.</em></p>
+<p><strong>Rules used:</strong> single cells and forced stars (ch 2), exclusion (ch 4), region in one line (ch 5b). With 3 stars per line, most regions are small for their need, so forced stars do most of the work.</p>
+<p><img src="blob/841cb989-a20d" alt="Puzzle 2 steps 1-7"></p>
+<p><em>Figure P2.2 — Steps 1–7: five small regions get their stars, then two exclusions.</em></p>
+<p><strong>1.</strong> Steel blue needs 3 stars. Its open cells (column 10, rows 1–3; column 11, row 3; column 12, rows 3 and 4) split into 3 pieces that each fit in one 2×2 box: {column 10, rows 1 and 2}; {row 3, column 10}; {row 3, columns 11 and 12; row 4, column 12}. Each piece holds exactly one star, so the piece with one cell, <strong>row 3, column 10</strong>, gets a star. Then steel blue needs 2 more stars, and its open cells split into {row 1, column 10}; {column 12, rows 3 and 4}: <strong>row 1, column 10</strong> gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>2.</strong> Peach needs 3 stars. Its open cells (column 9, row 8; column 10, rows 8–11; column 11, row 9) split into 3 pieces that each fit in one 2×2 box: {row 8, column 9}; {row 8, column 10; row 9, columns 10 and 11}; {column 10, rows 10 and 11}. Each piece holds exactly one star, so the piece with one cell, <strong>row 8, column 9</strong>, gets a star. Then peach needs 2 more stars, and its open cells split into {row 9, column 11}; {column 10, rows 10 and 11}: <strong>row 9, column 11</strong> gets a star. Then peach has one open cell left: <strong>row 11, column 10</strong>. <em>(Forced star, ch 2; Single cell, ch 2)</em></p>
+<p><strong>3.</strong> Light grey needs 3 stars. Its open cells (column 8, rows 3–6 and 10; column 9, row 5) split into 3 pieces that each fit in one 2×2 box: {column 8, rows 3 and 4}; {row 5, columns 8 and 9; row 6, column 8}; {row 10, column 8}. Each piece holds exactly one star, so the piece with one cell, <strong>row 10, column 8</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>4.</strong> Rose needs 3 stars. Its open cells (row 10, column 2; row 11, columns 2–5; row 12, column 3) split into 3 pieces that each fit in one 2×2 box: {row 10, column 2}; {row 11, columns 2 and 3; row 12, column 3}; {row 11, columns 4 and 5}. Each piece holds exactly one star, so the piece with one cell, <strong>row 10, column 2</strong>, gets a star. Then rose needs 2 more stars, and its open cells split into {row 11, columns 4 and 5}; {row 12, column 3}: <strong>row 12, column 3</strong> gets a star. Then rose has one open cell left: <strong>row 11, column 5</strong>. <em>(Forced star, ch 2; Single cell, ch 2)</em></p>
+<p><strong>5.</strong> Periwinkle needs 3 stars. Its open cells (row 12, columns 7 and 8; row 13, columns 7–9 and 11) split into 3 pieces that each fit in one 2×2 box: {column 7, rows 12 and 13}; {row 12, column 8; row 13, columns 8 and 9}; {row 13, column 11}. Each piece holds exactly one star, so the piece with one cell, <strong>row 13, column 11</strong>, gets a star. Then periwinkle needs 2 more stars, and its open cells split into {row 12, columns 7 and 8; row 13, columns 7 and 8}; {row 13, column 9}: <strong>row 13, column 9</strong> gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>6.</strong> Steel blue needs 1 star, in column 12, rows 3 and 4. A star on <strong>row 3, column 13</strong> or on <strong>row 4, column 13</strong> would block all of them. Both get an X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>7.</strong> Column 9 needs 1 star, in rows 5 and 6. A star on <strong>row 5, column 8</strong> or on <strong>row 6, column 8</strong> would block all of them. Both get an X. <em>(Exclusion, ch 4)</em></p>
+<p><img src="blob/9c9c3738-7b3d" alt="Puzzle 2 steps 8-14"></p>
+<p><em>Figure P2.3 — Steps 8–14: light grey and lavender finish, and periwinkle fills column 7.</em></p>
+<p><strong>8.</strong> Light grey needs 2 stars. Its open cells (column 8, rows 3 and 4; column 9, row 5) split into 2 pieces that each fit in one 2×2 box: {row 3, column 8}; {row 4, column 8; row 5, column 9}. Each piece holds exactly one star, so the piece with one cell, <strong>row 3, column 8</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>9.</strong> Column 8 needs 1 star and has only one open cell left: <strong>row 1, column 8</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>10.</strong> Light grey needs 1 star and has only one open cell left: <strong>row 5, column 9</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>11.</strong> Lavender needs 3 stars. Its open cells (column 6, row 9; column 7, rows 5–8) split into 3 pieces that each fit in one 2×2 box: {row 5, column 7}; {column 7, rows 6 and 7}; {row 8, column 7; row 9, column 6}. Each piece holds exactly one star, so the piece with one cell, <strong>row 5, column 7</strong>, gets a star. Then lavender needs 2 more stars, and its open cells split into {row 7, column 7}; {row 8, column 7; row 9, column 6}: <strong>row 7, column 7</strong> gets a star. Then lavender has one open cell left: <strong>row 9, column 6</strong>. <em>(Forced star, ch 2; Single cell, ch 2)</em></p>
+<p><strong>12.</strong> Periwinkle&#39;s open cells all lie in column 7, and both need 1 star. So column 7&#39;s stars are all periwinkle&#39;s: the rest of column 7 gets an X: row 14, column 7. <em>(Region in one line, ch 5b)</em></p>
+<p><strong>13.</strong> Row 10 needs 1 star, in columns 13 and 14. A star on <strong>row 9, column 13</strong> or on <strong>row 9, column 14</strong> would block all of them. Both get an X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>14.</strong> Row 9 needs 1 star and has only one open cell left: <strong>row 9, column 4</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><img src="blob/9e58db4a-a7f8" alt="Puzzle 2 steps 15-21"></p>
+<p><em>Figure P2.4 — Steps 15–21: olive, green, and three exclusions, then taupe.</em></p>
+<p><strong>15.</strong> Olive needs 3 stars. Its open cells (row 7, columns 11–14; row 8, columns 13 and 14; row 10, column 14) split into 3 pieces that each fit in one 2×2 box: {row 7, columns 11 and 12}; {row 7, columns 13 and 14; row 8, columns 13 and 14}; {row 10, column 14}. Each piece holds exactly one star, so the piece with one cell, <strong>row 10, column 14</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>16.</strong> Row 11 needs 1 star and has only one open cell left: <strong>row 11, column 12</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>17.</strong> Green needs 2 stars. Its open cells (column 13, rows 13 and 14; column 14, rows 12–14) split into 2 pieces that each fit in one 2×2 box: {row 12, column 14}; {row 13, columns 13 and 14; row 14, columns 13 and 14}. Each piece holds exactly one star, so the piece with one cell, <strong>row 12, column 14</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>18.</strong> Column 7 needs 1 star, in rows 12 and 13. A star on <strong>row 13, column 6</strong> would block all of them. X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>19.</strong> Column 11 needs 1 star, in rows 5–7. A star on <strong>row 6, column 12</strong> would block all of them. X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>20.</strong> Column 6 needs 2 stars, in rows 1–3 and 14. A star on <strong>row 2, column 5</strong> would leave only row 14, room for 1 star only. X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>21.</strong> Taupe needs 3 stars. Its open cells (column 5, rows 3–7; column 6, row 3) split into 3 pieces that each fit in one 2×2 box: {row 3, columns 5 and 6; row 4, column 5}; {row 5, column 5}; {column 5, rows 6 and 7}. Each piece holds exactly one star, so the piece with one cell, <strong>row 5, column 5</strong>, gets a star. Then taupe needs 2 more stars, and its open cells split into {row 3, columns 5 and 6}; {row 7, column 5}: <strong>row 7, column 5</strong> gets a star. Then taupe has one open cell left: <strong>row 3, column 6</strong>. <em>(Forced star, ch 2; Single cell, ch 2)</em></p>
+<p><img src="blob/47fdacc0-8f7e" alt="Puzzle 2 steps 22-28"></p>
+<p><em>Figure P2.5 — Steps 22–28: forced stars in column 4, mint and pink.</em></p>
+<p><strong>22.</strong> Steel blue needs 1 star and has only one open cell left: <strong>row 4, column 12</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>23.</strong> Column 4 needs 2 stars. Its open cells (rows 1, 2 and 14) split into 2 pieces that each fit in one 2×2 box: {column 4, rows 1 and 2}; {row 14, column 4}. Each piece holds exactly one star, so the piece with one cell, <strong>row 14, column 4</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>24.</strong> Mint needs 2 stars. Its open cells (row 2, columns 3 and 4; row 4, column 3) split into 2 pieces that each fit in one 2×2 box: {row 2, columns 3 and 4}; {row 4, column 3}. Each piece holds exactly one star, so the piece with one cell, <strong>row 4, column 3</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>25.</strong> Pink needs 2 stars. Its open cells (row 13, column 1; row 14, columns 1, 2 and 6) split into 2 pieces that each fit in one 2×2 box: {row 13, column 1; row 14, columns 1 and 2}; {row 14, column 6}. Each piece holds exactly one star, so the piece with one cell, <strong>row 14, column 6</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>26.</strong> Row 13 needs 1 star and has only one open cell left: <strong>row 13, column 1</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>27.</strong> Row 12 needs 1 star and has only one open cell left: <strong>row 12, column 7</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>28.</strong> Column 4 needs 1 star, in rows 1 and 2. A star on <strong>row 1, column 3</strong> would block all of them. X. <em>(Exclusion, ch 4)</em></p>
+<p><img src="blob/902da753-2483" alt="Puzzle 2 steps 29-35"></p>
+<p><em>Figure P2.6 — Steps 29–35: the left side.</em></p>
+<p><strong>29.</strong> Mint needs 1 star, in row 2, columns 3 and 4. A star on <strong>row 1, column 4</strong> would block all of them. X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>30.</strong> Column 4 needs 1 star and has only one open cell left: <strong>row 2, column 4</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>31.</strong> Light teal needs 2 stars. Its open cells (column 1, rows 1, 2 and 4; column 2, row 1) split into 2 pieces that each fit in one 2×2 box: {row 1, columns 1 and 2; row 2, column 1}; {row 4, column 1}. Each piece holds exactly one star, so the piece with one cell, <strong>row 4, column 1</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>32.</strong> Column 3 needs 1 star, in rows 6 and 7. A star on <strong>row 6, column 2</strong> or on <strong>row 7, column 2</strong> would block all of them. Both get an X. <em>(Exclusion, ch 4)</em></p>
+<p><strong>33.</strong> Column 2 needs 2 stars. Its open cells (rows 1, 2 and 8) split into 2 pieces that each fit in one 2×2 box: {column 2, rows 1 and 2}; {row 8, column 2}. Each piece holds exactly one star, so the piece with one cell, <strong>row 8, column 2</strong>, gets a star. <em>(Forced star, ch 2)</em></p>
+<p><strong>34.</strong> Column 3 needs 1 star and has only one open cell left: <strong>row 6, column 3</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>35.</strong> Column 2 needs 1 star, in rows 1 and 2. A star on <strong>row 1, column 1</strong> or on <strong>row 2, column 1</strong> would block all of them. Both get an X. <em>(Exclusion, ch 4)</em></p>
+<p><img src="blob/13e0a6af-4f45" alt="Puzzle 2 steps 36-42"></p>
+<p><em>Figure P2.7 — Steps 36–42: the last stars.</em></p>
+<p><strong>36.</strong> Column 1 needs 1 star and has only one open cell left: <strong>row 6, column 1</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>37.</strong> Column 2 needs 1 star and has only one open cell left: <strong>row 1, column 2</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>38.</strong> Row 2 needs 2 stars. Its open cells (columns 12–14) split into 2 pieces that each fit in one 2×2 box: {row 2, column 12}; {row 2, columns 13 and 14}. Each piece holds exactly one star, so the piece with one cell, <strong>row 2, column 12</strong>, gets a star. Then row 2 has one open cell left: <strong>row 2, column 14</strong>. <em>(Forced star, ch 2; Single cell, ch 2)</em></p>
+<p><strong>39.</strong> Row 8 needs 1 star and has only one open cell left: <strong>row 8, column 13</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>40.</strong> Row 7 needs 1 star and has only one open cell left: <strong>row 7, column 11</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>41.</strong> Row 6 needs 1 star and has only one open cell left: <strong>row 6, column 13</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><strong>42.</strong> Row 14 needs 1 star and has only one open cell left: <strong>row 14, column 13</strong> gets a star. <em>(Single cell, ch 2)</em></p>
+<p><img src="blob/34b72181-885e" alt="Puzzle 2 solved"></p>
+<p><em>Figure P2.8 — Puzzle 2, solved.</em></p>
+<p><strong>Lesson.</strong> With 3 stars, a region of 5 or 6 cells is nearly full: split it into one-star pieces and the stars fall out.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="solving-routine">Solving routine</h2>
+<p>After every new star or X, go through this list from the top:</p>
+<ol><li><p>Single cells and forced stars (ch 2).</p></li><li><p>Exclusion (ch 4), testing rows and columns as well as regions.</p></li><li><p>Shapes and regions in one line (ch 5).</p></li><li><p>Pressured exclusion (ch 6a): test cells that would be a group&#39;s last star.</p></li><li><p>Squeeze (ch 6b): two small regions near the same line.</p></li><li><p>N-block (ch 8): a few rows or columns whose open cells lie in a few regions.</p></li><li><p>Shape block (ch 8a): one or two rows that split into exactly as many 2×2 pieces as they need.</p></li><li><p>Finned N-block (ch 8b), line-block (ch 9), leftover (ch 10, 10a), frame block and crossing count (ch 11, 11a).</p></li><li><p>A short what-if (ch 13), at most 3 steps.</p></li></ol>
+<p><strong>Stuck?</strong> Use the stuck checklist below.</p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="stuck-checklist">Stuck checklist</h2>
+<ol><li><p><strong>Check for mistakes.</strong> Does every row, column and region still have room for its need? If not, an earlier X was wrong.</p></li><li><p><strong>Recount needs.</strong> Write each group&#39;s need next to it; a group that is done drops out.</p></li><li><p><strong>Small regions.</strong> Every region with 6 or fewer open cells: split it into 2×2 pieces (ch 2) and look it up in the shape table (ch 5a).</p></li><li><p><strong>Lines nearly full.</strong> Every row or column needing 1 with 2 or 3 open cells: which outside cells touch all of them (ch 4)?</p></li><li><p><strong>Last-star tests.</strong> For each group needing 1, test its open cells: does the star complete a row or column and squeeze a region (ch 6a, 6b)?</p></li><li><p><strong>Two neighbouring rows, then two columns.</strong> Do their open cells split into exactly as many 2×2 pieces as they need (ch 8a)?</p></li><li><p><strong>Count 2, 3 and 4 rows</strong>, then columns, against their regions (ch 8), and against columns (ch 9, 10).</p></li><li><p><strong>A row plus a column</strong> around a corner region (ch 11, 11a).</p></li><li><p><strong>Only then a what-if</strong> of at most 3 steps (ch 13).</p></li></ol>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="cheat-sheet">Cheat sheet</h2>
+<p>One mini picture per rule. Red X: the new X. Frames: the cells the rule counts. Blue ring: a test star.</p>
+<p><img src="blob/6ffe27dc-1bde" alt="Cheat sheet: quick rules"></p>
+<p><em>Figure C.1 — Quick rules: forced star, exclusion, shapes, region in one line, pressured exclusion, squeeze.</em></p>
+<p><img src="blob/484c972f-8bc9" alt="Cheat sheet: counting rules"></p>
+<p><em>Figure C.2 — Counting rules and the last resort.</em></p>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="glossary">Glossary</h2>
+<table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td>Group</td><td>A row, a column or a region</td></tr><tr><td>k</td><td>Stars per row, column and region (1, 2 or 3)</td></tr><tr><td>Need</td><td>k minus the stars a group already has</td></tr><tr><td>Open cell</td><td>No star and no X yet</td></tr><tr><td>Blocked cell</td><td>A cell that can&#39;t hold a star; it gets an X</td></tr><tr><td>Capacity</td><td>The most stars that fit in some open cells without touching</td></tr><tr><td>2×2 box</td><td>Four cells in a square; holds at most 1 star</td></tr><tr><td>Piece</td><td>Open cells that fit in one 2×2 box, so hold at most 1 star</td></tr><tr><td>Forced star</td><td>A cell that must hold a star because its group can&#39;t reach its need without it</td></tr><tr><td>Exclusion</td><td>An X because a star there would leave a group short of room (ch 4)</td></tr><tr><td>Pressured exclusion</td><td>Exclusion counting completed lines and the room left in lines (ch 6a)</td></tr><tr><td>Squeeze</td><td>A test star pushes two groups into lines that can&#39;t hold them (ch 6b)</td></tr><tr><td>N-block</td><td>Counting N rows (or columns) against the regions in them (ch 8)</td></tr><tr><td>Shape block</td><td>Rows split into exactly as many pieces as they need (ch 8a)</td></tr><tr><td>Finned N-block</td><td>A test star leaves N groups short of room (ch 8b)</td></tr><tr><td>Line-block (fish)</td><td>Counting rows against the columns they lie in (ch 9)</td></tr><tr><td>Leftover</td><td>Rows minus the regions fully inside them (ch 10, 10a)</td></tr><tr><td>Crossing</td><td>A cell in one of the chosen rows and one of the chosen columns (ch 11)</td></tr><tr><td>Set differential</td><td>The difference of two sets with known star counts (ch 12)</td></tr><tr><td>What-if</td><td>A test star followed for at most 3 steps (ch 13)</td></tr></tbody></table>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="coming-from-meowdoku-1">Coming from Meowdoku / 1★?</h2>
+<p>Same rules, new names. With k = 1, every rule here is the Meowdoku rule.</p>
+<table><thead><tr><th>Meowdoku guide</th><th>This guide</th><th>What changes with 2 or more stars</th></tr></thead><tbody><tr><td>Cat</td><td>Star</td><td>—</td></tr><tr><td>Color</td><td>Region</td><td>—</td></tr><tr><td>A cat blocks everything it sees</td><td>A star blocks its 8 neighbours (ch 2)</td><td>Its row, column and region are blocked only when full</td></tr><tr><td>Kill-all (ch 4)</td><td>Exclusion (ch 4)</td><td>Compare room with need, not &quot;no cell left&quot;</td></tr><tr><td>Shapes (ch 5)</td><td>Shapes (ch 5a)</td><td>A new table for regions needing 2</td></tr><tr><td>Color in one line, line all one color</td><td>Region in one line, line in one region (ch 5b)</td><td>Needs must match</td></tr><tr><td>Extended kill-all (ch 6a)</td><td>Pressured exclusion (ch 6a)</td><td>—</td></tr><tr><td>Squeeze (ch 6b)</td><td>Squeeze (ch 6b)</td><td>Compare needs: 3 stars into a line needing 2</td></tr><tr><td>N-block (ch 8)</td><td>N-block (ch 8)</td><td>Count needs, not N</td></tr><tr><td>Shape block (ch 8a)</td><td>Shape block (ch 8a)</td><td>Pieces = 2×2 boxes; as many pieces as the rows need</td></tr><tr><td>Finned N-block (ch 8b)</td><td>Finned N-block (ch 8b)</td><td>—</td></tr><tr><td>Line-block (ch 9)</td><td>Line-block (ch 9)</td><td>Count needs</td></tr><tr><td>Leftover cat (ch 10, 10a)</td><td>Leftover (ch 10, 10a)</td><td>Count needs</td></tr><tr><td>Frame block, crossing count (ch 11, 11a)</td><td>Same (ch 11, 11a)</td><td>A crossing star still counts twice</td></tr><tr><td>Either-or (ch 13)</td><td>Either-or and what-if (ch 13)</td><td>—</td></tr></tbody></table>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="credits-and-sources">Credits and sources</h2>
+<ul><li><p><a href="https://kris.pengy.ca/starbattle">Kris&#39;s Star Battle techniques guide</a>: exclusion (ch 4), simple shapes (ch 5), pressured exclusion (ch 6a), undercounting and overcounting (ch 8), the squeeze (ch 8a, our shape block), finned counts (ch 8b), fish (ch 9), set differentials (ch 12).</p></li><li><p><a href="https://claude.ai/artifact/K7hLs9i94iVW5QebHUGJ9V">Meowdoku: The No-Guessing Guide</a>: my 1★ guide, the template for this one. The 1★ shape block came from a Reddit comment credited there.</p></li><li><p>Every example, shape and step was checked with my own Star Battle solver (Python). Every counting rule was also tested on 752 positions from 65 generated 2★ boards and never gave a wrong X.</p></li></ul>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>
+<h2 id="version-history">Version history</h2>
+<table><thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead><tbody><tr><td>0.3</td><td>2026-11-23</td><td>Ch 2: How to find a tiling. Ch 5a: all of Kris&#39;s shapes for 2 stars, with X&#39;s next to the shape, line arrows and tilings in color. New 5c: every 5- and 6-cell shape needing 3 stars</td></tr><tr><td>0.2</td><td>2026-11-22</td><td>All chapters written: 6b, 8a, 8b, 9, 10, 10a, 11, 11a, 12, 13. Practice boards in chapters 2, 4, 5, 6a, 8. Puzzle 2 (14×14, 3★). Stuck checklist, cheat sheet, longer glossary and name map</td></tr><tr><td>0.1</td><td>2026-11-22</td><td>First version: chapters 1–6a, 7–8, Puzzle 1, back of the book</td></tr></tbody></table>
+<p><a href="#mbfkahrf196.63">↑ Back to contents</a></p>

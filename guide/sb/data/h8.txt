@@ -1,0 +1,2 @@
+8 40 boards stuck 1 19s
+Counter({'single': 502, 'exclusion': 492, 'forced': 118, 'shape': 56, 'regioninline': 32, 'shapeblock': 25, 'whatif': 13, 'lineinregion': 13, 'squeeze': 9, 'nblock2': 4, 'finned': 4, 'pressured': 3})
