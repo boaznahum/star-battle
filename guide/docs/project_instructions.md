@@ -72,5 +72,6 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
 
 ## Deliverables
 
-- When converting the guide to PDF, send it as a downloadable file and tell me how to find and save it. Check that every picture and link survived the conversion.
+- When converting the guide to PDF ("convert"), send it as a downloadable file and tell me how to find and save it. Check that every picture and link survived the conversion.
+- **One PDF only (2026-11-29).** My sister reads the guide through one shared Google Drive file link (folder "Star-Battle" in my Drive). I replace that file myself with the PDF you send (Drive: File information → Manage versions → Upload new version), so her link stays the same. Don't upload to Drive (the connector can't replace a file's content, and the PDF is over its size limit) and don't make versioned copies.
 - Keep the project files up to date: the techniques file, the boards file, and the Python engine and tools.
