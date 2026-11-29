@@ -14,7 +14,7 @@ Everything is in the repo under `guide/sb` (the old `/home/claude/sb`); nothing 
 - **Old working files:** `guide/archive/` (pictures and outputs from earlier sessions, original folder names).
 - `pip install pillow numpy --break-system-packages` if missing (`requirements.txt`). Fonts: DejaVu (`/usr/share/fonts/truetype/dejavu`).
 - **Quick check:** `cd guide/sb && python3 -c "import _sb; from engine_k import *; import random; b=generate(8,2,random.Random(1)); print(b.g, solve_log(b)[0])"` → prints a grid and `True`.
-- **Modes a, b, c:** `mode2.run_mode(grid, k, 'a'|'b'|'c', solution=..., placed=..., xs=...)`. Mode a uses only the rules without a test star and stops where only a test-star rule would help (Board 7 from his position: 3 steps, X r7c2, r6c1, r5c1); mode b adds the one-look tests; mode c adds a what-if of at most 3 steps.
+- **Modes a, b, c:** `mode2.run_mode(grid, k, 'a'|'b'|'c', solution=..., placed=..., xs=...)`. Mode a uses only the rules without a test star and stops where only a test-star rule would help (Board 7 from his position: 3 steps, X r7c2, r6c1, r5c1). Since 2026-11-28 it also has sure part (any part, ch 3) and most and least (`rule_roomcount`, ch 8.2.2); mode b adds the one-look tests; mode c adds a what-if of at most 3 steps.
 - **Levels test:** `python3 tests/mode12.py` (about 2 s): every board in `data/mode12_boards.json` has a level (a, b, c or d). Each board must still solve in its level's mode (else REGRESSION, the test fails); level-d boards only have their solution checked. **`--better`** (only after adding a rule or fixing a bug, Boaz 2026-11-28; about 45 s): also tries each board one mode lower and runs mode c on the level-d boards; if one solves: BETTER, lower its level. Every step is checked against mode d's stored solution. It prints the count, one line per board with its times, and the total. When Boaz asks how many boards it has, read the count from that file; when he asks to run it, run it and report the result and how long it took.
 - **Full check:** every `figures/*.py` (their asserts recheck the claims against the solver), `tests/regress.py` (~30 s), `tests/sound.py` (~6 min).
 - Scripts that read a screenshot (`read_screenshot.py`, `coach/read3.py`, `coach/read4.py`) take the image as an argument (`python3 read_screenshot.py <image>`); set N and the grid's pixel box in the script for each new screenshot. Screenshots are not kept in the repo.
@@ -56,7 +56,15 @@ Also in `guide/sb/` (`figures/`, `puzzles/`, `tests/`, `kit1/`): figure scripts 
 
 When he asks only about one region's tiling, check only that region (`shapes_k.analyse`), not the whole board.
 
-**When he asks to check ("check", "check state"; Boaz, 2026-11-28):** steps 1, 2 and 4 only. Mode d on his position: a solution → his marks are valid; none → solve the empty board with mode d and list his stars off the solution and his X's on solution stars, and draw his position with those marks in red (`render_k.draw`, `new_cats` = wrong stars, `new_xs` = wrong X's). Stop there unless he asks for more.
+**When he asks to check ("check", "check state"; Boaz, 2026-11-28):** steps 1, 2 and 4 only. Mode d on his position: a solution → his marks are valid; none → solve the empty board with mode d and list his stars off the solution and his X's on solution stars, and draw his position with those marks in red (`render_k.draw`, `new_cats` = wrong stars, `new_xs` = wrong X's). Then ask him whether to assume his position was reached with mode a and compare it with mode a from the empty board (his marks the solver lacks, and the other way, picture: black = solver, red = only his). Stop there unless he asks for more.
+
+## 2c. Workflow F: guide → web page (GitHub Pages, Boaz, 2026-11-29)
+
+The public reading copy: **https://boaznahum.github.io/star-battle/**, one page, every "ch 8.2.2" a jump link to that exact section. Served by GitHub Pages from the repo's `docs/` folder (Settings → Pages; the repo is public).
+
+1. Export the Claude Doc as HTML (Docs export tool, format html) to `guide/sb/out/site/export.html`.
+2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/` (only the pictures used). It reports broken contents links.
+3. Commit `docs/` and push; the page updates within a minute or two.
 
 ## 3. Workflow B: add a solved board to Part 5
 
@@ -94,4 +102,5 @@ Work in a scratch folder outside the repo: copy in `guide/sb/make_pdf.py`, `chec
    Before fetching: `python3 <repo>/guide/sb/check_doc_pics.py export.html` lists only the pictures that are not yet in git; usually none.
 3. **Build:** `python3 make_pdf.py` → `pdf/<Title>.pdf` (title from the guide's first heading).
 4. **Check:** `python3 check_pdf.py pdf/<name>.pdf` must print ALL OK. Then check that each link lands on its heading (compare each link target page's text with the heading; ignore "fi" ligatures in extracted text), and look at one or two pages rendered with `pdftoppm -r 50`.
-5. **Deliver:** send the PDF and `Star_Battle_Guide_v<version>_pictures.zip` (`pics/` + `blobmap.json`) with SendUserFile, with steps to save on a phone (tap the file → Share / Download → Save to Files / Downloads).
+5. **Back up (every conversion, Boaz 2026-11-29):** copy `export.html` to `guide/text/guide_v<version>_<date>.html`, commit and push. With `guide/sb/pics/` and `blobmap.json` this is enough to rebuild the guide if the Claude Doc is lost.
+6. **Deliver:** send the PDF only (Boaz replaces his shared Drive file with it; no pictures zip, no Drive upload) with SendUserFile, with steps to save on a phone (tap the file → Share / Download → Save to Files / Downloads).

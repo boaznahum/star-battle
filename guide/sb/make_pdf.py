@@ -14,7 +14,7 @@ base=os.path.abspath('.')
 h=re.sub(r'<img src="(blob/[^"]+)"',lambda g:f'<img src="file://{base}/{m[g.group(1)]}"',h)
 
 # Contents links point at doc block ids; the export gives headings slug ids. Match them by heading text.
-heads=[(mm.group(1),re.sub('<[^>]+>','',_h.unescape(mm.group(2))).strip()) for mm in re.finditer(r'<h[1-4] id="([^"]+)">(.*?)</h[1-4]>',h)]
+heads=[(mm.group(1),re.sub('<[^>]+>','',_h.unescape(mm.group(2))).strip()) for mm in re.finditer(r'<h[1-6] id="([^"]+)">(.*?)</h[1-6]>',h)]
 title=heads[0][1] if heads else 'Guide'
 bad=[]
 def _fix(mm):
@@ -35,7 +35,7 @@ h=re.sub(r'(<p><img[^>]*></p>)\s*(<p><em>Figure[^\n]*?</p>)',r'<div class="fig">
 css="""@page{size:A4;margin:16mm 15mm 18mm;@bottom-center{content:counter(page)}}
 body{font-family:'DejaVu Sans',Arial,sans-serif;font-size:10.5pt;line-height:1.42;color:#222}
 h1{font-size:22pt;margin:0 0 4mm}h2{font-size:16pt;break-before:page;border-bottom:2px solid #977ed1;padding-bottom:2mm}
-h3{font-size:13pt;margin-top:7mm;break-after:avoid}h4{break-after:avoid}
+h3{font-size:13pt;margin-top:7mm;break-after:avoid}h4,h5,h6{break-after:avoid}h5{font-size:11pt;margin-top:5mm}
 img{display:block;margin:2mm auto;max-width:100%;max-height:120mm}
 .fig{break-inside:avoid;margin:3mm 0}.fig p{margin:1mm 0;text-align:center}
 blockquote{background:#f4f0fb;border-left:4px solid #977ed1;margin:3mm 0;padding:2mm 4mm;break-inside:avoid}

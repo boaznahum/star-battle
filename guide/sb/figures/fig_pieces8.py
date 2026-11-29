@@ -1,4 +1,4 @@
-"""Figure 8.3d: counting with pieces (Boaz's idea), practice board 8x8 2*: rows 7-8, X r6c6."""
+"""Figure 8.7: counting with pieces (Boaz's idea), practice board 8x8 2*: rows 7-8, X r6c6."""
 import sys, pickle; import _sb
 from PIL import Image, ImageDraw
 from engine_k import Board, State, find_step

@@ -26,7 +26,7 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 - From a screenshot, **first check for wrong X's**. A row, column or region with fewer open cells than the stars it still needs means an earlier mistake.
 - When I ask for a tip, give **only the next step**, with the rule and chapter that justify it. Use a picture when it helps.
 - Explain with no jumps: name every cell and give the reason for each X. Always use the **simplest** rule that works. Don't use a fancy rule when a plain count does it.
-- **Rules without a test star come before test-star rules** (2026-11-27). When a step can be seen directly (e.g. "this piece must hold a star, so the cell touching all of it gets an X"), give that, not "a star there would break …". Mode b follows this order: single, forced, region in one line, sure piece, then all counting rules, and only then the test-star rules (exclusion, 6a, 6b, 8b, leftover as a group).
+- **Rules without a test star come before test-star rules** (2026-11-27). When a step can be seen directly (e.g. "this part must hold a star, so the cell touching all of it gets an X"), give that, not "a star there would break …". Mode b follows this order: single, forced, region in one line, sure part, then all counting rules, and only then the test-star rules (exclusion, 6a, 6b, 8.4, leftover as a group).
 - Never claim something without testing it. Check every example, figure and claim with the Python solver.
 - When I want to discuss a board, first give me the screenshot with row and column numbers on all four sides.
 
@@ -45,11 +45,12 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 - The guide opens with a clickable **Contents** list. Every chapter, rule and puzzle ends with a **"↑ Back to contents"** link. All links must still work in the PDF.
 - The title carries a version number, and the guide ends with a **Version history** table.
 - Solved puzzles always start from the **empty board**. They have numbered steps, pictures at the key moments, and a one-line lesson. The label names the hardest rule needed.
+- **My notes in the guide** (2026-11-29): I write them as "Boaz: …" (often as suggestions). When I ask about my suggestions or notes, search the doc for "Boaz:" only. Empty lines I add by mistake while commenting: ignore them as notes, and reject them (remove them) when you handle my notes.
 - Before changing the guide, show me the change (in chat or as suggestion cards in the doc) unless I've already agreed to it; once I say "do it" or "fix", edit directly.
 
 ## Boards I send
 
-**When I ask you to check ("check", "check state"; 2026-11-28): only check my marks, nothing else.** Read the board, run mode d on my position: if it has a solution, my marks are valid; if not, solve the empty board with mode d and compare it with every star and X I placed, and list my wrong stars and X's, and draw my position with the wrong stars and X's in red (render_k.draw: new_cats, new_xs). Then stop: no modes a–c, no next step, no levels test, unless I ask. (Still save a new board, as in step 2 below.)
+**When I ask you to check ("check", "check state"; 2026-11-28): only check my marks, nothing else.** Read the board, run mode d on my position: if it has a solution, my marks are valid; if not, solve the empty board with mode d and compare it with every star and X I placed, and list my wrong stars and X's, and draw my position with the wrong stars and X's in red (render_k.draw: new_cats, new_xs). Then ask me whether to assume my position was reached with mode a and compare it with mode a run from the empty board (marks only I have, marks only the solver has, with a picture). Then stop: no modes a–c, no next step, no levels test, unless I ask. (Still save a new board, as in step 2 below.)
 
 When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026-11-27):
 1. **Read it** with `read_screenshot.py`, and check it cell by cell against your own reading. Ask when a color is unclear.
@@ -71,5 +72,8 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
 
 ## Deliverables
 
-- When converting the guide to PDF, send it as a downloadable file and tell me how to find and save it. Check that every picture and link survived the conversion.
+- When converting the guide to PDF ("convert"), send it as a downloadable file and tell me how to find and save it. Check that every picture and link survived the conversion.
+- **One PDF only (2026-11-29).** My sister reads the guide through one shared Google Drive file link (folder "Star-Battle" in my Drive). I replace that file myself with the PDF you send (Drive: File information → Manage versions → Upload new version), so her link stays the same. Don't upload to Drive (the connector can't replace a file's content, and the PDF is over its size limit) and don't make versioned copies.
+- **Web copy (2026-11-29):** the guide is public at https://boaznahum.github.io/star-battle/ (toolkit workflow F). On every convert, rebuild it and push.
+- **Backup on every convert (2026-11-29):** save the HTML export the PDF was made from as `guide/text/guide_v<version>_<date>.html` and push it, so the guide can be rebuilt (text + `guide/sb/pics/` + `blobmap.json`) even if the Claude Doc is lost.
 - Keep the project files up to date: the techniques file, the boards file, and the Python engine and tools.

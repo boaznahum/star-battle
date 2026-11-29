@@ -367,7 +367,7 @@ def too_few(st, groups_of_kind, maxm=3):
 
 
 def rule_squeeze(st, finned=False):
-    """Ch 6b (m=2) / ch 8b (m>=3): a star on x would push some groups into lines that can't hold them."""
+    """Ch 6b (m=2) / ch 8.4 (m>=3): a star on x would push some groups into lines that can't hold them."""
     b = st.b
     for x in test_cells(st):
         t = st.copy(); t.place(x)
@@ -433,7 +433,7 @@ def rule_counting(st, maxN=4, which=('nblock', 'lineblock', 'leftover')):
 
 
 def rule_shapeblock(st, maxN=2):
-    """Ch 8a: N lines whose open cells split into exactly (total need) one-star pieces.
+    """Ch 8.3: N lines whose open cells split into exactly (total need) one-star pieces.
     Every piece holds exactly one star: a 1-cell piece is a star; a cell outside the piece that touches
     every cell of it gets an X."""
     b = st.b; n = b.n
@@ -593,7 +593,7 @@ def _pieces_of(b, cells):
     return out
 
 
-def rule_surepiece(st):
+def rule_surepiece(st, any_piece=True):
     """Sure piece (Boaz, 2026-11-27): no test star. A group with need s splits its open cells into
     pieces (cells joined by touching). If the other pieces can hold at most s - 1 stars (touching only),
     piece P must hold a star, so every open cell outside P that touches all of P gets an X.
@@ -606,7 +606,63 @@ def rule_surepiece(st):
             if dead:
                 c = (len(P), len(op), dict(tech='surepiece', dead=dead, group=gid, key=set(P), need=need))
                 if best is None or c[:2] < best[:2]: best = c
+    if best or not any_piece: return best[2] if best else None
+    # Any piece (Boaz's Board 8, 2026-11-28): the cells that x touches form piece T of the group; if the
+    # rest of the group holds at most need - 1 (touching only), T must hold a star and x gets an X.
+    for gid, op, need in st.groups():
+        if need <= 0: continue
+        for x in st.cand - set(op):
+            T = {p for p in op if b.touch(x, p)}
+            if T and capacity(st, set(op) - T, use_caps=False) < need:
+                c = (len(T), len(op), dict(tech='surepiece', dead={x}, group=gid, key=T, need=need))
+                if best is None or c[:2] < best[:2]: best = c
     return best[2] if best else None
+
+
+def _exact_stars(st, cells, n):
+    """cells must hold exactly n stars: n cells, none touching -> the first of them is a star."""
+    if n > 0 and len(cells) == n and all(not st.b.touch(a, c) for a in cells for c in cells if a != c):
+        return min(cells)
+    return None
+
+
+def rule_roomcount(st, maxN=4):
+    """Counting with room (N-block, ch 8; Boaz's Board 8, 2026-11-28). N rows (or columns) need S stars.
+    Each region touching them can put at most mx = min(need, room inside) and at least
+    mn = need - room outside into them. If the mx's add up to S, every region puts exactly mx inside:
+    a region with mx = need gets X's outside. If the mn's add up to S, every region puts exactly mn
+    inside: a region with mn = 0 gets X's inside. Either way, a part (inside or outside) that must hold
+    exactly as many stars as it has non-touching cells gets a star."""
+    b = st.b
+    for N in range(1, maxN + 1):
+        for kind in ('row', 'col'):
+            idx = 0 if kind == 'row' else 1
+            for L in itertools.combinations(_free(st, kind), N):
+                cells = {x for x in st.cand if x[idx] in L}
+                S = sum(st.need(g_lines(kind, i)) for i in L)
+                T = sorted({b.col(x) for x in cells})
+                info = {}
+                for R in T:
+                    o = st.open(('reg', R)); nd = st.need(('reg', R))
+                    ins = {x for x in o if x[idx] in L}; out = set(o) - ins
+                    info[R] = (nd, ins, out, min(nd, capacity(st, ins, target=nd)),
+                               max(0, nd - capacity(st, out, target=nd)))
+                for which, pos in (('max', 3), ('min', 4)):
+                    if sum(v[pos] for v in info.values()) != S: continue
+                    cnt = {R: v[pos] for R, v in info.items()}
+                    if which == 'max':
+                        dead = {x for R, v in info.items() if v[3] == v[0] for x in v[2]}
+                    else:
+                        dead = {x for R, v in info.items() if v[4] == 0 for x in v[1]}
+                    if dead:
+                        return dict(tech='roomcount', which=which, lines=(kind, list(L)), regs=T, count=cnt,
+                                    dead=dead, key=cells, need=S)
+                    for R, (nd, ins, out, mx, mn) in info.items():
+                        x = _exact_stars(st, ins, cnt[R]) or _exact_stars(st, out, nd - cnt[R])
+                        if x:
+                            return dict(tech='roomcount', which=which, lines=(kind, list(L)), regs=T, count=cnt,
+                                        place=x, group=('reg', R), key=cells, need=S)
+    return None
 
 
 def find_step(st, only=None):
