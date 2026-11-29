@@ -1,25 +1,23 @@
 """Build the web copy of the guide (GitHub Pages): one page, every chapter reference a jump link.
 
-python3 make_site.py <export.html> [--publish]
-  -> out/site/gh-pages/index.html + pics/ (only the pictures it uses). out/site/gh-pages is a git worktree of the
-     branch gh-pages (made on first use); --publish commits and pushes it, and the page is live within a minute.
+python3 make_site.py <export.html>            -> <repo>/docs/index.html + docs/pics/ (only the pictures it uses)
+python3 make_site.py <export.html> --publish  -> also commits docs/ on the current (session) branch, pushes it,
+    then MERGES that branch into gh-pages and pushes gh-pages. gh-pages is never edited directly, only merged into,
+    so it can't conflict (Boaz, 2026-11-29). The gh-pages worktree is out/site/gh-pages (made on first use).
 <export.html> is the Claude Doc's HTML export (Docs export tool, format html).
 - Contents links (#mb... doc block ids) -> the matching heading ids (by heading text).
 - "ch 8.2.2", "chapter 3", "ch 5a–5c", "chapters 9 and 10" -> links to that exact section.
   Not inside headings, links, the Meowdoku table's first column (Meowdoku's own numbers) or Version history.
-GitHub Pages serves branch gh-pages, folder / (root). Boaz allows pushing to gh-pages for this (2026-11-29)."""
+GitHub Pages serves branch gh-pages, folder /docs. Boaz allows pushing gh-pages for this (2026-11-29)."""
 import html as _h, json, os, re, shutil, struct, sys
 import subprocess
 import _sb
 
 SB = str(_sb.SB)
 REPO = os.path.dirname(os.path.dirname(SB))
-DOCS = os.path.join(str(_sb.OUT), 'site', 'gh-pages')
-def git(*a, cwd=DOCS): return subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
-if not os.path.isdir(os.path.join(DOCS, '.git')) and not os.path.isfile(os.path.join(DOCS, '.git')):
-    git('worktree', 'prune', cwd=REPO)
-    git('fetch', '-q', 'origin', 'gh-pages', cwd=REPO)
-    git('worktree', 'add', '-f', '-B', 'gh-pages', DOCS, 'origin/gh-pages', cwd=REPO)
+DOCS = os.path.join(REPO, 'docs')
+PAGES = os.path.join(str(_sb.OUT), 'site', 'gh-pages')
+def git(*a, cwd=REPO): return subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
 h = open(sys.argv[1]).read()
 h = re.sub(r'<span data-atom="mention"[^>]*>[^<]*</span>', 'Boaz', h)
 
@@ -113,9 +111,15 @@ open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
 print('index.html', len(page), 'chars,', len(used), 'pictures,', len(sec), 'sections')
 if bad: print('CONTENTS LINK NOT FOUND:', bad)
 if '--publish' in sys.argv:
-    git('add', '-A')
-    if git('status', '--porcelain').strip():
+    br = git('branch', '--show-current').strip()
+    git('add', 'docs')
+    if git('status', '--porcelain', 'docs').strip():
         git('commit', '-qm', 'Web copy of the guide (make_site.py)')
-        git('push', '-q', 'origin', 'gh-pages')
-        print('published: https://boaznahum.github.io/star-battle/')
-    else: print('no change')
+    git('push', '-q', '-u', 'origin', br)
+    if not os.path.exists(os.path.join(PAGES, '.git')):
+        git('worktree', 'prune'); git('fetch', '-q', 'origin', 'gh-pages')
+        git('worktree', 'add', '-f', '-B', 'gh-pages', PAGES, 'origin/gh-pages')
+    git('pull', '-q', '--ff-only', 'origin', 'gh-pages', cwd=PAGES)
+    git('merge', '-q', '--no-edit', br, cwd=PAGES)
+    git('push', '-q', 'origin', 'gh-pages', cwd=PAGES)
+    print('published from', br, '-> gh-pages: https://boaznahum.github.io/star-battle/')
