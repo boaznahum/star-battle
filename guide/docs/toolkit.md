@@ -60,13 +60,13 @@ When he asks only about one region's tiling, check only that region (`shapes_k.a
 
 ## 2b. Workflow E: guide → Notion (Boaz, 2026-11-29)
 
-The reading copy for Boaz's sister: a Notion page "Star Battle: The No-Guessing Guide" under his page "Star-Battle", with sub-pages Part 1–5 and Back of the book (ids in `guide/sb/notion_map.json`). Boaz publishes the main page once (Share → Publish); sub-pages follow. The Claude Doc stays the master; edits made in Notion are overwritten.
+The reading copy for Boaz's sister: a Notion page "Star Battle: The No-Guessing Guide" under his page "Star-Battle", with sub-pages Part 1–5 and Back of the book, and under each part **one page per chapter** (puzzle, back-of-book section). Part pages hold only a short intro and their chapter pages. Every "ch 8.2.2" / "chapter 3" in the text links to that chapter's page. Ids in `guide/sb/notion_map.json` (`pages`, `chapter_pages`). Boaz publishes the main page once (Share → Publish); sub-pages follow. The Claude Doc stays the master; edits made in Notion are overwritten.
 
 Needs the Notion connector and the cloud environment **star-battle** (it allows api.notion.com for picture uploads).
 
-1. `python3 notion_build.py <export.html>` → `out/notion/<n>_<slug>.md` (Notion markdown, pictures as `{{IMG:blob/<id>|caption}}`, guide links as plain text) and `pages.json`.
-2. For each page whose text changed: for each picture, call the connector's `notion-create-file-upload` (filename `<blob id>.png`), copy each reply's id and token into a batch `[[blob id, upload id, token], ...]` and run `python3 notion_send.py <slug> < batch` right away (links expire in ~10 min; ≤ 12 per batch). Then `python3 notion_upload.py <slug>` → `out/notion/<slug>_final.md` with `<image source="file-upload://…">caption</image>`.
-3. Replace the page's content with the final markdown (`notion-update-page`, `replace_content` on that page id; big pages in two inserts). Pages' order on the main page = creation order: never delete and recreate a part page, only replace its content.
+1. `python3 notion_build.py <export.html>` → `out/notion/<n>_<slug>.md` and `pages.json`.
+2. `python3 notion_chapters.py list` (chapter keys per part), then `python3 notion_chapters.py render` → `out/notion/ch_<key>.md` (pictures and chapter links filled in) and `part_<slug>_index.md`. Pictures come from `out/notion/src_<slug>.txt` ("<blob id> <block id>/<file id>"): to rebuild it, fetch any chapter page that shows the picture and copy its `notion-file-block://<block>/<file>` source. A **new or changed picture** needs a fresh upload: `notion-create-file-upload`, `notion_send.py`, then use `<image source="file-upload://<upload id>">` for it (see `notion_upload.py`).
+3. For each chapter whose text changed: `notion-update-page` `replace_content` on its page id with `ch_<key>.md` (big chapters: replace with the first half, then `insert_content` at the end). A new chapter: create its page under its part, add it to `chapter_pages`, and redo the part page (intro + `<page url=…>` tags of all its chapters, in order; never leave a chapter's tag out, or Notion deletes that page).
 4. Update `notion_map.json`, commit.
 
 ## 3. Workflow B: add a solved board to Part 5
