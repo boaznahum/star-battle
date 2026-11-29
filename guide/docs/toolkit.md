@@ -60,11 +60,11 @@ When he asks only about one region's tiling, check only that region (`shapes_k.a
 
 ## 2c. Workflow F: guide → web page (GitHub Pages, Boaz, 2026-11-29)
 
-The public reading copy: **https://boaznahum.github.io/star-battle/**, one page, every "ch 8.2.2" a jump link to that exact section. Served by GitHub Pages from the repo's `docs/` folder (Settings → Pages; the repo is public).
+The public reading copy: **https://boaznahum.github.io/star-battle/**, one page, every "ch 8.2.2" a jump link to that exact section. The page lives in `docs/` on the session branch, like everything else. GitHub Pages serves branch **gh-pages**, folder **/docs**. gh-pages is never edited directly: it only gets the session branch merged into it, so it can't conflict. Boaz allows this merge-and-push to gh-pages with no PR; the page is live within a minute.
 
 1. Export the Claude Doc as HTML (Docs export tool, format html) to `guide/sb/out/site/export.html`.
-2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/` (only the pictures used). It reports broken contents links.
-3. Commit `docs/` and push; the page updates within a minute or two.
+2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/`. Check what it prints (broken contents links).
+3. `python3 make_site.py out/site/export.html --publish`: commits `docs/` on the session branch, pushes it, merges the branch into gh-pages (worktree `out/site/gh-pages`) and pushes gh-pages.
 
 ## 3. Workflow B: add a solved board to Part 5
 
