@@ -1,16 +1,25 @@
 """Build the web copy of the guide (GitHub Pages): one page, every chapter reference a jump link.
 
-python3 make_site.py <export.html>   -> <repo>/docs/index.html + docs/pics/ (only the pictures it uses)
+python3 make_site.py <export.html> [--publish]
+  -> out/site/gh-pages/index.html + pics/ (only the pictures it uses). out/site/gh-pages is a git worktree of the
+     branch gh-pages (made on first use); --publish commits and pushes it, and the page is live within a minute.
 <export.html> is the Claude Doc's HTML export (Docs export tool, format html).
 - Contents links (#mb... doc block ids) -> the matching heading ids (by heading text).
 - "ch 8.2.2", "chapter 3", "ch 5a–5c", "chapters 9 and 10" -> links to that exact section.
   Not inside headings, links, the Meowdoku table's first column (Meowdoku's own numbers) or Version history.
-Publish: commit and push docs/; GitHub Pages serves the branch set in Settings → Pages (folder /docs)."""
+GitHub Pages serves branch gh-pages, folder / (root). Boaz allows pushing to gh-pages for this (2026-11-29)."""
 import html as _h, json, os, re, shutil, struct, sys
+import subprocess
 import _sb
 
 SB = str(_sb.SB)
-DOCS = os.path.join(os.path.dirname(os.path.dirname(SB)), 'docs')
+REPO = os.path.dirname(os.path.dirname(SB))
+DOCS = os.path.join(str(_sb.OUT), 'site', 'gh-pages')
+def git(*a, cwd=DOCS): return subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
+if not os.path.isdir(os.path.join(DOCS, '.git')) and not os.path.isfile(os.path.join(DOCS, '.git')):
+    git('worktree', 'prune', cwd=REPO)
+    git('fetch', '-q', 'origin', 'gh-pages', cwd=REPO)
+    git('worktree', 'add', '-f', '-B', 'gh-pages', DOCS, 'origin/gh-pages', cwd=REPO)
 h = open(sys.argv[1]).read()
 h = re.sub(r'<span data-atom="mention"[^>]*>[^<]*</span>', 'Boaz', h)
 
@@ -101,5 +110,12 @@ page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
         f'<body>{h}<a id="up" href="#contents" title="Contents">↑</a></body></html>')
 open(os.path.join(DOCS, 'index.html'), 'w').write(page)
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
-print('docs/index.html', len(page), 'chars,', len(used), 'pictures,', len(sec), 'sections')
+print('index.html', len(page), 'chars,', len(used), 'pictures,', len(sec), 'sections')
 if bad: print('CONTENTS LINK NOT FOUND:', bad)
+if '--publish' in sys.argv:
+    git('add', '-A')
+    if git('status', '--porcelain').strip():
+        git('commit', '-qm', 'Web copy of the guide (make_site.py)')
+        git('push', '-q', 'origin', 'gh-pages')
+        print('published: https://boaznahum.github.io/star-battle/')
+    else: print('no change')

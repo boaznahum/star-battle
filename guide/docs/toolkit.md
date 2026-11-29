@@ -60,11 +60,11 @@ When he asks only about one region's tiling, check only that region (`shapes_k.a
 
 ## 2c. Workflow F: guide → web page (GitHub Pages, Boaz, 2026-11-29)
 
-The public reading copy: **https://boaznahum.github.io/star-battle/**, one page, every "ch 8.2.2" a jump link to that exact section. Served by GitHub Pages from the repo's `docs/` folder (Settings → Pages; the repo is public).
+The public reading copy: **https://boaznahum.github.io/star-battle/**, one page, every "ch 8.2.2" a jump link to that exact section. GitHub Pages serves branch **gh-pages** (folder / root); it holds only the page and its pictures. Boaz allows pushing to gh-pages for this, with no PR: the page is live within a minute.
 
 1. Export the Claude Doc as HTML (Docs export tool, format html) to `guide/sb/out/site/export.html`.
-2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/` (only the pictures used). It reports broken contents links.
-3. Commit `docs/` and push; the page updates within a minute or two.
+2. `python3 make_site.py out/site/export.html` → `out/site/gh-pages/` (a git worktree of gh-pages, made on first use). Check what it prints (broken contents links).
+3. `python3 make_site.py out/site/export.html --publish` commits and pushes gh-pages.
 
 ## 3. Workflow B: add a solved board to Part 5
 
