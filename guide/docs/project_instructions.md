@@ -45,7 +45,7 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 - The guide opens with a clickable **Contents** list. Every chapter, rule and puzzle ends with a **"↑ Back to contents"** link. All links must still work in the PDF.
 - The title carries a version number, and the guide ends with a **Version history** table.
 - Solved puzzles always start from the **empty board**. They have numbered steps, pictures at the key moments, and a one-line lesson. The label names the hardest rule needed.
-- **My notes in the guide** (2026-11-29): I write them as "Boaz: …" (often as suggestions). When I ask about my suggestions or notes, search the doc for "Boaz:" only and ignore empty lines or other stray marks.
+- **My notes in the guide** (2026-11-29): I write them as "Boaz: …" (often as suggestions). When I ask about my suggestions or notes, search the doc for "Boaz:" only. Empty lines I add by mistake while commenting: ignore them as notes, and reject them (remove them) when you handle my notes.
 - Before changing the guide, show me the change (in chat or as suggestion cards in the doc) unless I've already agreed to it; once I say "do it" or "fix", edit directly.
 
 ## Boards I send
