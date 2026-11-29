@@ -17,7 +17,7 @@ RULE = {'single': 'Single cell, ch 2a', 'forced': 'Forced star, ch 4', 'exclusio
 LEVEL = {'single': 0, 'forced': 0, 'exclusion': 0, 'shape': 0, 'regioninline': 0, 'lineinregion': 0,
          'pressured': 1, 'forcedpressure': 1, 'squeeze': 1, 'nblock1': 1, 'nblock2': 1, 'shapeblock': 1,
          'eitheror': 1, 'whatif': 1, 'finned': 2, 'lineblock': 2, 'leftover': 2, 'revleft': 2, 'frame': 2, 'crosscount': 2,
-         'leftovergroup': 2, 'surepiece': 0, 'roomcount': 0}
+         'leftovergroup': 2, 'surepiece': 0, 'roomcount': 2}
 LEVN = ['Beginner', 'Intermediate', 'Advanced']
 
 
