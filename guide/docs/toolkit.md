@@ -58,6 +58,17 @@ When he asks only about one region's tiling, check only that region (`shapes_k.a
 
 **When he asks to check ("check", "check state"; Boaz, 2026-11-28):** steps 1, 2 and 4 only. Mode d on his position: a solution → his marks are valid; none → solve the empty board with mode d and list his stars off the solution and his X's on solution stars, and draw his position with those marks in red (`render_k.draw`, `new_cats` = wrong stars, `new_xs` = wrong X's). Then ask him whether to assume his position was reached with mode a and compare it with mode a from the empty board (his marks the solver lacks, and the other way, picture: black = solver, red = only his). Stop there unless he asks for more.
 
+## 2b. Workflow E: guide → Notion (Boaz, 2026-11-29)
+
+The reading copy for Boaz's sister: a Notion page "Star Battle: The No-Guessing Guide" under his page "Star-Battle", with sub-pages Part 1–5 and Back of the book (ids in `guide/sb/notion_map.json`). Boaz publishes the main page once (Share → Publish); sub-pages follow. The Claude Doc stays the master; edits made in Notion are overwritten.
+
+Needs the Notion connector and the cloud environment **star-battle** (it allows api.notion.com for picture uploads).
+
+1. `python3 notion_build.py <export.html>` → `out/notion/<n>_<slug>.md` (Notion markdown, pictures as `{{IMG:blob/<id>|caption}}`, guide links as plain text) and `pages.json`.
+2. For each page whose text changed: for each picture, call the connector's `notion-create-file-upload` (filename `<blob id>.png`), copy each reply's id and token into a batch `[[blob id, upload id, token], ...]` and run `python3 notion_send.py <slug> < batch` right away (links expire in ~10 min; ≤ 12 per batch). Then `python3 notion_upload.py <slug>` → `out/notion/<slug>_final.md` with `<image source="file-upload://…">caption</image>`.
+3. Replace the page's content with the final markdown (`notion-update-page`, `replace_content` on that page id; big pages in two inserts). Pages' order on the main page = creation order: never delete and recreate a part page, only replace its content.
+4. Update `notion_map.json`, commit.
+
 ## 3. Workflow B: add a solved board to Part 5
 
 1. Grid, region names and colors (sample from the screenshot, lighten if dark) into a script like `p2s.py`.
