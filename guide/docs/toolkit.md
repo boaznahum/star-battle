@@ -94,4 +94,5 @@ Work in a scratch folder outside the repo: copy in `guide/sb/make_pdf.py`, `chec
    Before fetching: `python3 <repo>/guide/sb/check_doc_pics.py export.html` lists only the pictures that are not yet in git; usually none.
 3. **Build:** `python3 make_pdf.py` → `pdf/<Title>.pdf` (title from the guide's first heading).
 4. **Check:** `python3 check_pdf.py pdf/<name>.pdf` must print ALL OK. Then check that each link lands on its heading (compare each link target page's text with the heading; ignore "fi" ligatures in extracted text), and look at one or two pages rendered with `pdftoppm -r 50`.
-5. **Deliver:** send the PDF and `Star_Battle_Guide_v<version>_pictures.zip` (`pics/` + `blobmap.json`) with SendUserFile, with steps to save on a phone (tap the file → Share / Download → Save to Files / Downloads).
+5. **Back up (every conversion, Boaz 2026-11-29):** copy `export.html` to `guide/text/guide_v<version>_<date>.html`, commit and push. With `guide/sb/pics/` and `blobmap.json` this is enough to rebuild the guide if the Claude Doc is lost.
+6. **Deliver:** send the PDF only (Boaz replaces his shared Drive file with it; no pictures zip, no Drive upload) with SendUserFile, with steps to save on a phone (tap the file → Share / Download → Save to Files / Downloads).
