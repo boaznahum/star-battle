@@ -152,3 +152,13 @@ Solution (stars per row, 1-based columns): 1: 4,10 · 2: 2,8 · 3: 4,10 · 4: 1,
 
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.
+
+## Board 9 — 10×10, 2★ (saved 2026-11-30)
+**Level:** not classified yet. From his position: mode a 1 step (shape block X r9c2, columns 2–3), then stuck; mode b 3 steps (+ squeeze X r6c2, finned N-block X r8c8), then stuck.
+Status: not in the guide. Mode d: one solution. Boaz's position (7 stars r1c6, r2c4, r3c7, r4c5, r5c8, r6c6, r10c5; 50 X's): no mistakes.
+Transcribed with `read_screenshot.py` (N=10, box x 44-1246, y 170-1442, border threshold 5); matches the by-eye reading. The orange, khaki and yellow cells are Boaz's highlights, not regions.
+**Files:** `guide/sb/data/board9.json` (`grid`, `k`, `marks`).
+```
+GRID = ["AAAABBCCCC","ABBBBBDCCC","AAAAAADCCC","AAAAEDDDFF","GGAAEFFDFF",
+        "GGHAEEFFFF","GGHAFFFFFF","GGHIFJJFFF","HHHIJJJFFJ","HHIIIJJJJJ"]
+```
