@@ -28,3 +28,4 @@ The guide itself is a Claude Doc (link and ids in `status.md`), edited in place 
 - Short replies; lead with the answer; no over-claiming. Cell notation r2c10, r2-4c10, r3-4c9-10.
 - Follow the writing rules in `guide/docs/status.md` for any guide text.
 - Commit as you go with clear messages; push at the end of the session. Keep `guide/docs/status.md` current.
+- After any change to the guide doc: rebuild the web page and push it to the `gh-pages` branch (toolkit workflow F). Pushing to `main` alone does not update https://boaznahum.github.io/star-battle/.

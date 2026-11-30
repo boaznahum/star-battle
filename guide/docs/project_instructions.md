@@ -10,6 +10,7 @@
 
 - Start with "Start of every new session" in `guide/docs/status.md`: work in `guide/sb` and run the quick check.
 - Short replies: lead with the answer.
+- **After any change to the guide doc, publish the web page** (2026-11-30): rebuild it and push it to the `gh-pages` branch (workflow F in `guide/docs/toolkit.md`), without being asked. Pushing to `main` alone does not update https://boaznahum.github.io/star-battle/.
 
 ## Goal
 
