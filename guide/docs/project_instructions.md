@@ -75,6 +75,6 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
 
 - When converting the guide to PDF ("convert"), send it as a downloadable file and tell me how to find and save it. Check that every picture and link survived the conversion.
 - **One PDF only (2026-11-29).** My sister reads the guide through one shared Google Drive file link (folder "Star-Battle" in my Drive). I replace that file myself with the PDF you send (Drive: File information → Manage versions → Upload new version), so her link stays the same. Don't upload to Drive (the connector can't replace a file's content, and the PDF is over its size limit) and don't make versioned copies.
-- **Web copy (2026-11-29):** the guide is public at https://boaznahum.github.io/star-battle/ (toolkit workflow F). On every convert, rebuild it and push.
+- **Web copy (2026-11-29):** the guide is public at https://boaznahum.github.io/star-battle/ (toolkit workflow F). On every convert, rebuild it and publish it: you may push the page to branch **gh-pages** directly, no PR (only the page; code and docs still go through the session branch and a PR).
 - **Backup on every convert (2026-11-29):** save the HTML export the PDF was made from as `guide/text/guide_v<version>_<date>.html` and push it, so the guide can be rebuilt (text + `guide/sb/pics/` + `blobmap.json`) even if the Claude Doc is lost.
 - Keep the project files up to date: the techniques file, the boards file, and the Python engine and tools.
