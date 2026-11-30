@@ -67,7 +67,7 @@ The public reading copy: **https://boaznahum.github.io/star-battle/**, one page,
 1. Export the Claude Doc as HTML (Docs export tool, format html) to `guide/sb/out/site/export.html` (decode `bytes_b64` with Python; the result may be saved to a file: its second text item is the JSON).
 2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/` (only the pictures used). It reports broken contents links. Check `git diff docs/` shows only the expected changes.
 3. Publish: `python3 make_site.py out/site/export.html --publish`. It commits `docs/` on the session branch, pushes it, then merges the branch into `gh-pages` (worktree `out/site/gh-pages`) and pushes. `gh-pages` is only merged into, never edited directly. The page updates within a minute or two.
-4. Check the Pages run: `gh api "repos/boaznahum/star-battle/actions/runs?branch=gh-pages&per_page=1"` → `pages build and deployment`, success (this sandbox can't open github.io).
+4. Check the Pages run: `gh api "repos/boaznahum/star-battle/actions/runs?per_page=3" --jq '.workflow_runs[]|[.name,.head_branch,.status,.conclusion]|@tsv'` → `pages build and deployment`, success (this sandbox can't open github.io).
 5. Then the PR to `main` as usual, or merge to `main` directly when Boaz says so (`main` and `gh-pages` should hold the same `docs/`).
 
 ## 3. Workflow B: add a solved board to Part 5
