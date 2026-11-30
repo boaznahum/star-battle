@@ -162,3 +162,12 @@ Transcribed with `read_screenshot.py` (N=10, box x 44-1246, y 170-1442, border t
 GRID = ["AAAABBCCCC","ABBBBBDCCC","AAAAAADCCC","AAAAEDDDFF","GGAAEFFDFF",
         "GGHAEEFFFF","GGHAFFFFFF","GGHIFJJFFF","HHHIJJJFFJ","HHIIIJJJJJ"]
 ```
+
+## Board 10 — 10×10, 2★ (saved 2026-11-30)
+**Level:** his position **a** (22 steps; mode b the same). Empty board: not run yet.
+Status: not in the guide. Mode d: one solution. Boaz's position (5 stars r2c6, r3c8, r4c5, r5c3, r5c7; 40 X's): no mistakes. Next step: sure part X r9c4 (region I: [r7c5-6, r8c6] holds at most 1, so [r8c4-5, r9-10c3] holds a star, and r9c4 touches all of it).
+Transcribed with `read_screenshot.py` (N=10, box x 40-1147, y 720-1894 on the 1188×2576 image, border threshold 5); matches the by-eye reading.
+**Files:** `guide/sb/data/board10.json` (`grid`, `k`, `marks`).
+```
+GRID = ["AABBBBCCCD", "ABBBBEECDD", "AABBBEDCDD", "AAAFFEDDDD", "AAFFEEEDDD", "AAAAAGGDDD", "AHAAIIGDDD", "AHIIIIGGGG", "AHIJJJGJGG", "HHIJJJJJJJ"]
+```
