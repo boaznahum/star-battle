@@ -60,11 +60,15 @@ When he asks only about one region's tiling, check only that region (`shapes_k.a
 
 ## 2c. Workflow F: guide → web page (GitHub Pages, Boaz, 2026-11-29)
 
-The public reading copy: **https://boaznahum.github.io/star-battle/**, one page, every "ch 8.2.2" a jump link to that exact section. Served by GitHub Pages from the repo's `docs/` folder (Settings → Pages; the repo is public).
+The public reading copy: **https://boaznahum.github.io/star-battle/**, one page, every "ch 8.2.2" a jump link to that exact section. GitHub Pages serves the **`gh-pages` branch, folder `docs/`** (Settings → Pages; the repo is public). Pushing to `main` alone does NOT update the page.
 
-1. Export the Claude Doc as HTML (Docs export tool, format html) to `guide/sb/out/site/export.html`.
-2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/` (only the pictures used). It reports broken contents links.
-3. Commit `docs/` and push; the page updates within a minute or two.
+**Part of every session that changes the guide (Boaz, 2026-11-30):** after any doc edit, rebuild the page and publish it to `gh-pages`, without being asked.
+
+1. Export the Claude Doc as HTML (Docs export tool, format html) to `guide/sb/out/site/export.html` (decode `bytes_b64` with Python; the result may be saved to a file: its second text item is the JSON).
+2. `python3 make_site.py out/site/export.html` → `docs/index.html` + `docs/pics/` (only the pictures used). It reports broken contents links. Check `git diff docs/` shows only the expected changes.
+3. Publish: `python3 make_site.py out/site/export.html --publish`. It commits `docs/` on the session branch, pushes it, then merges the branch into `gh-pages` (worktree `out/site/gh-pages`) and pushes. `gh-pages` is only merged into, never edited directly. The page updates within a minute or two.
+4. Check the Pages run: `gh api "repos/boaznahum/star-battle/actions/runs?per_page=3" --jq '.workflow_runs[]|[.name,.head_branch,.status,.conclusion]|@tsv'` → `pages build and deployment`, success (this sandbox can't open github.io).
+5. Then the PR to `main` as usual, or merge to `main` directly when Boaz says so (`main` and `gh-pages` should hold the same `docs/`).
 
 ## 3. Workflow B: add a solved board to Part 5
 
