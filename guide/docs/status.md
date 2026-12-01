@@ -49,6 +49,7 @@
 - Picture blobs added 2026-11-24: 5.2 a8310b97-954e, 9.2 afcf8bec-173f, 9.3 afc2e5c2-e188, 9.4 476d1ba9-2100, 9.5 2d7a5ca3-a8af, 4.3b 6e6d4521-fa1c (`figures/fig_quick.py`), 4.3c 0177dcc9-dcc9 (`figures/fig_quick_v.py`), 4.3d 3c9ae884-16c7 (`figures/fig_brown.py`).
 
 ## Open items
+- **Rev 1176 (2026-12-01): 8.2.2 got "Count now, before the other X's"** (after "Counting a region's most as its full need… is safe", before the Board 8 example): a least counted early is always true (later X's only cut room outside, so a least only goes up; a most only goes down), counting early never gives a wrong X, just count again; proof box. Asked by Boaz after his question on a 10×10 2★ board (not saved).
 - **Web copy (2026-11-29):** https://boaznahum.github.io/star-battle/ (repo made public by Boaz; Pages from `docs/` on branch `gh-pages`; after every guide edit rebuild and push to `gh-pages`, toolkit workflow F). Built by `make_site.py` (workflow F).
 - **Notion copy dropped (2026-11-29):** replaced by the web copy; the Notion pages are in Boaz's Notion trash, the tools are in git history (commit a241911).
 - **Rev 1174 (2026-11-30): opening note** ("A note before you start") got two paragraphs after "This guide is what I've worked out so far…": "Special thanks to Kris" (link to Kris's guide, pointer to Credits and sources) and "Questions and suggestions" with Boaz's email (mailto link), at his request. Web page rebuilt and pushed to `gh-pages` the same day.
