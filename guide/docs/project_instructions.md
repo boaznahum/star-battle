@@ -64,6 +64,13 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
    **If even mode c gets stuck (level d):** say so, and **discuss it with me until we are sure no mode solves it**. Don't hunt for a rule before that.
 8. **When we finish discussing a board, ask me whether to add it to Part 5** with its full solution (workflow B). Don't wait for me to bring it up.
 
+## Boards you generate for me (2026-12-06)
+
+When I ask for a new board ("another 1★ pure logic"), this is the flow:
+1. Generate it with `engine_k.generate` at the size and star count I name, at the level I ask for (pure logic = level a: mode a solves it). Check it has one solution (mode d).
+2. Send me the **unsolved** picture (with row and column numbers) and the region grid as text. I enter it in the r/starbattle puzzle maker and tell you its rating.
+3. Add it to `guide/docs/boards.md` (with the site's rating next to our level) and to the levels test, with its data in `guide/sb/data/`. Commit and push.
+
 ## The levels test
 
 - Every board has a **level**: the first mode that solves it (a, b, c, or d = only brute force). `guide/sb/tests/mode12.py` checks that each board still solves in its level's mode (a regression fails the test). Only when we add a rule or fix a bug, also run it with `--better`: it tells which boards now solve a mode lower.
