@@ -70,7 +70,7 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
 
 When I ask for a new board ("another 1★ pure logic"), this is the flow:
 1. Generate it with `engine_k.generate` at the size and star count I name, at the level I ask for (pure logic = level a: mode a solves it). Check it has one solution (mode d).
-2. Send me the **unsolved** picture (with row and column numbers) and the region grid as text. I enter it in the r/starbattle puzzle maker and tell you its rating.
+2. Send me the **unsolved** picture (with row and column numbers) the region grid as text, and a **funny, nice name** for posting (at most 30 characters, count them; it should say no guessing, only logic, and fit the board's level). I enter it in the r/starbattle puzzle maker and tell you its rating.
 3. Add it to `guide/docs/boards.md` (with the site's rating next to our level) and to the levels test, with its data in `guide/sb/data/`. Commit and push.
 
 ## The levels test
