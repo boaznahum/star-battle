@@ -5,13 +5,12 @@
 Transcription: one letter per region, rows top to bottom. Cells are rXcY, 1-based, in the guide; the engine uses (r, c) 0-based. Check with `solver_bt.py` (mode d: `BT(grid, k).solve()`), then `mode2.py` (guide rules only). To add a board to Part 5, see `guide/docs/toolkit.md`, workflow B. Board files and positions live in `guide/sb/data/` and `guide/sb/puzzles/` (named per board below).
 
 ## Our level vs the r/starbattle puzzle maker's rating
-Goal (Boaz, 2026-12-06): learn their level system. One row per board entered there.
+Goal (Boaz, 2026-12-06): learn their level system. Every board entered there (ours or theirs) is recorded with `sb/site_stats.py add ... --save` → `sb/data/site_boards.json`; `python3 site_stats.py table` prints this table. **The site takes only 1★ and 2★** (it refused 14×14 3★ Board 12, 2026-12-06). Board 10 (10×10 1★) was not rated.
 
-| Board | Size, k | Our level | Our steps | Our rules (count) | Their rating | Their steps, strategies |
-|---|---|---|---|---|---|---|
-| 9 | 10×10, 2★ | a | 35 | sure part 13, single 13, forced 6, counting 2, forced with pressure 1 | Hard | 51, 12 |
-| 10 | 10×10, 1★ | a | 17 | single 10, region in one line 3, line in one region 3, sure part 1 | (waiting) | |
-| 11 | 10×10, 1★ | a (easy) | 14 | single 10, region in one line 3, line in one region 1 | Easy | |
+| Board | Size, k | Site rating | Site steps, strategies | Our level | Steps | Hardest rule | Test-star steps | What-ifs (depths) | Rules |
+|---|---|---|---|---|---|---|---|---|---|
+| Board 9 | 10×10, 2★ | Hard | 51, 12 | a | 35 | Intermediate | 0 | 0 | Sure part 13, Single cell 13, Forced star 6, N-block 2, Pressured forced star 1 |
+| Board 11 | 10×10, 1★ | Easy |  | a | 14 | Beginner | 0 | 0 | Single cell 10, Region in one line 3, Line in one region 1 |
 
 ## Puzzle 1 — 10×10, 2★ (saved 2026-11-22)
 **Level:** empty board **b** (mode a stuck after 20 steps). In the levels test.

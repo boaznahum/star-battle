@@ -1,0 +1,207 @@
+{
+ "note": "Our level vs the r/starbattle puzzle maker's rating (Boaz's goal, 2026-12-06: learn their level system).",
+ "boards": [
+  {
+   "name": "Board 9",
+   "k": 2,
+   "grid": [
+    "AAAAAADDDB",
+    "CAAAAADDBB",
+    "CCAAAAADBB",
+    "CCEAADDDDB",
+    "CEEEEGGDFB",
+    "CEEEGGGGFF",
+    "CIIEEGGHFF",
+    "IIJJGGJHFH",
+    "IIIJJJJHHH",
+    "IIJJJJJJHH"
+   ],
+   "rating": "Hard",
+   "site_steps": 51,
+   "site_strategies": 12,
+   "source": "ours, gen seed 100",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 35,
+    "seconds": 0.7
+   },
+   "steps": 35,
+   "rules": {
+    "surepiece": 13,
+    "single": 13,
+    "forced": 6,
+    "nblock2": 2,
+    "forcedpressure": 1
+   },
+   "hardest": "Intermediate",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
+  },
+  {
+   "name": "Board 11",
+   "k": 1,
+   "grid": [
+    "DAABBBBEEE",
+    "DDDBBCCEEE",
+    "DDDBBBCCEE",
+    "DDDBBBCEEE",
+    "DDDBCCCEEE",
+    "DDDFFFFEEG",
+    "DFFFFFFEEG",
+    "JFHIIFIIIG",
+    "JJHIIFIGGG",
+    "JJJJIIIIIG"
+   ],
+   "rating": "Easy",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "ours, gen seed 202",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 14,
+    "seconds": 0.0
+   },
+   "steps": 14,
+   "rules": {
+    "single": 10,
+    "regioninline": 3,
+    "lineinregion": 1
+   },
+   "hardest": "Beginner",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
+  }
+ ]
+}
