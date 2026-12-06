@@ -11,7 +11,7 @@ Goal (Boaz, 2026-12-06): learn their level system. One row per board entered the
 |---|---|---|---|---|---|---|
 | 9 | 10×10, 2★ | a | 35 | sure part 13, single 13, forced 6, counting 2, forced with pressure 1 | Hard | 51, 12 |
 | 10 | 10×10, 1★ | a | 17 | single 10, region in one line 3, line in one region 3, sure part 1 | (waiting) | |
-| 11 | 10×10, 1★ | a (easy) | 14 | single 10, region in one line 3, line in one region 1 | (waiting) | |
+| 11 | 10×10, 1★ | a (easy) | 14 | single 10, region in one line 3, line in one region 1 | Easy | |
 
 ## Puzzle 1 — 10×10, 2★ (saved 2026-11-22)
 **Level:** empty board **b** (mode a stuck after 20 steps). In the levels test.
@@ -169,6 +169,17 @@ GRID = ["AAAAAADDDB","CAAAAADDBB","CCAAAAADBB","CCEAADDDDB","CEEEEGGDFB",
         "CEEEGGGGFF","CIIEEGGHFF","IIJJGGJHFH","IIIJJJJHHH","IIJJJJJJHH"]
 ```
 Solution (stars per row, 1-based columns): 1: 4,10 · 2: 1,7 · 3: 5,9 · 4: 3,7 · 5: 1,9 · 6: 3,5 · 7: 8,10 · 8: 2,6 · 9: 4,8 · 10: 2,6.
+
+## Board 11 — 10×10, 1★ (saved 2026-12-06)
+**Level:** empty board **a**, basic rules only (14 steps: 10 single, 3 region in one line, 1 line in one region). In the levels test.
+Status: not in the guide. **Generated:** `engine_k.generate(10, 1, random.Random(202))`, the first seed from 200 that mode a solves with basic rules only. Mode d: one solution. r/starbattle puzzle maker (2026-12-06): rated **Easy**.
+**Files:** `guide/sb/data/board11.json` (`grid`, `k`, `source`, `colors` from `render_k.color_map`).
+Regions: A pink (r1c2-3), B light blue, C green, D yellow (left), E purple (top right), F orange, G teal (right edge), H grey (r8-9c3), I red (bottom), J periwinkle (bottom left).
+```
+GRID = ["DAABBBBEEE","DDDBBCCEEE","DDDBBBCCEE","DDDBBBCEEE","DDDBCCCEEE",
+        "DDDFFFFEEG","DFFFFFFEEG","JFHIIFIIIG","JJHIIFIGGG","JJJJIIIIIG"]
+```
+Solution (star per row, 1-based column): 1: 2 · 2: 5 · 3: 8 · 4: 1 · 5: 9 · 6: 6 · 7: 10 · 8: 3 · 9: 7 · 10: 4.
 
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.

@@ -2637,6 +2637,65 @@
      5
     ]
    ]
+  },
+  {
+   "name": "Board 11 (10x10, 1*), empty board",
+   "k": 1,
+   "grid": [
+    "DAABBBBEEE",
+    "DDDBBCCEEE",
+    "DDDBBBCCEE",
+    "DDDBBBCEEE",
+    "DDDBCCCEEE",
+    "DDDFFFFEEG",
+    "DFFFFFFEEG",
+    "JFHIIFIIIG",
+    "JJHIIFIGGG",
+    "JJJJIIIIIG"
+   ],
+   "level": "a",
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     3
+    ]
+   ]
   }
  ]
 }
