@@ -66,6 +66,8 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
 
 ## Boards you generate for me (2026-12-06)
 
+**Goal: learn the r/starbattle puzzle maker's level system** (Easy, Hard, …) and map it onto ours, so we can generate boards for each of its levels. Every generated board records its rating there and its step and rule counts here; keep the comparison table in `guide/docs/boards.md` up to date. "Easy" for now = mode a with only the basic rules (single, forced, region in one line, line in one region).
+
 When I ask for a new board ("another 1★ pure logic"), this is the flow:
 1. Generate it with `engine_k.generate` at the size and star count I name, at the level I ask for (pure logic = level a: mode a solves it). Check it has one solution (mode d).
 2. Send me the **unsolved** picture (with row and column numbers) and the region grid as text. I enter it in the r/starbattle puzzle maker and tell you its rating.

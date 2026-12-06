@@ -4,6 +4,15 @@
 
 Transcription: one letter per region, rows top to bottom. Cells are rXcY, 1-based, in the guide; the engine uses (r, c) 0-based. Check with `solver_bt.py` (mode d: `BT(grid, k).solve()`), then `mode2.py` (guide rules only). To add a board to Part 5, see `guide/docs/toolkit.md`, workflow B. Board files and positions live in `guide/sb/data/` and `guide/sb/puzzles/` (named per board below).
 
+## Our level vs the r/starbattle puzzle maker's rating
+Goal (Boaz, 2026-12-06): learn their level system. One row per board entered there.
+
+| Board | Size, k | Our level | Our steps | Our rules (count) | Their rating | Their steps, strategies |
+|---|---|---|---|---|---|---|
+| 9 | 10×10, 2★ | a | 35 | sure part 13, single 13, forced 6, counting 2, forced with pressure 1 | Hard | 51, 12 |
+| 10 | 10×10, 1★ | a | 17 | single 10, region in one line 3, line in one region 3, sure part 1 | (waiting) | |
+| 11 | 10×10, 1★ | a (easy) | 14 | single 10, region in one line 3, line in one region 1 | (waiting) | |
+
 ## Puzzle 1 — 10×10, 2★ (saved 2026-11-22)
 **Level:** empty board **b** (mode a stuck after 20 steps). In the levels test.
 Status: in the guide as Part 5 Puzzle 1 (solved from the empty board, short-notation steps, hardest rule: N-block, ch 8). Also the real board behind many Part 1–2 examples (1×3, S shape, region in one column, pressured exclusion on tan, the green and column 2 forced stars). Pictures rebuilt with `p1build.py` (red = this step).
