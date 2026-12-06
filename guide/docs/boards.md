@@ -150,5 +150,16 @@ GRID = ["AAABCCCCCC","AAABCCCCCC","AAABCCCCCD","ABBBEFCCDD","EEEEEFCCDG",
 ```
 Solution (stars per row, 1-based columns): 1: 4,10 · 2: 2,8 · 3: 4,10 · 4: 1,6 · 5: 3,9 · 6: 5,7 · 7: 2,9 · 8: 5,7 · 9: 1,3 · 10: 6,8.
 
+## Board 9 — 10×10, 2★ (saved 2026-12-06)
+**Level:** empty board **a** (35 steps: 13 sure part, 13 single, 6 forced, 2 counting (`nblock2`), 1 forced with pressure). In the levels test.
+Status: not in the guide. **Generated, not one of Boaz's games:** `engine_k.generate(10, 2, random.Random(100))`, the first seed that mode a solves. Mode d: one solution. Boaz entered it on the Reddit r/starbattle puzzle maker (2026-12-06): "valid puzzle", rated **Hard**, hint-solvable, "51 steps, 12 strategies" (their scale not yet compared with our levels: need their strategy list and help page).
+**Files:** `guide/sb/data/board9.json` (`grid`, `k`, `source`, `colors` from `render_k.color_map`).
+Regions: A pink (big, top left), B light blue (top right), C green (left), D yellow (top middle), E purple, F orange (right), G teal (middle), H grey (bottom right), I red (bottom left), J periwinkle (bottom).
+```
+GRID = ["AAAAAADDDB","CAAAAADDBB","CCAAAAADBB","CCEAADDDDB","CEEEEGGDFB",
+        "CEEEGGGGFF","CIIEEGGHFF","IIJJGGJHFH","IIIJJJJHHH","IIJJJJJJHH"]
+```
+Solution (stars per row, 1-based columns): 1: 4,10 · 2: 1,7 · 3: 5,9 · 4: 3,7 · 5: 1,9 · 6: 3,5 · 7: 8,10 · 8: 2,6 · 9: 4,8 · 10: 2,6.
+
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.

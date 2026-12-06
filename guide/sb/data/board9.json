@@ -1,0 +1,28 @@
+{
+ "grid": [
+  "AAAAAADDDB",
+  "CAAAAADDBB",
+  "CCAAAAADBB",
+  "CCEAADDDDB",
+  "CEEEEGGDFB",
+  "CEEEGGGGFF",
+  "CIIEEGGHFF",
+  "IIJJGGJHFH",
+  "IIIJJJJHHH",
+  "IIJJJJJJHH"
+ ],
+ "k": 2,
+ "source": "generate(10, 2, random.Random(100)) from engine_k",
+ "colors": {
+  "A": "#f6a5c0",
+  "B": "#8fc7f0",
+  "C": "#b5e3a1",
+  "D": "#ffd77a",
+  "E": "#c9b3f2",
+  "F": "#ffb38a",
+  "G": "#9ee0d6",
+  "H": "#e6e6e6",
+  "I": "#f2a3a3",
+  "J": "#a8b8e8"
+ }
+}
