@@ -12,6 +12,15 @@ Goal (Boaz, 2026-12-06): learn their level system. Every board entered there (ou
 | Board 9 | 10×10, 2★ | Hard | 51, 12 | a | 35 | Intermediate | 0 | 0 | Sure part 13, Single cell 13, Forced star 6, N-block 2, Pressured forced star 1 |
 | Board 11 | 10×10, 1★ | Easy |  | a | 14 | Beginner | 0 | 0 | Single cell 10, Region in one line 3, Line in one region 1 |
 | Board 13 Banbake | 7×7, 1★ | Hard |  | b | 18 | Advanced | 5 | 0 | Single cell 7, Pressured exclusion 4, Sure part 3, Region in one line 1, Frame block 1, Leftover 1, Squeeze 1 |
+| Puzzle 47 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard |  | a | 31 | Intermediate | 0 | 0 | Single cell 16, Sure part 10, Forced star 4, N-block 1 |
+| Crumpet Blast (u/Remarkable-Fix4720) | 6×6, 1★ | Medium |  | b | 13 | Advanced | 2 | 0 | Single cell 6, Sure part 2, Pressured exclusion 2, Line in one region 1, Region in one line 1, Crossing count 1 |
+| alt-d-to-url's puzzle | 9×9, 2★ | Tricky |  | a | 25 | Intermediate | 0 | 0 | Single cell 10, Forced star 8, Sure part 5, Region in one line 1, N-block 1 |
+| Puzzle 48 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard |  | a | 35 | Intermediate | 0 | 0 | Single cell 13, Sure part 12, Forced star 7, N-block 1, N-block 1, Region in one line 1 |
+| Cat 12 (u/alt-d-to-url) | 11×11, 2★ | Hard |  | a | 37 | Advanced | 0 | 0 | Single cell 15, Sure part 13, Forced star 6, Region in one line 2, Most and least (N-block) 1 |
+| Cat 8 (u/alt-d-to-url) | 9×9, 2★ | Tricky |  | a | 27 | Beginner | 0 | 0 | Single cell 11, Forced star 7, Sure part 7, Line in one region 2 |
+| Start (u/FI_Stickie_Boi) | 10×10, 2★ | Expert |  | d |  |  |  | 0 |  |
+
+Site boards (read from Boaz's screenshots 2026-12-06, readings confirmed by Boaz) live only in `data/site_boards.json` and the levels test, not as sections below. **Start** (Expert) is level d: mode a stops after 2 steps, b after 3, c after 4 — to discuss with Boaz.
 
 ## Puzzle 1 — 10×10, 2★ (saved 2026-11-22)
 **Level:** empty board **b** (mode a stuck after 20 steps). In the levels test.

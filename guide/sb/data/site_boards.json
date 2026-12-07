@@ -276,6 +276,793 @@
    "whatifs": 0,
    "whatif_depths": [],
    "max_whatif_depth": 0
+  },
+  {
+   "name": "Puzzle 47 (u/FI_Stickie_Boi)",
+   "k": 2,
+   "grid": [
+    "AAABBCCCCC",
+    "AADBBDEEFC",
+    "ADDBBDEEFC",
+    "ADDDDDEFFC",
+    "AGHHHHHFCC",
+    "AGHIIFFFJJ",
+    "GGHIIFFFJJ",
+    "GGHHIFFFJJ",
+    "GGGIIIFJJJ",
+    "GGIIIJJJJJ"
+   ],
+   "rating": "Hard",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "r/starbattle screenshot 2026-12-06",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 31,
+    "seconds": 0.3
+   },
+   "steps": 31,
+   "rules": {
+    "single": 16,
+    "surepiece": 10,
+    "forced": 4,
+    "nblock1": 1
+   },
+   "hardest": "Intermediate",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
+  },
+  {
+   "name": "Crumpet Blast (u/Remarkable-Fix4720)",
+   "k": 1,
+   "grid": [
+    "AAABAA",
+    "AAAAAA",
+    "CCCAAD",
+    "ECCCCD",
+    "EFFCCD",
+    "EFFFDD"
+   ],
+   "rating": "Medium",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "r/starbattle screenshot 2026-12-06",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "level": "b",
+   "mode_a": {
+    "status": "stuck",
+    "steps": 6,
+    "seconds": 0.1
+   },
+   "mode_b": {
+    "status": "solved",
+    "steps": 13,
+    "seconds": 0.1
+   },
+   "steps": 13,
+   "rules": {
+    "single": 6,
+    "surepiece": 2,
+    "pressured": 2,
+    "lineinregion": 1,
+    "regioninline": 1,
+    "crosscount": 1
+   },
+   "hardest": "Advanced",
+   "test_star_steps": 2,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
+  },
+  {
+   "name": "alt-d-to-url's puzzle",
+   "k": 2,
+   "grid": [
+    "AAAABBBBB",
+    "AACAABBBB",
+    "CCCABBBDD",
+    "CCCCEDDDD",
+    "FFCEEDGDD",
+    "FFHHEHGGG",
+    "FFFHHHGGG",
+    "FFHHHGGGG",
+    "FFHHHIIII"
+   ],
+   "rating": "Tricky",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "r/starbattle screenshot 2026-12-06",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 25,
+    "seconds": 0.0
+   },
+   "steps": 25,
+   "rules": {
+    "single": 10,
+    "forced": 8,
+    "surepiece": 5,
+    "regioninline": 1,
+    "nblock1": 1
+   },
+   "hardest": "Intermediate",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
+  },
+  {
+   "name": "Puzzle 48 (u/FI_Stickie_Boi)",
+   "k": 2,
+   "grid": [
+    "AABBBBBBBB",
+    "AACCBBBDDB",
+    "AACCBBBEDB",
+    "AACBBEEEDB",
+    "AFFFFFFFDD",
+    "GFDDDDDDDD",
+    "GFFHHHDDDI",
+    "GGFFHHHIII",
+    "GGGJJHJIII",
+    "GGGJJJJJII"
+   ],
+   "rating": "Hard",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "r/starbattle screenshot 2026-12-06",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     6
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 35,
+    "seconds": 0.2
+   },
+   "steps": 35,
+   "rules": {
+    "single": 13,
+    "surepiece": 12,
+    "forced": 7,
+    "nblock1": 1,
+    "nblock2": 1,
+    "regioninline": 1
+   },
+   "hardest": "Intermediate",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
+  },
+  {
+   "name": "Cat 12 (u/alt-d-to-url)",
+   "k": 2,
+   "grid": [
+    "AAABBCCCCDD",
+    "AEEEBBBCCCD",
+    "AEFFFFFFFDD",
+    "AEFFEEEDDDD",
+    "AEFFEEEGGGG",
+    "AEEEEEEEEEG",
+    "HHHHEIEJEGG",
+    "HHHIEIEJEGG",
+    "HKKIIIIJEJJ",
+    "HKKKKIJJEJJ",
+    "HKKKIIJJJJJ"
+   ],
+   "rating": "Hard",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "r/starbattle screenshot 2026-12-06",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 37,
+    "seconds": 7.6
+   },
+   "steps": 37,
+   "rules": {
+    "single": 15,
+    "surepiece": 13,
+    "forced": 6,
+    "regioninline": 2,
+    "roomcount": 1
+   },
+   "hardest": "Advanced",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
+  },
+  {
+   "name": "Cat 8 (u/alt-d-to-url)",
+   "k": 2,
+   "grid": [
+    "ABBBCCCDD",
+    "ABDDDDDDD",
+    "ABBBDDEED",
+    "AFFFDDDEE",
+    "AFFFDDDDG",
+    "AFHFGDIIG",
+    "AHHHGIIIG",
+    "AAHGGIIIG",
+    "AAHGGGGGG"
+   ],
+   "rating": "Tricky",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "r/starbattle screenshot 2026-12-06",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 27,
+    "seconds": 0.1
+   },
+   "steps": 27,
+   "rules": {
+    "single": 11,
+    "forced": 7,
+    "surepiece": 7,
+    "lineinregion": 2
+   },
+   "hardest": "Beginner",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
+  },
+  {
+   "name": "Start (u/FI_Stickie_Boi)",
+   "k": 2,
+   "grid": [
+    "AAAAABCCCC",
+    "AADADBBEEC",
+    "ADDDDBBEEC",
+    "FFDBBBBEEG",
+    "FFDBHHBEEG",
+    "FFFHHHHEEG",
+    "FFFHEEEEEG",
+    "IFJHEEEEEG",
+    "IIJJJJJGGG",
+    "IIIJJJJJJG"
+   ],
+   "rating": "Expert",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "r/starbattle screenshot 2026-12-06",
+   "date": "2026-12-06",
+   "solution": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "level": "d",
+   "mode_a": {
+    "status": "stuck",
+    "steps": 2,
+    "seconds": 2.0
+   },
+   "mode_b": {
+    "status": "stuck",
+    "steps": 3,
+    "seconds": 5.8
+   },
+   "mode_c": {
+    "status": "stuck",
+    "steps": 4,
+    "seconds": 7.6
+   }
   }
  ]
 }
