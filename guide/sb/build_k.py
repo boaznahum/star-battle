@@ -6,7 +6,7 @@ from solver_bt import BT
 
 RULE = {'single': 'Single cell, ch 2a', 'forced': 'Forced star, ch 4', 'exclusion': 'Exclusion, ch 3',
         'shape': 'Shapes, ch 5', 'pressured': 'Pressured exclusion, ch 6a',
-        'forcedpressure': 'Pressured forced star, ch 6a', 'regioninline': 'Region in one line, ch 5d',
+        'forcedpressure': 'Pressured forced star, ch 6a', 'forcedpressure+': 'Pressured forced star (several groups), ch 6a', 'regioninline': 'Region in one line, ch 5d',
         'lineinregion': 'Line in one region, ch 5d', 'squeeze': 'Squeeze, ch 6b', 'nblock1': 'N-block, ch 8.1',
         'nblock2': 'N-block, ch 8.1', 'shapeblock': 'Shape block, ch 8.3', 'finned': 'Finned N-block, ch 8.4',
         'lineblock': 'Line-block, ch 9', 'leftover': 'Leftover, ch 10', 'revleft': 'Leftover in reverse, ch 10a',
@@ -15,7 +15,7 @@ RULE = {'single': 'Single cell, ch 2a', 'forced': 'Forced star, ch 4', 'exclusio
         'surepiece': 'Sure part, ch 3',
         'roomcount': 'Most and least (N-block), ch 8.2.2'}  # chapter numbers as in the guide, rev 1007
 LEVEL = {'single': 0, 'forced': 0, 'exclusion': 0, 'shape': 0, 'regioninline': 0, 'lineinregion': 0,
-         'pressured': 1, 'forcedpressure': 1, 'squeeze': 1, 'nblock1': 1, 'nblock2': 1, 'shapeblock': 1,
+         'pressured': 1, 'forcedpressure': 1, 'forcedpressure+': 2, 'squeeze': 1, 'nblock1': 1, 'nblock2': 1, 'shapeblock': 1,
          'eitheror': 1, 'whatif': 1, 'finned': 2, 'lineblock': 2, 'leftover': 2, 'revleft': 2, 'frame': 2, 'crosscount': 2,
          'leftovergroup': 2, 'surepiece': 0, 'roomcount': 2}
 LEVN = ['Beginner', 'Intermediate', 'Advanced']

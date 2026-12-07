@@ -9,7 +9,7 @@ Goal (Boaz, 2026-12-06): learn their level system. **Our named levels** (Boaz, 2
 
 | Board | Size, k | Site rating | Ours | A | Site steps, strategies | Mode | Steps | Hardest rule | Test-star steps | What-ifs (depths) | Rules |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Board 9 | 10×10, 2★ | Hard | Hard | 16 | 51, 12 | a | 35 | Intermediate | 0 | 0 | Sure part 13, Single cell 13, Forced star 6, N-block 2, Pressured forced star 1 |
+| Board 9 | 10×10, 2★ | Hard | Hard | 16 | 51, 12 | a | 36 | Intermediate | 0 | 0 | Sure part 14, Single cell 14, Forced star 6, N-block 2 |
 | Board 11 | 10×10, 1★ | Easy | Easy | 0 |  | a | 14 | Beginner | 0 | 0 | Single cell 10, Region in one line 3, Line in one region 1 |
 | Board 13 Banbake | 7×7, 1★ | Hard | Hard |  |  | b | 18 | Advanced | 5 | 0 | Single cell 7, Pressured exclusion 4, Sure part 3, Region in one line 1, Frame block 1, Leftover 1, Squeeze 1 |
 | Puzzle 47 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard | Hard | 11 |  | a | 31 | Intermediate | 0 | 0 | Single cell 16, Sure part 10, Forced star 4, N-block 1 |

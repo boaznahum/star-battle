@@ -25,9 +25,24 @@ Start from the empty board, or from Boaz's position with placed= (stars) and xs=
 """
 import sys, time
 import _sb
-from engine_k import Board, State, find_step, apply, rule_surepiece, rule_roomcount, whatif as engine_whatif
+from engine_k import Board, State, find_step, apply, rule_surepiece, rule_roomcount, rule_forced_pressure, whatif as engine_whatif
 
 NO_TEST = {'forcedpressure', 'counting', 'shapeblock', 'frame', 'revleft', 'crosscount'}   # find_step groups without a test star
+COUNTING_TIERS = [['counting', 'pressure-simple'], ['shapeblock'], ['roomcount', 'frame', 'crosscount'], ['pressure-several', 'revleft']]
+
+
+def counting(st):
+    """Rules without a test star beyond sure part, easiest tier first (Boaz, 2026-12-07):
+    1 simple counting (N-block, line-block, leftover, pressured forced star by one group) · 2 pieces as groups
+    (shape block) · 3 most and least, frame block, crossing count · 4 forcing / forecasting (pressured forced
+    star by several groups, leftover in reverse)."""
+    for tier in COUNTING_TIERS:
+        for g in tier:
+            if g == 'roomcount': s = rule_roomcount(st)
+            elif g.startswith('pressure-'): s = rule_forced_pressure(st, kind=g.split('-')[1])
+            else: s = find_step(st, only={g})
+            if s: return s
+    return None
 
 
 def run(grid, k, solution=None, placed=(), xs=(), max_steps=None, log=print, tests_last=True, tests=True, whatif=0, order='smallest'):
@@ -51,15 +66,15 @@ def _run(grid, k, solution, placed, xs, max_steps, log, tests_last, tests, whati
         if max_steps is not None and len(steps) >= max_steps:
             return dict(status='limit', steps=steps, state=st, seconds=time.time() - t0)
         # ch 2-12 only. Boaz's order (2026-11-27): every rule without a test star first, test stars last:
-        #   single, forced, region in one line -> sure piece -> counting (6a forced, 8, 8a, 9, 10, 10a, 11, 11a)
-        #   -> test-star rules (exclusion 3/5/6a, squeeze 6b, finned 8b, leftover as a group 10).
+        #   single, forced, region in one line -> sure part -> counting -> test-star rules (exclusion 3/5/6a,
+        #   squeeze 6b, finned 8.4, leftover as a group 10).
+        # Counting by difficulty tier (Boaz, 2026-12-07): see counting() and COUNTING_TIERS.
         # tests_last=False: the old book order (find_step alone, no sure piece).
         if not tests:
-            s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
-                 or find_step(st, only=NO_TEST) or rule_roomcount(st))
+            s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st) or counting(st))
         elif tests_last:
-            s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st)
-                 or find_step(st, only=NO_TEST) or rule_roomcount(st) or find_step(st))
+            s = (find_step(st, only={'single', 'forced', 'inline'}) or rule_surepiece(st) or counting(st)
+                 or find_step(st))
         else:
             s = find_step(st)
         if s is None and whatif:

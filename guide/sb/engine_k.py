@@ -154,13 +154,16 @@ def run_bound(cols):
     return t
 
 
-def capacity(st, cells, target=None, use_caps=True):
+def capacity(st, cells, target=None, use_caps=True, cap_only=None):
     """Exact max number of non-touching stars in `cells`, each row/col/region holding at most its need
-    (use_caps=False: only the touching rule). Stops early once `target` is reached."""
+    (use_caps=False: only the touching rule; cap_only = a set of group ids: only those hold at most their
+    need, the others are free). Stops early once `target` is reached."""
     b = st.b
     cells = sorted(cells)
     if not cells: return 0
     caps = dict(st.caps()) if use_caps else None
+    if caps is not None and cap_only is not None:
+        caps = {g: (v if g in cap_only else b.n * b.k) for g, v in caps.items()}
     m = len(cells)
     # per index: suffix bound by rows
     best = [0]
@@ -206,8 +209,8 @@ def capacity(st, cells, target=None, use_caps=True):
     return best[0]
 
 
-def fits(st, cells, need, use_caps=True):
-    return capacity(st, cells, target=need, use_caps=use_caps) >= need
+def fits(st, cells, need, use_caps=True, cap_only=None):
+    return capacity(st, cells, target=need, use_caps=use_caps, cap_only=cap_only) >= need
 
 
 # ---- 2x2 tilings ----------------------------------------------------------
@@ -275,13 +278,30 @@ def rule_forced(st):
     return None
 
 
-def rule_forced_pressure(st):
+def pressure_kind(st, gid, rest, nd):
+    """Why `rest` (a group's open cells but one) can't hold `nd` stars (Boaz, 2026-12-07):
+    'touching' = touching alone (a plain forced star the tiling missed), 'one' = the need of one other group
+    is enough (e.g. a region that needs 1 lies inside the line: simple counting), 'several' = it takes the
+    needs of several groups together (forecasting). Returns (kind, the one group or None)."""
+    if not fits(st, rest, nd, use_caps=False): return 'touching', None
+    others = sorted({g for x in rest for g in st.b.gids(x)} - {gid})
+    for h in others:
+        if not fits(st, rest, nd, cap_only={h, gid}): return 'one', h
+    return 'several', None
+
+
+def rule_forced_pressure(st, kind=None):
     """Ch 6a: a group can only reach its need if x is a star, counting the room left in the lines
-    and regions its cells lie in (pressure), not only touching."""
+    and regions its cells lie in (pressure), not only touching. Each step says what makes the pressure
+    (`pressure`: 'touching', 'one' + `by`, or 'several'; see pressure_kind). kind='simple': only steps whose
+    pressure is touching or one group; kind='several': only those that need several groups; None: any."""
     for gid, s, nd in sorted(st.groups(), key=lambda t: len(t[1])):
         for x in sorted(s):
             if not fits(st, s - {x}, nd):
-                return dict(tech='forcedpressure', place=x, group=gid, key=set(s), need=nd)
+                pk, h = pressure_kind(st, gid, s - {x}, nd)
+                if kind == 'simple' and pk == 'several': continue
+                if kind == 'several' and pk != 'several': continue
+                return dict(tech='forcedpressure', place=x, group=gid, key=set(s), need=nd, pressure=pk, by=h)
     return None
 
 

@@ -30,7 +30,7 @@ def stats(grid, k):
         out[f'mode_{L}'] = dict(status=r['status'], steps=len(r['steps']), seconds=round(dt, 1))
         if r['status'] == 'solved':
             steps = [s for _, s in r['steps']]
-            tech = Counter(s['tech'] for s in steps)
+            tech = Counter(s['tech'] + ('+' if s.get('pressure') == 'several' else '') for s in steps)  # forcedpressure+ = several groups
             wi = [len(s.get('chain', ())) for s in steps if s['tech'] == 'whatif']
             out.update(level=L, steps=len(steps), rules=dict(tech.most_common()),
                        hardest=LEVN[max(LEVEL.get(t, 2) for t in tech)],
