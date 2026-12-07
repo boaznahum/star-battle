@@ -2696,6 +2696,50 @@
      3
     ]
    ]
+  },
+  {
+   "name": "Board 13 Banbake (7x7, 1*), empty board",
+   "k": 1,
+   "grid": [
+    "AAAAABB",
+    "CADAABE",
+    "CDDABBE",
+    "CCFAABE",
+    "CCFFGGE",
+    "CCCCEGE",
+    "CCCEEEE"
+   ],
+   "level": "b",
+   "solution": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     1
+    ]
+   ]
   }
  ]
 }

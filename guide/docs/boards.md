@@ -11,6 +11,7 @@ Goal (Boaz, 2026-12-06): learn their level system. Every board entered there (ou
 |---|---|---|---|---|---|---|---|---|---|
 | Board 9 | 10×10, 2★ | Hard | 51, 12 | a | 35 | Intermediate | 0 | 0 | Sure part 13, Single cell 13, Forced star 6, N-block 2, Pressured forced star 1 |
 | Board 11 | 10×10, 1★ | Easy |  | a | 14 | Beginner | 0 | 0 | Single cell 10, Region in one line 3, Line in one region 1 |
+| Board 13 Banbake | 7×7, 1★ | Hard |  | b | 18 | Advanced | 5 | 0 | Single cell 7, Pressured exclusion 4, Sure part 3, Region in one line 1, Frame block 1, Leftover 1, Squeeze 1 |
 
 ## Puzzle 1 — 10×10, 2★ (saved 2026-11-22)
 **Level:** empty board **b** (mode a stuck after 20 steps). In the levels test.
@@ -179,6 +180,16 @@ GRID = ["DAABBBBEEE","DDDBBCCEEE","DDDBBBCCEE","DDDBBBCEEE","DDDBCCCEEE",
         "DDDFFFFEEG","DFFFFFFEEG","JFHIIFIIIG","JJHIIFIGGG","JJJJIIIIIG"]
 ```
 Solution (star per row, 1-based column): 1: 2 · 2: 5 · 3: 8 · 4: 1 · 5: 9 · 6: 6 · 7: 10 · 8: 3 · 9: 7 · 10: 4.
+
+## Board 13 "Banbake" — 7×7, 1★ (saved 2026-12-07)
+**Level:** empty board **b**: mode a stuck after 3 steps (the 3 sure parts), mode b solves it in 18 steps with 5 test-star steps (pressured exclusion 4, squeeze 1) plus frame block and leftover. In the levels test. **Site rating: Hard** (r/starbattle Star Battle Bot) — the first site board where Hard means test stars.
+Status: not in the guide. From the site (screenshot 2026-12-07); Boaz's 3 X's on it (r2c2, r4c4, r6c5) are exactly mode a's 3 sure-part steps. Read with the screenshot reader (grid box given by hand) and checked by eye. Mode d: one solution.
+**Files:** `guide/sb/data/board13.json`.
+Regions: A pink (top), B green (top right), C teal (left and bottom), D blue (r2c3, r3c2-3), E purple (right and bottom), F mauve (r4c3, r5c3-4), G tan (r5c5-6, r6c6).
+```
+GRID = ["AAAAABB","CADAABE","CDDABBE","CCFAABE","CCFFGGE","CCCCEGE","CCCEEEE"]
+```
+Solution (star per row, 1-based column): 1: 1 · 2: 3 · 3: 5 · 4: 7 · 5: 4 · 6: 6 · 7: 2.
 
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.
