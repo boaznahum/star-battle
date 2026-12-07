@@ -6,9 +6,14 @@ if it gets at least as far (score = 3 x stars placed + cells decided), undo it o
 S after 800 moves without progress. Stop when the solver finishes: every step is a sound rule, so solving from
 the empty board proves the board has exactly one solution (mode d is run once more as a check).
 
-Levels:
-  easy  only the basic rules: single, forced, region in one line, line in one region
-  a     mode a (every rule without a test star; mode2.run_mode(..., 'a'))
+Levels (levels.py, fitted to the r/starbattle ratings 2026-12-07):
+  easy    only the basic rules: single, forced, region in one line, line in one region
+  medium  mode a with 1-4 steps beyond the basic rules (A)
+  tricky  mode a, A = 5-9
+  hard    mode a, A >= 10 (Hard by test stars is not generated yet)
+  a       any board mode a solves
+For medium / tricky / hard the climb uses the basic rules, and mode a is run each time they get further
+(see generate_logic).
 
 Usage (from guide/sb):
   python3 gen_logic.py N K [--level easy|a] [--seed S] [--seconds T] [--name NAME]
@@ -21,6 +26,7 @@ import argparse, json, os, random, sys, time
 from collections import Counter
 from engine_k import Board, State, find_step, apply, random_solution, grow_regions, _connected
 from mode2 import run_mode
+from levels import advanced_steps, name_for, NAMES
 import solver_bt
 
 BASIC = {'single', 'forced', 'inline'}   # 'inline' = region in one line + line in one region
@@ -30,7 +36,7 @@ COLORS = ["#f6a5c0", "#8fc7f0", "#b5e3a1", "#ffd77a", "#c9b3f2", "#ffb38a", "#9e
 
 def solve(grid, k, level):
     """Run the level's solver from the empty board -> (status, state, steps)."""
-    if level == 'a':
+    if level != 'easy':
         r = run_mode(grid, k, 'a', log=None)
         return r['status'], r['state'], r['steps']
     b = Board(grid, k); st = State(b); steps = []
@@ -58,36 +64,51 @@ def _move(g, n, S, rng):
 
 
 def generate_logic(n, k, rng, level='easy', seconds=600, patience=800, log=None):
-    """Board (list of strings) that `level` solves from empty, or None after `seconds`. Returns (grid, steps)."""
-    t0 = time.time()
+    """Board (list of strings) of the given level, or None after `seconds`. Returns (grid, steps).
+    easy / a: climb with that level's solver until it finishes.
+    medium / tricky / hard: climb with the fast basic solver; each time it gets further than before (and past a
+    tenth of the stars), test the board with mode a; return it when mode a solves it at the target level. Once
+    mode a solves it at an easier level, start a new board (more climbing only makes it easier)."""
+    t0 = time.time(); named = level not in ('easy', 'a')
+    climb = 'easy' if named else level
+    score = lambda st: 3 * len(st.placed) + (n * n - len(st.cand))
+    order = [x.lower() for x in NAMES]
     while time.time() - t0 < seconds:
         S = random_solution(n, k, rng)
         if not S: continue
         g = grow_regions(n, k, set(S), rng)
         if not g: continue
         S = set(S); g = [list(r) for r in g]
-        status, st, steps = solve(["".join(r) for r in g], k, level)
-        score = lambda st: 3 * len(st.placed) + (n * n - len(st.cand))
-        cur, flat, it = score(st), 0, 0
-        while status != 'solved' and flat <= patience and time.time() - t0 < seconds:
+        status, st, steps = solve(["".join(r) for r in g], k, climb)
+        cur, best, flat, it = score(st), -1, 0, 0
+        while flat <= patience and time.time() - t0 < seconds:
+            if named and status != 'wrong' and cur > best and len(st.placed) * 10 >= n * k:
+                best = cur
+                ra = run_mode(["".join(r) for r in g], k, 'a', log=None)
+                if ra['status'] == 'solved':
+                    got = name_for('a', advanced_steps(ra['steps'])).lower()
+                    if got == level: return ["".join(r) for r in g], ra['steps']
+                    if log: log(f"mode a solves it, but {got} (A = {advanced_steps(ra['steps'])})")
+                    if order.index(got) < order.index(level): break
+            if status == 'solved':
+                if not named: return ["".join(r) for r in g], steps
+                break
             mv = _move(g, n, S, rng)
             if not mv: break
-            status, st, steps = solve(["".join(r) for r in g], k, level); sc = score(st); it += 1
-            if status == 'solved': break
+            status, st, steps = solve(["".join(r) for r in g], k, climb); sc = score(st); it += 1
             if status != 'wrong' and sc >= cur:
                 flat = flat + 1 if sc == cur else 0; cur = sc
             else:
                 r, c, old = mv; g[r][c] = old; flat += 1
+                status, st, steps = solve(["".join(r) for r in g], k, climb)
             if log and it % 200 == 0: log(f"move {it}: placed {len(st.placed)}/{n * k} ({time.time() - t0:.0f}s)")
-        if status == 'solved':
-            return ["".join(r) for r in g], steps
     return None
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('n', type=int); ap.add_argument('k', type=int)
-    ap.add_argument('--level', choices=['easy', 'a'], default='easy')
+    ap.add_argument('--level', choices=['easy', 'medium', 'tricky', 'hard', 'a'], default='easy')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--seconds', type=int, default=600)
     ap.add_argument('--name', default=None)
@@ -98,7 +119,7 @@ if __name__ == '__main__':
     grid, steps = res
     assert solver_bt.solve(grid, a.k, max_seconds=120)['status'] == 'unique'
     tech = Counter(s[1]['tech'] for s in steps)
-    print(f"solved by level {a.level} in {len(steps)} steps ({time.time() - t0:.0f}s): {dict(tech)}; mode d: unique")
+    print(f"{name_for('a', advanced_steps(steps))} (A = {advanced_steps(steps)}): solved by level {a.level} in {len(steps)} steps ({time.time() - t0:.0f}s): {dict(tech)}; mode d: unique")
     print(json.dumps(grid))
     from render_k import draw
     name = a.name or f"gen_{a.n}x{a.n}_{a.k}star_{a.level}_s{a.seed}"

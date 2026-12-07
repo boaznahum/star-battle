@@ -1,5 +1,6 @@
 """Our level vs the r/starbattle puzzle maker's rating (Boaz's goal, 2026-12-06: learn their level system).
 
+Ours = our named level (levels.py: Easy / Medium / Tricky / Hard / Expert), A = its count of steps beyond the basic rules.
 Runs mode a, b, c in order from the empty board (first that solves = our level; d = none does) and stores, per
 board, in data/site_boards.json:
   level, steps, rules used (tech -> count), hardest rule's level (Beginner / Intermediate / Advanced, from
@@ -19,6 +20,7 @@ import sys, json, os, time, argparse
 from collections import Counter
 import mode2, solver_bt
 from build_k import LEVEL, LEVN, RULE
+from levels import name_for, BASIC
 
 
 def stats(grid, k):
@@ -50,13 +52,15 @@ def load(save):
 
 
 def table(d):
-    rows = ["| Board | Size, k | Site rating | Site steps, strategies | Our level | Steps | Hardest rule | Test-star steps | What-ifs (depths) | Rules |",
-            "|---|---|---|---|---|---|---|---|---|---|"]
+    rows = ["| Board | Size, k | Site rating | Ours | A | Site steps, strategies | Mode | Steps | Hardest rule | Test-star steps | What-ifs (depths) | Rules |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for b in d['boards']:
         n = len(b['grid']); ss = b.get('site_steps'); sg = b.get('site_strategies')
         rules = ', '.join(f"{RULE.get(t, t).split(',')[0]} {c}" for t, c in b.get('rules', {}).items())
         wi = f"{b.get('whatifs', 0)} ({', '.join(map(str, b.get('whatif_depths', [])))})" if b.get('whatifs') else '0'
-        rows.append(f"| {b['name']} | {n}×{n}, {b['k']}★ | {b.get('rating') or '?'} | {f'{ss}, {sg}' if ss else ''} | "
+        A = sum(v for t, v in b.get('rules', {}).items() if t not in BASIC) if b['level'] == 'a' else None
+        ours = name_for(b['level'], A)
+        rows.append(f"| {b['name']} | {n}×{n}, {b['k']}★ | {b.get('rating') or '?'} | {ours}{'' if ours == b.get('rating') else ' ≠'} | {'' if A is None else A} | {f'{ss}, {sg}' if ss else ''} | "
                     f"{b['level']} | {b.get('steps', '')} | {b.get('hardest', '')} | {b.get('test_star_steps', '')} | {wi} | {rules} |")
     return "\n".join(rows)
 

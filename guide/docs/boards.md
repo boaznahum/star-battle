@@ -5,20 +5,20 @@
 Transcription: one letter per region, rows top to bottom. Cells are rXcY, 1-based, in the guide; the engine uses (r, c) 0-based. Check with `solver_bt.py` (mode d: `BT(grid, k).solve()`), then `mode2.py` (guide rules only). To add a board to Part 5, see `guide/docs/toolkit.md`, workflow B. Board files and positions live in `guide/sb/data/` and `guide/sb/puzzles/` (named per board below).
 
 ## Our level vs the r/starbattle puzzle maker's rating
-Goal (Boaz, 2026-12-06): learn their level system. Every board entered there (ours or theirs) is recorded with `sb/site_stats.py add ... --save` → `sb/data/site_boards.json`; `python3 site_stats.py table` prints this table. **The site takes only 1★ and 2★** (it refused 14×14 3★ Board 12, 2026-12-06). Board 10 (10×10 1★) was not rated.
+Goal (Boaz, 2026-12-06): learn their level system. **Our named levels** (Boaz, 2026-12-07, `sb/levels.py`): A = mode a steps beyond the basic rules (sure part + counting). Easy A = 0 · Medium A 1–4 · Tricky A 5–9 · Hard A ≥ 10 or test stars (mode b) · Expert what-if (mode c) or level d. Fits 9 of 10 rated boards (miss: Crumpet Blast). "Ours" column below; ≠ = differs from the site. Every board entered there (ours or theirs) is recorded with `sb/site_stats.py add ... --save` → `sb/data/site_boards.json`; `python3 site_stats.py table` prints this table. **The site takes only 1★ and 2★** (it refused 14×14 3★ Board 12, 2026-12-06). Board 10 (10×10 1★) was not rated.
 
-| Board | Size, k | Site rating | Site steps, strategies | Our level | Steps | Hardest rule | Test-star steps | What-ifs (depths) | Rules |
-|---|---|---|---|---|---|---|---|---|---|
-| Board 9 | 10×10, 2★ | Hard | 51, 12 | a | 35 | Intermediate | 0 | 0 | Sure part 13, Single cell 13, Forced star 6, N-block 2, Pressured forced star 1 |
-| Board 11 | 10×10, 1★ | Easy |  | a | 14 | Beginner | 0 | 0 | Single cell 10, Region in one line 3, Line in one region 1 |
-| Board 13 Banbake | 7×7, 1★ | Hard |  | b | 18 | Advanced | 5 | 0 | Single cell 7, Pressured exclusion 4, Sure part 3, Region in one line 1, Frame block 1, Leftover 1, Squeeze 1 |
-| Puzzle 47 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard |  | a | 31 | Intermediate | 0 | 0 | Single cell 16, Sure part 10, Forced star 4, N-block 1 |
-| Crumpet Blast (u/Remarkable-Fix4720) | 6×6, 1★ | Medium |  | b | 13 | Advanced | 2 | 0 | Single cell 6, Sure part 2, Pressured exclusion 2, Line in one region 1, Region in one line 1, Crossing count 1 |
-| alt-d-to-url's puzzle | 9×9, 2★ | Tricky |  | a | 25 | Intermediate | 0 | 0 | Single cell 10, Forced star 8, Sure part 5, Region in one line 1, N-block 1 |
-| Puzzle 48 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard |  | a | 35 | Intermediate | 0 | 0 | Single cell 13, Sure part 12, Forced star 7, N-block 1, N-block 1, Region in one line 1 |
-| Cat 12 (u/alt-d-to-url) | 11×11, 2★ | Hard |  | a | 37 | Advanced | 0 | 0 | Single cell 15, Sure part 13, Forced star 6, Region in one line 2, Most and least (N-block) 1 |
-| Cat 8 (u/alt-d-to-url) | 9×9, 2★ | Tricky |  | a | 27 | Beginner | 0 | 0 | Single cell 11, Forced star 7, Sure part 7, Line in one region 2 |
-| Start (u/FI_Stickie_Boi) | 10×10, 2★ | Expert |  | d |  |  |  | 0 |  |
+| Board | Size, k | Site rating | Ours | A | Site steps, strategies | Mode | Steps | Hardest rule | Test-star steps | What-ifs (depths) | Rules |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Board 9 | 10×10, 2★ | Hard | Hard | 16 | 51, 12 | a | 35 | Intermediate | 0 | 0 | Sure part 13, Single cell 13, Forced star 6, N-block 2, Pressured forced star 1 |
+| Board 11 | 10×10, 1★ | Easy | Easy | 0 |  | a | 14 | Beginner | 0 | 0 | Single cell 10, Region in one line 3, Line in one region 1 |
+| Board 13 Banbake | 7×7, 1★ | Hard | Hard |  |  | b | 18 | Advanced | 5 | 0 | Single cell 7, Pressured exclusion 4, Sure part 3, Region in one line 1, Frame block 1, Leftover 1, Squeeze 1 |
+| Puzzle 47 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard | Hard | 11 |  | a | 31 | Intermediate | 0 | 0 | Single cell 16, Sure part 10, Forced star 4, N-block 1 |
+| Crumpet Blast (u/Remarkable-Fix4720) | 6×6, 1★ | Medium | Hard ≠ |  |  | b | 13 | Advanced | 2 | 0 | Single cell 6, Sure part 2, Pressured exclusion 2, Line in one region 1, Region in one line 1, Crossing count 1 |
+| alt-d-to-url's puzzle | 9×9, 2★ | Tricky | Tricky | 6 |  | a | 25 | Intermediate | 0 | 0 | Single cell 10, Forced star 8, Sure part 5, Region in one line 1, N-block 1 |
+| Puzzle 48 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard | Hard | 14 |  | a | 35 | Intermediate | 0 | 0 | Single cell 13, Sure part 12, Forced star 7, N-block 1, N-block 1, Region in one line 1 |
+| Cat 12 (u/alt-d-to-url) | 11×11, 2★ | Hard | Hard | 14 |  | a | 37 | Advanced | 0 | 0 | Single cell 15, Sure part 13, Forced star 6, Region in one line 2, Most and least (N-block) 1 |
+| Cat 8 (u/alt-d-to-url) | 9×9, 2★ | Tricky | Tricky | 7 |  | a | 27 | Beginner | 0 | 0 | Single cell 11, Forced star 7, Sure part 7, Line in one region 2 |
+| Start (u/FI_Stickie_Boi) | 10×10, 2★ | Expert | Expert |  |  | d |  |  |  | 0 |  |
 
 Site boards (read from Boaz's screenshots 2026-12-06, readings confirmed by Boaz) live only in `data/site_boards.json` and the levels test, not as sections below. **Start** (Expert) is level d: mode a stops after 2 steps, b after 3, c after 4 — to discuss with Boaz.
 
