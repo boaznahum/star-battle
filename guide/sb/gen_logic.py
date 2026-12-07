@@ -12,8 +12,8 @@ Levels (levels.py, fitted to the r/starbattle ratings 2026-12-07):
   tricky  mode a, A = 5-9
   hard    mode a, A >= 10 (Hard by test stars is not generated yet)
   a       any board mode a solves
-For medium / tricky / hard the climb uses the basic rules, and mode a is run each time they get further
-(see generate_logic).
+For medium the climb uses the basic rules, for tricky and hard the basic rules + sure part; mode a is run each
+time the climb gets further, and the board is kept when mode a solves it at the target level (generate_logic).
 
 Usage (from guide/sb):
   python3 gen_logic.py N K [--level easy|a] [--seed S] [--seconds T] [--name NAME]
@@ -24,7 +24,7 @@ colour (out/gen/<NAME>.json holds grid, k, level, seed, colours).
 import _sb
 import argparse, json, os, random, sys, time
 from collections import Counter
-from engine_k import Board, State, find_step, apply, random_solution, grow_regions, _connected
+from engine_k import Board, State, find_step, apply, random_solution, grow_regions, _connected, rule_surepiece
 from mode2 import run_mode
 from levels import advanced_steps, name_for, NAMES
 import solver_bt
@@ -36,13 +36,13 @@ COLORS = ["#f6a5c0", "#8fc7f0", "#b5e3a1", "#ffd77a", "#c9b3f2", "#ffb38a", "#9e
 
 def solve(grid, k, level):
     """Run the level's solver from the empty board -> (status, state, steps)."""
-    if level != 'easy':
+    if level not in ('easy', 'sure'):
         r = run_mode(grid, k, 'a', log=None)
         return r['status'], r['state'], r['steps']
     b = Board(grid, k); st = State(b); steps = []
     while len(st.placed) < b.n * k:
         if st.broken(): return 'wrong', st, steps
-        s = find_step(st, only=BASIC)
+        s = find_step(st, only=BASIC) or (rule_surepiece(st) if level == 'sure' else None)
         if s is None: return 'stuck', st, steps
         steps.append((st.copy(), s)); apply(st, s)
     return 'solved', st, steps
@@ -66,11 +66,11 @@ def _move(g, n, S, rng):
 def generate_logic(n, k, rng, level='easy', seconds=600, patience=800, log=None):
     """Board (list of strings) of the given level, or None after `seconds`. Returns (grid, steps).
     easy / a: climb with that level's solver until it finishes.
-    medium / tricky / hard: climb with the fast basic solver; each time it gets further than before (and past a
+    medium / tricky / hard: climb with the fast basic solver (tricky, hard: basic + sure part); each time it gets further than before (and past a
     tenth of the stars), test the board with mode a; return it when mode a solves it at the target level. Once
     mode a solves it at an easier level, start a new board (more climbing only makes it easier)."""
     t0 = time.time(); named = level not in ('easy', 'a')
-    climb = 'easy' if named else level
+    climb = {'medium': 'easy', 'tricky': 'sure', 'hard': 'sure'}.get(level, level)
     score = lambda st: 3 * len(st.placed) + (n * n - len(st.cand))
     order = [x.lower() for x in NAMES]
     while time.time() - t0 < seconds:
