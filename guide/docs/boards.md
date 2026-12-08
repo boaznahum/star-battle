@@ -21,6 +21,7 @@ Goal (Boaz, 2026-12-06): learn their level system. **Our named levels** (Boaz, 2
 | Start (u/FI_Stickie_Boi) | 10×10, 2★ | Expert | Expert |  |  | d |  |  |  | 0 |  |
 | Board 14 | 10×10, 2★ | Tricky | Tricky | 9 | 47, 11 | a | 30 | Beginner | 0 | 0 | Single cell 15, Sure part 9, Forced star 5, Line in one region 1 |
 | Daily 1* Dec 8 | 7×7, 1★ | Tricky | Tricky | 7 |  | a | 17 | Intermediate | 0 | 0 | Single cell 7, Sure part 5, Region in one line 3, N-block 2 |
+| Board 15 | 10×10, 2★ | Tricky | Hard ≠ | 16 |  | a | 39 | Beginner | 0 | 0 | Sure part 16, Single cell 15, Forced star 5, Region in one line 2, Line in one region 1 |
 
 Site boards (read from Boaz's screenshots 2026-12-06, readings confirmed by Boaz) live only in `data/site_boards.json` and the levels test, not as sections below. **Start** (Expert) is level d: mode a stops after 2 steps, b after 3, c after 4 — to discuss with Boaz.
 
@@ -211,6 +212,16 @@ GRID = ["ABBBBCCEEE","AABCCCCCEE","AABDCCDCEE","FAFDDDDCEE","FFFFFDDDEE",
         "FFFFGDDDDE","FFFGGHHDDE","FJFGHHHDIE","FJFFFFHHIE","FJJJJJIIIE"]
 ```
 Solution (stars per row, 1-based columns): 1: 1,4 · 2: 6,8 · 3: 1,3 · 4: 6,10 · 5: 3,8 · 6: 5,10 · 7: 2,7 · 8: 4,9 · 9: 2,7 · 10: 5,9.
+
+## Board 15 — 10×10, 2★ (saved 2026-12-08)
+**Level:** empty board **a**, A = 16 (all sure part; 39 steps: 16 sure part, 15 single, 5 forced, 2 region in one line, 1 line in one region), so our named level said **Hard**. In the levels test. **Site rating: Tricky** (told by Boaz, no screenshot of the site's copy) — the first board that breaks "A ≥ 10 = Hard": many sure parts alone stay Tricky. Candidate rule (fits all 9 rated mode-a boards): Hard = needs counting (N-block, most and least, …) **and** A ≥ 10; sure part alone, however many, = Tricky.
+Status: not in the guide. **Generated:** `gen_logic.py 10 2 --level hard --seed 31`. Posted as "Brain Sweat, No Coin Tosses". Mode d: one solution.
+**Files:** `guide/sb/data/board15.json` (`grid`, `k`, `source`, `colors`).
+```
+GRID = ["AAAACCCCDB","AEACCDDDDB","AEAACDDFDB","AEEECCDFBB","EEEEEEDFFF",
+        "GEEEEHFFFF","GGEEEHFFFF","GEEEHHFFJF","GEIIHJFFJF","IIIIHJJJJJ"]
+```
+Solution (stars per row, 1-based columns): 1: 2,10 · 2: 5,8 · 3: 3,10 · 4: 5,7 · 5: 3,9 · 6: 1,6 · 7: 4,8 · 8: 1,6 · 9: 4,9 · 10: 2,7.
 
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.

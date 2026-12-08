@@ -1249,6 +1249,128 @@
    "whatifs": 0,
    "whatif_depths": [],
    "max_whatif_depth": 0
+  },
+  {
+   "name": "Board 15",
+   "k": 2,
+   "grid": [
+    "AAAACCCCDB",
+    "AEACCDDDDB",
+    "AEAACDDFDB",
+    "AEEECCDFBB",
+    "EEEEEEDFFF",
+    "GEEEEHFFFF",
+    "GGEEEHFFFF",
+    "GEEEHHFFJF",
+    "GEIIHJFFJF",
+    "IIIIHJJJJJ"
+   ],
+   "rating": "Tricky",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "ours, gen_logic --level hard --seed 31; rating told by Boaz (no screenshot)",
+   "date": "2026-12-08",
+   "solution": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     6
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 39,
+    "seconds": 0.5
+   },
+   "steps": 39,
+   "rules": {
+    "surepiece": 16,
+    "single": 15,
+    "forced": 5,
+    "regioninline": 2,
+    "lineinregion": 1
+   },
+   "hardest": "Beginner",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
   }
  ]
 }
