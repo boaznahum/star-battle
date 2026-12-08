@@ -5,23 +5,23 @@
 Transcription: one letter per region, rows top to bottom. Cells are rXcY, 1-based, in the guide; the engine uses (r, c) 0-based. Check with `solver_bt.py` (mode d: `BT(grid, k).solve()`), then `mode2.py` (guide rules only). To add a board to Part 5, see `guide/docs/toolkit.md`, workflow B. Board files and positions live in `guide/sb/data/` and `guide/sb/puzzles/` (named per board below).
 
 ## Our level vs the r/starbattle puzzle maker's rating
-Goal (Boaz, 2026-12-06): learn their level system. **Our named levels** (Boaz, 2026-12-07, `sb/levels.py`): A = mode a steps beyond the basic rules (sure part + counting). Easy A = 0 · Medium A 1–4 · Tricky A 5–9 · Hard A ≥ 10 or test stars (mode b) · Expert what-if (mode c) or level d. Fits 9 of 10 rated boards (miss: Crumpet Blast). "Ours" column below; ≠ = differs from the site. Every board entered there (ours or theirs) is recorded with `sb/site_stats.py add ... --save` → `sb/data/site_boards.json`; `python3 site_stats.py table` prints this table. **The site takes only 1★ and 2★** (it refused 14×14 3★ Board 12, 2026-12-06). Board 10 (10×10 1★) was not rated.
+Goal (Boaz, 2026-12-06): learn their level system. **Our named levels** (Boaz, 2026-12-07, `sb/levels.py`): A = mode a steps beyond the basic rules (sure part + counting). Easy A = 0 · Medium A 1–4 · Tricky A 5–9 · Hard A ≥ 10 or test stars (mode b) · Expert what-if (mode c) or level d. "Ours" column below; ≠ = differs from the site. **Collecting, not concluding** (Boaz, 2026-12-08): Board 15 (A = 16, sure part only) was rated Tricky, so the A rule is under review. Sure part and counting steps (by tier: 1 simple, 2 pieces, 3 most and least, 4 forecasting) are shown raw; rows sorted by the site's rating. Every board entered there (ours or theirs) is recorded with `sb/site_stats.py add ... --save` → `sb/data/site_boards.json`; `python3 site_stats.py table` prints this table. **The site takes only 1★ and 2★** (it refused 14×14 3★ Board 12, 2026-12-06). Board 10 (10×10 1★) was not rated.
 
-| Board | Size, k | Site rating | Ours | A | Site steps, strategies | Mode | Steps | Hardest rule | Test-star steps | What-ifs (depths) | Rules |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Board 9 | 10×10, 2★ | Hard | Hard | 16 | 51, 12 | a | 36 | Intermediate | 0 | 0 | Sure part 14, Single cell 14, Forced star 6, N-block 2 |
-| Board 11 | 10×10, 1★ | Easy | Easy | 0 |  | a | 14 | Beginner | 0 | 0 | Single cell 10, Region in one line 3, Line in one region 1 |
-| Board 13 Banbake | 7×7, 1★ | Hard | Hard |  |  | b | 18 | Advanced | 5 | 0 | Single cell 7, Pressured exclusion 4, Sure part 3, Region in one line 1, Frame block 1, Leftover 1, Squeeze 1 |
-| Puzzle 47 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard | Hard | 11 |  | a | 31 | Intermediate | 0 | 0 | Single cell 16, Sure part 10, Forced star 4, N-block 1 |
-| Crumpet Blast (u/Remarkable-Fix4720) | 6×6, 1★ | Medium | Hard ≠ |  |  | b | 13 | Advanced | 2 | 0 | Single cell 6, Sure part 2, Pressured exclusion 2, Line in one region 1, Region in one line 1, Crossing count 1 |
-| alt-d-to-url's puzzle | 9×9, 2★ | Tricky | Tricky | 6 |  | a | 25 | Intermediate | 0 | 0 | Single cell 10, Forced star 8, Sure part 5, Region in one line 1, N-block 1 |
-| Puzzle 48 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard | Hard | 14 |  | a | 35 | Intermediate | 0 | 0 | Single cell 13, Sure part 12, Forced star 7, N-block 1, N-block 1, Region in one line 1 |
-| Cat 12 (u/alt-d-to-url) | 11×11, 2★ | Hard | Hard | 14 |  | a | 37 | Advanced | 0 | 0 | Single cell 15, Sure part 13, Forced star 6, Region in one line 2, Most and least (N-block) 1 |
-| Cat 8 (u/alt-d-to-url) | 9×9, 2★ | Tricky | Tricky | 7 |  | a | 27 | Beginner | 0 | 0 | Single cell 11, Forced star 7, Sure part 7, Line in one region 2 |
-| Start (u/FI_Stickie_Boi) | 10×10, 2★ | Expert | Expert |  |  | d |  |  |  | 0 |  |
-| Board 14 | 10×10, 2★ | Tricky | Tricky | 9 | 47, 11 | a | 30 | Beginner | 0 | 0 | Single cell 15, Sure part 9, Forced star 5, Line in one region 1 |
-| Daily 1* Dec 8 | 7×7, 1★ | Tricky | Tricky | 7 |  | a | 17 | Intermediate | 0 | 0 | Single cell 7, Sure part 5, Region in one line 3, N-block 2 |
-| Board 15 | 10×10, 2★ | Tricky | Hard ≠ | 16 |  | a | 39 | Beginner | 0 | 0 | Sure part 16, Single cell 15, Forced star 5, Region in one line 2, Line in one region 1 |
+| Board | Size, k | Site rating | Ours | A | Sure part | Counting t1/t2/t3/t4 | Site steps, strategies | Mode | Steps | Test-star steps | What-ifs (depths) | Rules |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Board 11 | 10×10, 1★ | Easy | Easy | 0 | 0 | 0/0/0/0 |  | a | 14 | 0 | 0 | Single cell 10, Region in one line 3, Line in one region 1 |
+| Crumpet Blast (u/Remarkable-Fix4720) | 6×6, 1★ | Medium | Hard ≠ |  | 2 | 0/0/1/0 |  | b | 13 | 2 | 0 | Single cell 6, Sure part 2, Pressured exclusion 2, Line in one region 1, Region in one line 1, Crossing count 1 |
+| alt-d-to-url's puzzle | 9×9, 2★ | Tricky | Tricky | 6 | 5 | 1/0/0/0 |  | a | 25 | 0 | 0 | Single cell 10, Forced star 8, Sure part 5, Region in one line 1, N-block 1 |
+| Cat 8 (u/alt-d-to-url) | 9×9, 2★ | Tricky | Tricky | 7 | 7 | 0/0/0/0 |  | a | 27 | 0 | 0 | Single cell 11, Forced star 7, Sure part 7, Line in one region 2 |
+| Daily 1* Dec 8 | 7×7, 1★ | Tricky | Tricky | 7 | 5 | 2/0/0/0 |  | a | 17 | 0 | 0 | Single cell 7, Sure part 5, Region in one line 3, N-block 2 |
+| Board 14 | 10×10, 2★ | Tricky | Tricky | 9 | 9 | 0/0/0/0 | 47, 11 | a | 30 | 0 | 0 | Single cell 15, Sure part 9, Forced star 5, Line in one region 1 |
+| Board 15 | 10×10, 2★ | Tricky | Hard ≠ | 16 | 16 | 0/0/0/0 |  | a | 39 | 0 | 0 | Sure part 16, Single cell 15, Forced star 5, Region in one line 2, Line in one region 1 |
+| Puzzle 47 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard | Hard | 11 | 10 | 1/0/0/0 |  | a | 31 | 0 | 0 | Single cell 16, Sure part 10, Forced star 4, N-block 1 |
+| Puzzle 48 (u/FI_Stickie_Boi) | 10×10, 2★ | Hard | Hard | 14 | 12 | 2/0/0/0 |  | a | 35 | 0 | 0 | Single cell 13, Sure part 12, Forced star 7, N-block 1, N-block 1, Region in one line 1 |
+| Cat 12 (u/alt-d-to-url) | 11×11, 2★ | Hard | Hard | 14 | 13 | 0/0/1/0 |  | a | 37 | 0 | 0 | Single cell 15, Sure part 13, Forced star 6, Region in one line 2, Most and least (N-block) 1 |
+| Board 9 | 10×10, 2★ | Hard | Hard | 16 | 14 | 2/0/0/0 | 51, 12 | a | 36 | 0 | 0 | Sure part 14, Single cell 14, Forced star 6, N-block 2 |
+| Board 13 Banbake | 7×7, 1★ | Hard | Hard |  | 3 | 1/0/1/0 |  | b | 18 | 5 | 0 | Single cell 7, Pressured exclusion 4, Sure part 3, Region in one line 1, Frame block 1, Leftover 1, Squeeze 1 |
+| Start (u/FI_Stickie_Boi) | 10×10, 2★ | Expert | Expert |  |  |  |  | d |  |  | 0 |  |
 
 Site boards (read from Boaz's screenshots 2026-12-06, readings confirmed by Boaz) live only in `data/site_boards.json` and the levels test, not as sections below. **Start** (Expert) is level d: mode a stops after 2 steps, b after 3, c after 4 — to discuss with Boaz.
 
@@ -214,7 +214,7 @@ GRID = ["ABBBBCCEEE","AABCCCCCEE","AABDCCDCEE","FAFDDDDCEE","FFFFFDDDEE",
 Solution (stars per row, 1-based columns): 1: 1,4 · 2: 6,8 · 3: 1,3 · 4: 6,10 · 5: 3,8 · 6: 5,10 · 7: 2,7 · 8: 4,9 · 9: 2,7 · 10: 5,9.
 
 ## Board 15 — 10×10, 2★ (saved 2026-12-08)
-**Level:** empty board **a**, A = 16 (all sure part; 39 steps: 16 sure part, 15 single, 5 forced, 2 region in one line, 1 line in one region), so our named level said **Hard**. In the levels test. **Site rating: Tricky** (told by Boaz, no screenshot of the site's copy) — the first board that breaks "A ≥ 10 = Hard": many sure parts alone stay Tricky. Candidate rule (fits all 9 rated mode-a boards): Hard = needs counting (N-block, most and least, …) **and** A ≥ 10; sure part alone, however many, = Tricky.
+**Level:** empty board **a**, A = 16 (all sure part; 39 steps: 16 sure part, 15 single, 5 forced, 2 region in one line, 1 line in one region), so our named level said **Hard**. In the levels test. **Site rating: Tricky** (told by Boaz, no screenshot of the site's copy) — the first board that breaks "A ≥ 10 = Hard": many sure parts alone stay Tricky. Hypothesis, **not concluded** (Boaz, 2026-12-08: keep collecting): Hard = needs counting **and** A ≥ 10; sure part alone, however many, = Tricky. It fits the 9 rated mode-a boards so far.
 Status: not in the guide. **Generated:** `gen_logic.py 10 2 --level hard --seed 31`. Posted as "Brain Sweat, No Coin Tosses". Mode d: one solution.
 **Files:** `guide/sb/data/board15.json` (`grid`, `k`, `source`, `colors`).
 ```

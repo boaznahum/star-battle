@@ -51,17 +51,29 @@ def load(save):
     return {'note': __doc__.split('\n')[0], 'boards': []}
 
 
+TIERS = {'nblock1': 1, 'nblock2': 1, 'lineblock': 1, 'leftover': 1, 'forcedpressure': 1, 'shapeblock': 2,
+         'roomcount': 3, 'frame': 3, 'crosscount': 3, 'forcedpressure+': 4, 'revleft': 4}   # mode2.COUNTING_TIERS
+SITE_ORDER = ['Easy', 'Medium', 'Tricky', 'Hard', 'Expert']
+
+
 def table(d):
-    rows = ["| Board | Size, k | Site rating | Ours | A | Site steps, strategies | Mode | Steps | Hardest rule | Test-star steps | What-ifs (depths) | Rules |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    for b in d['boards']:
-        n = len(b['grid']); ss = b.get('site_steps'); sg = b.get('site_strategies')
-        rules = ', '.join(f"{RULE.get(t, t).split(',')[0]} {c}" for t, c in b.get('rules', {}).items())
+    """Rows sorted by the site's rating, then A. Sure part and counting steps (by tier 1-4) are shown raw:
+    Boaz, 2026-12-08: collect, don't conclude yet."""
+    rows = ["| Board | Size, k | Site rating | Ours | A | Sure part | Counting t1/t2/t3/t4 | Site steps, strategies | Mode | Steps | Test-star steps | What-ifs (depths) | Rules |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    def key(b):
+        r = b.get('rating'); A = sum(v for t, v in b.get('rules', {}).items() if t not in BASIC)
+        return (SITE_ORDER.index(r) if r in SITE_ORDER else 9, b['level'], A)
+    for b in sorted(d['boards'], key=key):
+        n = len(b['grid']); ss = b.get('site_steps'); sg = b.get('site_strategies'); R = b.get('rules', {})
+        rules = ', '.join(f"{RULE.get(t, t).split(',')[0]} {c}" for t, c in R.items())
         wi = f"{b.get('whatifs', 0)} ({', '.join(map(str, b.get('whatif_depths', [])))})" if b.get('whatifs') else '0'
-        A = sum(v for t, v in b.get('rules', {}).items() if t not in BASIC) if b['level'] == 'a' else None
+        A = sum(v for t, v in R.items() if t not in BASIC) if b['level'] == 'a' else None
         ours = name_for(b['level'], A)
-        rows.append(f"| {b['name']} | {n}×{n}, {b['k']}★ | {b.get('rating') or '?'} | {ours}{'' if ours == b.get('rating') else ' ≠'} | {'' if A is None else A} | {f'{ss}, {sg}' if ss else ''} | "
-                    f"{b['level']} | {b.get('steps', '')} | {b.get('hardest', '')} | {b.get('test_star_steps', '')} | {wi} | {rules} |")
+        tiers = '/'.join(str(sum(v for t, v in R.items() if TIERS.get(t) == x)) for x in (1, 2, 3, 4)) if R else ''
+        rows.append(f"| {b['name']} | {n}×{n}, {b['k']}★ | {b.get('rating') or '?'} | {ours}{'' if ours == b.get('rating') else ' ≠'} | {'' if A is None else A} | "
+                    f"{R.get('surepiece', 0) if R else ''} | {tiers} | {f'{ss}, {sg}' if ss else ''} | "
+                    f"{b['level']} | {b.get('steps', '')} | {b.get('test_star_steps', '')} | {wi} | {rules} |")
     return "\n".join(rows)
 
 
