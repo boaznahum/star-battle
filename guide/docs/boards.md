@@ -20,6 +20,7 @@ Goal (Boaz, 2026-12-06): learn their level system. **Our named levels** (Boaz, 2
 | Cat 8 (u/alt-d-to-url) | 9×9, 2★ | Tricky | Tricky | 7 |  | a | 27 | Beginner | 0 | 0 | Single cell 11, Forced star 7, Sure part 7, Line in one region 2 |
 | Start (u/FI_Stickie_Boi) | 10×10, 2★ | Expert | Expert |  |  | d |  |  |  | 0 |  |
 | Board 14 | 10×10, 2★ | Tricky | Tricky | 9 | 47, 11 | a | 30 | Beginner | 0 | 0 | Single cell 15, Sure part 9, Forced star 5, Line in one region 1 |
+| Daily 1* Dec 8 | 7×7, 1★ | Tricky | Tricky | 7 |  | a | 17 | Intermediate | 0 | 0 | Single cell 7, Sure part 5, Region in one line 3, N-block 2 |
 
 Site boards (read from Boaz's screenshots 2026-12-06, readings confirmed by Boaz) live only in `data/site_boards.json` and the levels test, not as sections below. **Start** (Expert) is level d: mode a stops after 2 steps, b after 3, c after 4 — to discuss with Boaz.
 

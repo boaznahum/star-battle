@@ -1183,6 +1183,72 @@
    "whatifs": 0,
    "whatif_depths": [],
    "max_whatif_depth": 0
+  },
+  {
+   "name": "Daily 1* Dec 8",
+   "k": 1,
+   "grid": [
+    "AAABCCC",
+    "ADBBCCC",
+    "EDDCCCC",
+    "EEFCCCC",
+    "EEFFFGG",
+    "EEFGGGG",
+    "EFFFGGG"
+   ],
+   "rating": "Tricky",
+   "site_steps": null,
+   "site_strategies": null,
+   "source": "r/starbattle Daily 1-star 2026-12-08 (screenshot)",
+   "date": "2026-12-08",
+   "solution": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "level": "a",
+   "mode_a": {
+    "status": "solved",
+    "steps": 17,
+    "seconds": 0.0
+   },
+   "steps": 17,
+   "rules": {
+    "single": 7,
+    "surepiece": 5,
+    "regioninline": 3,
+    "nblock2": 2
+   },
+   "hardest": "Intermediate",
+   "test_star_steps": 0,
+   "whatifs": 0,
+   "whatif_depths": [],
+   "max_whatif_depth": 0
   }
  ]
 }
