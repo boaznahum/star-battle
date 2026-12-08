@@ -1,0 +1,28 @@
+{
+ "grid": [
+  "ABBBBCCEEE",
+  "AABCCCCCEE",
+  "AABDCCDCEE",
+  "FAFDDDDCEE",
+  "FFFFFDDDEE",
+  "FFFFGDDDDE",
+  "FFFGGHHDDE",
+  "FJFGHHHDIE",
+  "FJFFFFHHIE",
+  "FJJJJJIIIE"
+ ],
+ "k": 2,
+ "source": "gen_logic.py 10 2 --level tricky --seed 7",
+ "colors": {
+  "A": "#f6a5c0",
+  "B": "#8fc7f0",
+  "C": "#b5e3a1",
+  "D": "#ffd77a",
+  "E": "#c9b3f2",
+  "F": "#ffb38a",
+  "G": "#9ee0d6",
+  "H": "#e6e6e6",
+  "I": "#f2a3a3",
+  "J": "#a8b8e8"
+ }
+}
