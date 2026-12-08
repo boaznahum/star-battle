@@ -66,13 +66,14 @@ When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026
 
 ## Boards you generate for me (2026-12-06)
 
-**Goal: learn the r/starbattle puzzle maker's level system** (Easy, Hard, …) and map it onto ours, so we can generate boards for each of its levels. Every generated board records its rating there and its step and rule counts here; keep the comparison table in `guide/docs/boards.md` up to date. "Easy" for now = mode a with only the basic rules (single, forced, region in one line, line in one region).
+**Goal: learn the r/starbattle puzzle maker's level system** (Easy, Medium, Tricky, Hard, Expert) and map it onto ours, so we can generate boards for each of its levels. Every board rated there gets its rating recorded next to our stats; keep the comparison table in `guide/docs/boards.md` up to date. Our named levels are in `guide/sb/levels.py` (A = steps beyond the basic rules: Easy 0, Medium 1–4, Tricky 5–9, Hard 10+ or test stars, Expert what-if or beyond). The site takes only 1★ and 2★.
 
-When I ask for a new board ("another 1★ pure logic"), this is the flow:
-1. Generate it with `guide/sb/gen_logic.py` at the size and star count I name, at the level I ask for (easy = basic rules only; pure logic = level a). If the level's solver finishes from the empty board, the board has exactly one solution (the script checks it once more with mode d).
-2. Send me the **unsolved** picture (with row and column numbers), the region grid as text and a **funny, nice name** for posting (at most 30 characters, count them; it should say no guessing, only logic, and fit the board's level). I enter it in the r/starbattle puzzle maker and tell you its rating.
-3. Record it with `guide/sb/site_stats.py add ... --save` (our level, rules, hardest rule level, test stars, what-ifs and depths, next to the site's rating) and refresh the table in `boards.md`. **Boards from the site that I send** (screenshots): same, read the board first and check it with me. The site takes only 1★ and 2★.
-4. Add it to `guide/docs/boards.md` (with the site's rating next to our level) and to the levels test, with its data in `guide/sb/data/`. Commit and push.
+When I ask for a new board ("generate 2 stars hard"), this is the flow (updated 2026-12-08):
+1. **Generate** it with `guide/sb/gen_logic.py N K --level easy|medium|tricky|hard` at the size, star count and level I ask for (no size given: 10×10). If two seeds can run at once, run them. Solving from the empty board proves one solution; the script checks it once more with mode d.
+2. **Show me the board as a picture in the chat, always** (send the PNG so it opens in the side panel, not only a file path): unsolved, large (`cs=110`), every region its own colour, row and column numbers, the board number in the title. Look at it yourself first (regions all different colours, borders right).
+3. With the picture: our level and A, the rules used, the region grid as text, and a **funny, nice name** for posting (at most 30 characters, count them; it should say no guessing, only logic, and fit the level). I enter it in the r/starbattle puzzle maker and send you a screenshot with its rating.
+4. **Check the site's copy** against ours from my screenshot (read it, compare cell by cell), then **record** it: `guide/sb/site_stats.py add ... --save` (with the site's steps and strategies when shown), refresh the table in `boards.md`, add a board section to `boards.md`, its data to `guide/sb/data/boardN.json` and the board to the levels test. Commit and push.
+5. **Boards from the site that I send** (screenshots): read the board, show me your reading as a picture, and record it the same way once it matches.
 
 ## The levels test
 
