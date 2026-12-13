@@ -1,0 +1,44 @@
+{
+ "name": "Take the (actual) L",
+ "source": "https://www.reddit.com/r/starbattle/s/EPBWnsCDne",
+ "grid": [
+  "ABBBBBBBBBB",
+  "ABBCBBBBBBB",
+  "AADCBFEBBBB",
+  "DDDCCFEBBGB",
+  "DDDFFFEEFGB",
+  "DDDDDFFFFGG",
+  "HDDDDFFFFFK",
+  "HDDIDDFKKKK",
+  "HHDIDDJKKKK",
+  "DDDIIDJKKKK",
+  "DDDDDDJJKKK"
+ ],
+ "k": 2,
+ "marks": [
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________"
+ ],
+ "colors": {
+  "A": "#f9d2cd",
+  "B": "#ddedd3",
+  "C": "#c9ece6",
+  "D": "#d1e3f7",
+  "E": "#f1daec",
+  "F": "#e0d7f2",
+  "G": "#f3decb",
+  "H": "#f4d3cc",
+  "I": "#caede7",
+  "J": "#f2d9ec",
+  "K": "#dbeece"
+ }
+}
