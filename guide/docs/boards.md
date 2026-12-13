@@ -150,5 +150,20 @@ GRID = ["AAABCCCCCC","AAABCCCCCC","AAABCCCCCD","ABBBEFCCDD","EEEEEFCCDG",
 ```
 Solution (stars per row, 1-based columns): 1: 4,10 · 2: 2,8 · 3: 4,10 · 4: 1,6 · 5: 3,9 · 6: 5,7 · 7: 2,9 · 8: 5,7 · 9: 1,3 · 10: 6,8.
 
+## Board 9 "Take the (actual) L" — 11×11, 2★ (saved 2026-12-13)
+**Source:** a Reddit post on r/starbattle, https://www.reddit.com/r/starbattle/s/EPBWnsCDne (not Boaz's own game; credited in the guide next to Puzzle 4 and in Credits and sources). The app rates it 2★ Medium.
+**Level:** empty board **a** (27 steps: 10 forced, 12 single, 2 region-in-one-line, 1 line-in-region, 2 sure part). In the levels test.
+Status: **in the guide as Part 5 Puzzle 4** (2026-12-13, doc rev 1177–1179, Beginner: Ls and the sure part; built with `puzzles/p9s.py`, Figures P4.1–P4.6, blobs 2628e8c9-d44a, 5d3546e5-ff60, 4b5308de-e474, 5179337c-b3dd, 35609503-6a85, 97d317d7-12fd). Mode d: one solution (0.01 s). Boaz's screenshot had 1 star and many X's; he asked to ignore them, so his position is not saved.
+Seven regions are 4-cell Ls (A, C, E, G, H, I, J). The engine places top salmon's star r1c1 only at step 18: `engine_k.tilings` skips overlapping boxes, and this corner L's tiling [r1c1] + [r2c1, r3c1-2] needs boxes r1-2c1-2 and r2-3c1-2, which overlap (the open item in `status.md`). The guide's step 18 says the star could be placed at the start.
+Colors repeat (two salmon, two teal, two pink, two green regions); only the thick borders tell them apart. Transcribed by eye and checked with `read_screenshot.py` (N=11, box x 48-1242, y 125-1320, dark < 330, border threshold 5): same 11 regions.
+**Files:** `guide/sb/data/board9.json` (`grid`, `k`, `colors` sampled from the screenshot, already light, used as they are; `source`).
+Regions: A top salmon (r1-3c1, r3c2), B top green (big), C top teal (r2-4c4, r4c5), D blue (big, left and bottom), E top pink (r3-5c7, r5c8), F lavender (middle), G peach (r4-6c10, r6c11), H bottom salmon (r7-9c1, r9c2), I bottom teal (r8-10c4, r10c5), J bottom pink (r9-11c7, r11c8), K bottom-right green.
+Colors: A #f9d2cd, B #ddedd3, C #c9ece6, D #d1e3f7, E #f1daec, F #e0d7f2, G #f3decb, H #f4d3cc, I #caede7, J #f2d9ec, K #dbeece.
+```
+GRID = ["ABBBBBBBBBB","ABBCBBBBBBB","AADCBFEBBBB","DDDCCFEBBGB","DDDFFFEEFGB","DDDDDFFFFGG",
+        "HDDDDFFFFFK","HDDIDDFKKKK","HHDIDDJKKKK","DDDIIDJKKKK","DDDDDDJJKKK"]
+```
+Solution (stars per row, 1-based columns): 1: 1,6 · 2: 4,9 · 3: 2,7 · 4: 5,10 · 5: 3,8 · 6: 6,11 · 7: 1,9 · 8: 4,11 · 9: 2,7 · 10: 5,10 · 11: 3,8.
+
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.

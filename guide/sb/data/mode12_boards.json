@@ -2538,6 +2538,114 @@
      7
     ]
    ]
+  },
+  {
+   "name": "Board 9 \"Take the (actual) L\" (11x11, 2*), empty board",
+   "k": 2,
+   "grid": [
+    "ABBBBBBBBBB",
+    "ABBCBBBBBBB",
+    "AADCBFEBBBB",
+    "DDDCCFEBBGB",
+    "DDDFFFEEFGB",
+    "DDDDDFFFFGG",
+    "HDDDDFFFFFK",
+    "HDDIDDFKKKK",
+    "HHDIDDJKKKK",
+    "DDDIIDJKKKK",
+    "DDDDDDJJKKK"
+   ],
+   "level": "a",
+   "solution": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     7
+    ]
+   ]
   }
  ]
 }
