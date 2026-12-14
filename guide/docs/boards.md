@@ -151,7 +151,7 @@ GRID = ["AAABCCCCCC","AAABCCCCCC","AAABCCCCCD","ABBBEFCCDD","EEEEEFCCDG",
 Solution (stars per row, 1-based columns): 1: 4,10 · 2: 2,8 · 3: 4,10 · 4: 1,6 · 5: 3,9 · 6: 5,7 · 7: 2,9 · 8: 5,7 · 9: 1,3 · 10: 6,8.
 
 ## Board 9 — 15×15, 3★ (saved 2026-12-14)
-Read from Boaz's screenshot by border widths (Boaz shades some cells in his own colors, so cell colors are not region colors). Mode d: has a solution (SAT check; uniqueness checked too: one solution).
+Read from Boaz's screenshot by border widths (Boaz shades some cells in his own colors, so cell colors are not region colors). Mode d: has a solution (SAT check).
 Boaz's position (7 stars, 51 X's): **2 wrong stars r9c14, r10c8; 5 wrong X's r6c6, r9c8, r10c14, r11c8, r13c7**. Correct stars: r8c1, r8c3, r8c6, r9c10, r9c12. Next step given: brown (bottom-right tan) region, a star on r12c13 leaves only r11-12c15 (room for one), so r12c13 gets an X.
 **Files:** `guide/sb/data/board9.json` (`grid`, `k`, `marks`: `*` star, `.` X, `_` open).
 ```
