@@ -1,0 +1,37 @@
+{
+ "grid": [
+  "AAAAAABCCDDDDDD",
+  "EEEAABBCCDDDDDF",
+  "EEEBBBCCCCDDCDF",
+  "EEEEBBCCCCDCCFF",
+  "EBBBBGGCHCCCFFF",
+  "EBGBGGHCHHFFFII",
+  "GGGGGHHHHFFFIII",
+  "GGGJJHKKKFFFIII",
+  "JJJJJJKKKFFIIIL",
+  "JJMMJJJKKLLLIIL",
+  "JMMMMJJKKKLLLLL",
+  "JMMMMMKKKKLLLLL",
+  "JMMMMNNNOOOLOLO",
+  "JJMMMNNNNNOOOOO",
+  "JJJJNNNNNOOOOOO"
+ ],
+ "k": 3,
+ "marks": [
+  "_______________",
+  "...__._________",
+  "___.___________",
+  "_______________",
+  "_._____________",
+  "_.___._._______",
+  ".......________",
+  "*.*..*.........",
+  ".........*.*.*.",
+  "______.*.......",
+  "______..._.____",
+  "__________.____",
+  "______.._______",
+  "_______________",
+  "_______________"
+ ]
+}

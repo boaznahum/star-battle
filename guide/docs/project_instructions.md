@@ -51,12 +51,12 @@ An n×n grid is split into n regions. Place **k stars** in every row, every colu
 
 ## Boards I send
 
-**When I ask you to check ("check", "check state"; 2026-11-28): only check my marks, nothing else.** Read the board, run mode d on my position: if it has a solution, my marks are valid; if not, solve the empty board with mode d and compare it with every star and X I placed, and list my wrong stars and X's, and draw my position with the wrong stars and X's in red (render_k.draw: new_cats, new_xs). Then ask me whether to assume my position was reached with mode a and compare it with mode a run from the empty board (marks only I have, marks only the solver has, with a picture). Then stop: no modes a–c, no next step, no levels test, unless I ask. (Still save a new board, as in step 2 below.)
+**When I ask you to check ("check", "check state"; 2026-11-28): only check my marks, nothing else.** Read the board, run mode d on my position (existence of a solution is enough, no uniqueness check unless I ask, 2026-12-14): if it has a solution, my marks are valid; if not, solve the empty board with mode d and compare it with every star and X I placed, and list my wrong stars and X's, and draw my position with the wrong stars and X's in red (render_k.draw: new_cats, new_xs). Then ask me whether to assume my position was reached with mode a and compare it with mode a run from the empty board (marks only I have, marks only the solver has, with a picture). Then stop: no modes a–c, no next step, no levels test, unless I ask. (Still save a new board, as in step 2 below.)
 
 When I paste a board, run workflow A from `guide/docs/toolkit.md` (my flow, 2026-11-27):
 1. **Read it** with `read_screenshot.py`, and check it cell by cell against your own reading. Ask when a color is unclear.
 2. **Save it:** `guide/sb/data/board<N>.json` and an entry in `guide/docs/boards.md`. Commit and push.
-3. **Mode d from the empty board:** exactly one solution?
+3. **Mode d from the empty board:** does it have a solution? That is enough; check for exactly one solution only when I ask (2026-12-14). Remind me that I can ask for it.
 4. **Mode d on my position:** list my wrong stars and X's, or say there are none.
 5. **Modes a, b, c from my position**, in that order; the first that solves gives the board's level (d = only brute force). Show me the step list, one picture per step, and a picture of where it stops or of the solved board.
 6. **Answer** only the next step, with its rule and chapter, unless I ask for more.
