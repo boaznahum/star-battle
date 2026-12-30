@@ -223,5 +223,107 @@ GRID = ["AAAACCCCDB","AEACCDDDDB","AEAACDDFDB","AEEECCDFBB","EEEEEEDFFF",
 ```
 Solution (stars per row, 1-based columns): 1: 2,10 · 2: 5,8 · 3: 3,10 · 4: 5,7 · 5: 3,9 · 6: 1,6 · 7: 4,8 · 8: 1,6 · 9: 4,9 · 10: 2,7.
 
+## Generated boards, not rated yet (saved 2026-12-30, from the 2026-12-06..08 session)
+Made while building `gen_logic.py`; kept because the generator code has changed since, so the same seed may not give them again. Each file in `guide/sb/data/` holds `grid`, `k`, `source`, our `level` / `named_level` / `A` (`levels.py`, rule order of 2026-12-07), the `solution` (0-based) and `colors`. Mode d: one solution each. Named by date, not number.
+
+### board_2026-12-06_10x10_1star — 10×10, 1★
+**Ours:** Medium (mode a, A = 1). Source: engine_k.generate(10, 1, random.Random(100)), first board mode a solves (scratch script); called Board 10 in the chat; sent to Boaz, never rated.
+**File:** `guide/sb/data/board_2026-12-06_10x10_1star.json`.
+```
+GRID = [
+  "AAACCCCBBG",
+  "ADAACCBBBG",
+  "ADDDCCCEEG",
+  "DDHDDCCEGG",
+  "DDHHCCEEEG",
+  "IDHHHFFGGG",
+  "IIIHHHGGJJ",
+  "IIHHJHHJJJ",
+  "IJJJJJJJJJ",
+  "JJJJJJJJJJ",
+]
+```
+Solution (stars per row, 1-based columns): 1: 3 · 2: 7 · 3: 5 · 4: 2 · 5: 9 · 6: 6 · 7: 8 · 8: 4 · 9: 1 · 10: 10.
+
+### board_2026-12-06_14x14_3star — 14×14, 3★
+**Ours:** Easy (mode a, A = 0). Source: hill-climb scratch script (later gen_logic.py), seed 1, easy; called Board 12 in the chat; the site refused it (3-star).
+**File:** `guide/sb/data/board_2026-12-06_14x14_3star.json`.
+```
+GRID = [
+  "AAAAAAADDDBBBB",
+  "CAAAADAADBBEBB",
+  "CAAAADDDDDBEEB",
+  "CAFAFFDGDDDGEE",
+  "CFFFFGGGDGDGGE",
+  "CFFFGGGGGGGGEE",
+  "FFFGGGGGGHGEEI",
+  "JFJGJGGGHHHEEI",
+  "JFJGJGHHHHLIII",
+  "JJJJJGKKHHLLLN",
+  "JMKKKKKHHHLLNN",
+  "MMMMKNKKHHHLNN",
+  "MNNNKNHHHHLLLN",
+  "MMNNNNNNNNNNNN",
+]
+```
+Solution (stars per row, 1-based columns): 1: 5,11,13 · 2: 1,7,9 · 3: 5,11,13 · 4: 1,3,7 · 5: 5,9,14 · 6: 1,3,7 · 7: 10,12,14 · 8: 3,6,8 · 9: 10,12,14 · 10: 2,4,8 · 11: 6,10,12 · 12: 2,4,8 · 13: 6,11,13 · 14: 2,4,9.
+
+### board_2026-12-07_10x10_2star_medium — 10×10, 2★
+**Ours:** Medium (mode a, A = 1). Source: gen_logic.py 10 2 --level medium --seed 5 (2026-12-07 code); proposed to Boaz as the Medium test, not posted.
+**File:** `guide/sb/data/board_2026-12-07_10x10_2star_medium.json`.
+```
+GRID = [
+  "CCCCAFFBBB",
+  "CCCCAFFBBD",
+  "FFCAAFBBBD",
+  "EFCFFFFBDD",
+  "EFFFFFBBBB",
+  "EEEJFFFFBG",
+  "EJJJJFFGGG",
+  "HJHHJFFFFG",
+  "HHHJJFIIIG",
+  "JJJJJJJIGG",
+]
+```
+Solution (stars per row, 1-based columns): 1: 5,8 · 2: 2,10 · 3: 5,7 · 4: 3,9 · 5: 1,6 · 6: 3,10 · 7: 6,8 · 8: 1,4 · 9: 7,9 · 10: 2,4.
+
+### board_2026-12-07_10x10_2star_hard — 10×10, 2★
+**Ours:** Hard (mode a, A = 16). Source: gen_logic.py 10 2 --level hard --seed 5 (2026-12-07 code); not posted.
+**File:** `guide/sb/data/board_2026-12-07_10x10_2star_hard.json`.
+```
+GRID = [
+  "AAAAAADDDD",
+  "BBAAAAADCC",
+  "BBAEDDDDDC",
+  "JBAEDEEEEC",
+  "JEEEEEEEGC",
+  "JFFFHEIEGC",
+  "JFFFHEIIGG",
+  "JJFHHEJIGG",
+  "JJJHHJJIIG",
+  "JJJJJJIIII",
+]
+```
+Solution (stars per row, 1-based columns): 1: 4,6 · 2: 1,10 · 3: 6,8 · 4: 2,10 · 5: 4,7 · 6: 2,9 · 7: 5,7 · 8: 3,9 · 9: 1,5 · 10: 3,8.
+
+### board_2026-12-08_10x10_2star_tricky — 10×10, 2★
+**Ours:** Tricky (mode a, A = 9). Source: gen_logic.py 10 2 --level tricky --seed 21 (2026-12-08 code); not posted.
+**File:** `guide/sb/data/board_2026-12-08_10x10_2star_tricky.json`.
+```
+GRID = [
+  "EAAABBBBBB",
+  "EEEEBBBBCC",
+  "EEEDDDDBCC",
+  "EEEFDFBBBC",
+  "GGEFFFFFCC",
+  "GGGFFFFHCC",
+  "GGGGIIFHHH",
+  "JJGJIIIIHH",
+  "JGGJJIJJHJ",
+  "JJJJJJJJJJ",
+]
+```
+Solution (stars per row, 1-based columns): 1: 2,4 · 2: 8,10 · 3: 4,6 · 4: 1,8 · 5: 3,10 · 6: 5,7 · 7: 2,9 · 8: 5,7 · 9: 3,9 · 10: 1,6.
+
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.

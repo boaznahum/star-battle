@@ -1,0 +1,209 @@
+{
+ "grid": [
+  "AAAAAAADDDBBBB",
+  "CAAAADAADBBEBB",
+  "CAAAADDDDDBEEB",
+  "CAFAFFDGDDDGEE",
+  "CFFFFGGGDGDGGE",
+  "CFFFGGGGGGGGEE",
+  "FFFGGGGGGHGEEI",
+  "JFJGJGGGHHHEEI",
+  "JFJGJGHHHHLIII",
+  "JJJJJGKKHHLLLN",
+  "JMKKKKKHHHLLNN",
+  "MMMMKNKKHHHLNN",
+  "MNNNKNHHHHLLLN",
+  "MMNNNNNNNNNNNN"
+ ],
+ "k": 3,
+ "source": "hill-climb scratch script (later gen_logic.py), seed 1, easy; called Board 12 in the chat; the site refused it (3-star)",
+ "level": "a",
+ "named_level": "Easy",
+ "A": 0,
+ "solution": [
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   10
+  ],
+  [
+   0,
+   12
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   6
+  ],
+  [
+   1,
+   8
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   2,
+   10
+  ],
+  [
+   2,
+   12
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   13
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   6,
+   13
+  ],
+  [
+   7,
+   2
+  ],
+  [
+   7,
+   5
+  ],
+  [
+   7,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   8,
+   13
+  ],
+  [
+   9,
+   1
+  ],
+  [
+   9,
+   3
+  ],
+  [
+   9,
+   7
+  ],
+  [
+   10,
+   5
+  ],
+  [
+   10,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   11,
+   1
+  ],
+  [
+   11,
+   3
+  ],
+  [
+   11,
+   7
+  ],
+  [
+   12,
+   5
+  ],
+  [
+   12,
+   10
+  ],
+  [
+   12,
+   12
+  ],
+  [
+   13,
+   1
+  ],
+  [
+   13,
+   3
+  ],
+  [
+   13,
+   8
+  ]
+ ],
+ "colors": {
+  "A": "#f6a5c0",
+  "B": "#8fc7f0",
+  "C": "#b5e3a1",
+  "D": "#ffd77a",
+  "E": "#c9b3f2",
+  "F": "#ffb38a",
+  "G": "#9ee0d6",
+  "H": "#e6e6e6",
+  "I": "#f2a3a3",
+  "J": "#a8b8e8",
+  "K": "#dbe89a",
+  "L": "#e0b48c",
+  "M": "#d9a0d9",
+  "N": "#7fd1b0"
+ }
+}

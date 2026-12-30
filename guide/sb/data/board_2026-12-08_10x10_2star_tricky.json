@@ -1,0 +1,113 @@
+{
+ "grid": [
+  "EAAABBBBBB",
+  "EEEEBBBBCC",
+  "EEEDDDDBCC",
+  "EEEFDFBBBC",
+  "GGEFFFFFCC",
+  "GGGFFFFHCC",
+  "GGGGIIFHHH",
+  "JJGJIIIIHH",
+  "JGGJJIJJHJ",
+  "JJJJJJJJJJ"
+ ],
+ "k": 2,
+ "source": "gen_logic.py 10 2 --level tricky --seed 21 (2026-12-08 code); not posted",
+ "level": "a",
+ "named_level": "Tricky",
+ "A": 9,
+ "solution": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   1,
+   7
+  ],
+  [
+   1,
+   9
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   7,
+   6
+  ],
+  [
+   8,
+   2
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   9,
+   0
+  ],
+  [
+   9,
+   5
+  ]
+ ],
+ "colors": {
+  "A": "#f6a5c0",
+  "B": "#8fc7f0",
+  "C": "#b5e3a1",
+  "D": "#ffd77a",
+  "E": "#c9b3f2",
+  "F": "#ffb38a",
+  "G": "#9ee0d6",
+  "H": "#e6e6e6",
+  "I": "#f2a3a3",
+  "J": "#a8b8e8"
+ }
+}
