@@ -150,5 +150,41 @@ GRID = ["AAABCCCCCC","AAABCCCCCC","AAABCCCCCD","ABBBEFCCDD","EEEEEFCCDG",
 ```
 Solution (stars per row, 1-based columns): 1: 4,10 · 2: 2,8 · 3: 4,10 · 4: 1,6 · 5: 3,9 · 6: 5,7 · 7: 2,9 · 8: 5,7 · 9: 1,3 · 10: 6,8.
 
+## Board 2026-12-06 — 10×10, 2★ (saved 2026-12-30, from a chat of 2026-12-06)
+**Level:** empty board **c** (43 steps; a stuck after 23, b stuck after 27). Not in the levels test yet.
+Boaz's position (4 stars r3c9, r7c6, r8c4, r10c1; 42 X's): all right, one solution. Next steps from it, mode a: N-block on columns 8–10 (regions B, C, H) → X r5c6-7; N-block on columns 1–4 → X r10c3-4; single cell → star r10c5.
+Transcribed from the screenshot (thick-border flood fill). The light cells in the screenshot (r7c6, r8c1-2, r8c6, r9c6-7) are a highlight, not a region: the borders put them in G, I and J.
+**Files:** `guide/sb/data/board_2026-12-06.json` (`grid`, `k`, `marks`: `*` star, `.` X, `_` open; `colors` sampled).
+Regions: A green (top left), B purple (top), C blue (right), D tan, E pink (big, left), F rose (r3c7-9, r4c7), G grey (r7c5-6, r8c4-6), H teal (bottom right), I slate (r8c1-3, r9c1-2, r10c1), J sage (bottom).
+```
+GRID = ["AAAABBBBBC","ADDABBBBBC","AEDABBFFFC","EEDDDBFCCC","EEEEDCCCCC",
+        "EEEEEEECCC","EEEEGGHHCH","IIIGGGHHHH","IIJJJJJHHH","IJJJJJHHHH"]
+```
+Solution (stars per row, 1-based columns): 1: 3,8 · 2: 1,6 · 3: 3,9 · 4: 5,7 · 5: 2,10 · 6: 4,8 · 7: 6,10 · 8: 2,4 · 9: 7,9 · 10: 1,5.
+
+## Board 2026-12-09 "Key" — 10×10, 2★ Expert (saved 2026-12-30, from a chat of 2026-12-09)
+**Level:** empty board **d**: no logic mode finishes it (a stuck after 9 steps, b after 12, c after 16). Not in the levels test. **A test case for a stronger what-if.**
+Boaz's position (no stars, 13 X's): all right, one solution. From it: mode a gives 2 steps (sure part, column 1: X r4c2, X r1c2), mode b adds shapes (X r7c8, salmon H) and leftover as a group (X r9c3, columns 2–4 / region D, picture made in chat), mode c adds 4 what-ifs (X r5c6, r5c7, r3c6 via r3c8 → r5c9; X r7c7 via r6c9 → r8c9). Then stuck with 0 stars, even with what-if up to 8 steps.
+Finding: a test star followed by **counting** rules (not only single/forced) gets further: a star on r1c7 → N-block on columns 7–10 (X r8c7, r9c7-8) → star r10c6 → broken; a star on r10c5 → N-block on columns 7–10 → forced star r9c2 → broken. Ch 13's what-if allows only single and forced steps after the test star, so these are beyond the book.
+**Files:** `guide/sb/data/board_2026-12-09.json`.
+Regions: A pink (r1-4c1), B green (top), C teal (top right), D blue (big, left), E white (T shape, middle), F purple, G orange, H salmon (r6c7-9, r7-8c8-9), I green (bottom), J blue (bottom right).
+```
+GRID = ["ABBBBBBBCC","ADDEEEBCCC","ADDDEBBFCC","ADDDEBFFFC","DDDDEBBFFC",
+        "DDGDEEHHHC","DGGDEGIHHJ","DGGGGGIHHJ","DDGGIIIIJJ","IIIIIJJJJJ"]
+```
+Solution: 1: 3,6 · 2: 1,8 · 3: 5,10 · 4: 1,7 · 5: 3,9 · 6: 5,7 · 7: 2,10 · 8: 4,8 · 9: 2,6 · 10: 4,9.
+
+## Board 2026-12-10 "Blob 1" — 11×11, 2★ Expert (saved 2026-12-30, from a chat of 2026-12-10)
+**Level:** empty board **c** (53 steps; a stuck after 31, b after 32). Not in the levels test yet.
+Boaz's position (1 star r5c7; 24 X's): all right, one solution. Boaz's X's on r10c1, r11c1, r10c10 came from counting on rows 10–11 (regions J and K lie wholly inside them: 4 stars) — correct. Next from it, mode a: column 1 → stars r7c1, r9c1; region in one line on row 7; then F gets r4c9, r6c9.
+**Files:** `guide/sb/data/board_2026-12-10.json`.
+Regions: A pink (top left), B green (top), C teal (big, right), D blue, E white (big, winding), F purple, G orange, H green (column 1, r7-11), I green (r7c5, r8c3-8), J teal (bottom left), K blue (bottom right).
+```
+GRID = ["AABBBBCCCCC","AADDBBCCEEC","AADDBBEEEEC","AAADDEEFFEC","AAADEEGFFEC",
+        "AAAEEGGFFEC","HEEEIGGGFEC","HEIIIIIIEEC","HEEEEEEEECC","HJJJJKKKKCK",
+        "HJJJJJKKKKK"]
+```
+Solution: 1: 2,6 · 2: 4,10 · 3: 2,6 · 4: 9,11 · 5: 4,7 · 6: 9,11 · 7: 1,7 · 8: 3,5 · 9: 1,8 · 10: 3,5 · 11: 8,10.
+
 ## Next boards
 Add each new board here: size, k, date, grid, region names and colors, whether Boaz's X's were all correct, and its status in the guide.

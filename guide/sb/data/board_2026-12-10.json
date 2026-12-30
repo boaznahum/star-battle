@@ -1,0 +1,42 @@
+{
+ "grid": [
+  "AABBBBCCCCC",
+  "AADDBBCCEEC",
+  "AADDBBEEEEC",
+  "AAADDEEFFEC",
+  "AAADEEGFFEC",
+  "AAAEEGGFFEC",
+  "HEEEIGGGFEC",
+  "HEIIIIIIEEC",
+  "HEEEEEEEECC",
+  "HJJJJKKKKCK",
+  "HJJJJJKKKKK"
+ ],
+ "k": 2,
+ "marks": [
+  ".__________",
+  ".__________",
+  ".__________",
+  ".____...___",
+  ".___..*._._",
+  ".____..._._",
+  "_______.___",
+  "_____..____",
+  "___________",
+  ".________._",
+  ".__________"
+ ],
+ "colors": {
+  "A": "#f2d0cc",
+  "B": "#dcebcc",
+  "C": "#c8ebe4",
+  "D": "#cfe0f4",
+  "E": "#ffffff",
+  "F": "#efd8ec",
+  "G": "#f3dcc6",
+  "H": "#dcebcc",
+  "I": "#dcebcc",
+  "J": "#c8ebe4",
+  "K": "#cfe0f4"
+ }
+}
